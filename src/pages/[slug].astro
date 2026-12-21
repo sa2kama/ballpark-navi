@@ -44,9 +44,9 @@ const KIND = [
 const TYPES = [
   ['capsule', 'カプセルホテル', /カプセル/],
   ['guest', 'ゲストハウス・民泊', /ゲストハウス|ホステル|hostel|guest ?house|民泊|ドミトリー/i],
-  ['ryokan', '旅館・民宿', /旅館|民宿|荘|の宿|やど/],
   ['resort', 'リゾート・貸別荘', /リゾート|resort|ヴィラ|villa|コンドミニアム|貸別荘|コテージ|グランピング|ペンション/i],
   ['city', 'シティホテル', /ヒルトン|ハイアット|シェラトン|インターコンチネンタル|リッツ|ニューオータニ|オークラ|ロワジール|椿山荘|ウェスティン|マリオット|ANAクラウン|ANAインター|グランドプリンス|メルキュール|リーガロイヤル|プリンスホテル|ドームホテル|グランヴィア|日航|全日空|京王プラザ|ガーデンパレス/],
+  ['ryokan', '旅館・民宿', /旅館|民宿|荘|の宿|やど/],
   ['biz', 'ビジネスホテル', /./],
 ];
 const typeOf = (n) => TYPES.find(([, , re]) => re.test(n));
@@ -105,7 +105,7 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
 .band{display:inline-block;margin:4px 0 2px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:900;color:#fff}.b低{background:#2f7d4f}.b中{background:#b5741b}.b高{background:#8a2c2c}.desc{display:block;font-size:14px;margin-top:4px}
 .addr{display:block;font-size:14px;margin-top:2px}
 .hl li{grid-template-columns:72px minmax(0,1fr) auto;grid-template-areas:'ic hn hd' 'hb hb hb'}.hl li .hn{grid-area:hn}.hl li .hd{grid-area:hd}.hl li .hb{grid-area:hb}.ic{grid-area:ic;width:72px;height:72px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;align-self:start;font-size:40px;line-height:1}.tp{display:inline-block;margin:4px 6px 2px 0;padding:2px 8px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700}@media(max-width:520px){.hl li{grid-template-columns:56px minmax(0,1fr) auto}.ic{width:56px;height:56px;font-size:32px}}
-.hl .hb{display:flex;flex-direction:column;align-items:center;gap:6px}.hl .hb .btn.red{width:100%;max-width:440px;min-height:54px;font-size:17px;justify-content:center;flex:none}.hl .hb .btn:not(.red),.hrow .btn:not(.red){min-height:32px;font-size:13px;padding:4px 12px;flex:none;font-weight:700}
+.hl .hb{display:flex;flex-direction:column;align-items:center;gap:6px}.hl .hb .btn.red{width:100%;max-width:440px;min-height:54px;font-size:17px;justify-content:center;text-align:center;flex:none;display:flex;align-items:center}.hl .hb .btn:not(.red),.hrow .btn:not(.red){min-height:32px;font-size:13px;padding:4px 12px;flex:none;font-weight:700}
 .datebox{display:grid;gap:10px;margin:4px 0 14px;padding:14px;border:2px solid var(--red);border-radius:12px;background:var(--bg)}.datebox label{display:grid;gap:4px;font-size:13px;font-weight:700}.datebox input{font:inherit;font-size:18px;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--panel);color:var(--ink)}.btn.big{min-height:56px;font-size:17px;justify-content:center;text-align:center}
 .empty{margin-top:14px;border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
 </style>
