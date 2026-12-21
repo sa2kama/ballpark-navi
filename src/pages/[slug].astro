@@ -37,6 +37,10 @@ const L = lists[s.slug];
 const venueAddr = (L && L.addr) || s.address;
 const hotelMap = 'https://maps.google.com/maps?q=' + encodeURIComponent(`ホテル near ${venueAddr || s.name + ' ' + s.city}`) + '&z=14&output=embed';
 const bookLink = (n) => `https://hb.afl.rakuten.co.jp/hgc/${RAKUTEN_AFF}/?pc=${encodeURIComponent('https://kw.travel.rakuten.co.jp/keyword/Search.do?f_query=' + sjis(n))}`;
+const aff = (u) => `https://hb.afl.rakuten.co.jp/hgc/${RAKUTEN_AFF}/?pc=${encodeURIComponent(u)}`;
+const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+const nextEv = s.events.map((e) => e.date).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= today).sort()[0] || '';
+const area = L && L.area;
 const routeLink = (a) => 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(a) + '&destination=' + encodeURIComponent(venueAddr || `${s.name} ${s.city}`) + '&travelmode=transit';
 const legLabel = { walk: '徒歩', bus: 'バス', car: '車' };
 const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ごとに主催球団が案内します。チケット発売後に追記します。';
@@ -75,6 +79,7 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
 .hl li a{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg)}
 .hl img{width:84px;height:84px;object-fit:cover;border-radius:8px}
 .hl b{display:block}.hl .pr{color:var(--red);font-weight:900}
+.datebox{display:grid;gap:10px;margin:4px 0 14px;padding:14px;border:2px solid var(--red);border-radius:12px;background:var(--bg)}.datebox label{display:grid;gap:4px;font-size:13px;font-weight:700}.datebox input{font:inherit;font-size:18px;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--panel);color:var(--ink)}.btn.big{min-height:56px;font-size:17px;justify-content:center;text-align:center}
 .empty{margin-top:14px;border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
 </style>
 <div class="wrap">
@@ -82,6 +87,11 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
     <h2 style="margin-bottom:4px">{s.name}の近くのホテル</h2>
     <p class="note" style="margin:0 0 10px">地図のピンが球場周辺の宿です。ピンを押すと宿名・評価・球場からの経路が見られます。料金と空室は楽天トラベルで確認できます。</p>
     {L && <>
+      <div class="datebox">
+        <label>宿泊日（チェックイン）<input type="date" id="hdate" value={nextEv} min={today}></label>
+        {area && <a class="btn red big" id="areabtn" data-chu={area.chu} data-shou={area.shou} data-sai={area.sai} href={aff(`https://search.travel.rakuten.co.jp/ds/vacant/searchVacant?f_dai=japan&f_chu=${area.chu}&f_shou=${area.shou}&f_sai=${area.sai}`)} rel="nofollow sponsored" target="_blank">この日の{area.label}の空室と料金を楽天で一覧</a>}
+        <p class="note" style="margin:0">日付を変えると、下のボタンがその日の料金・空室ページに切り替わります（大人1名・1室・1泊）。</p>
+      </div>
       <div class="hctl">
         <label>並び順
           <select id="hsort"><option value="dist">球場に近い順</option><option value="far">球場から遠い順</option><option value="name">名前順</option></select>
@@ -92,12 +102,14 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
       </div>
       <p class="note" id="hmeta">{L.hotels.length}軒の宿。球場からの距離を計算しています…</p>
       <ol class="hl" id="hl" data-venue={venueAddr} data-name={s.name} data-city={s.city}>
-        {L.hotels.map(([n, a]) => (
+        {L.hotels.map(([n, a, no]) => (
           <li data-addr={a} data-name={n}>
             <div class="hn"><span class="no">・</span><div><b>{n}</b><span class="note">{a}</span></div></div>
             <div class="hd"><span class="km">--</span><span class="wk">距離を計算中</span></div>
             <div class="hb">
-              <a class="btn red" href={bookLink(n)} rel="nofollow sponsored" target="_blank">楽天トラベルで予約</a>
+              {no
+                ? <a class="btn red dl" data-no={no} href={aff(`https://hotel.travel.rakuten.co.jp/hotelinfo/plan/${no}`)} rel="nofollow sponsored" target="_blank">楽天でこの日の料金・空室</a>
+                : <a class="btn red" href={bookLink(n)} rel="nofollow sponsored" target="_blank">楽天トラベルで探す</a>}
               <a class="btn" href={routeLink(a)} rel="nofollow" target="_blank">球場までの行き方</a>
             </div>
           </li>
@@ -183,6 +195,23 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
 
 <script>
 {
+  const AFF = '5b41b377.dbb7c93b.5b41b378.9a190cd9';
+  const aff = (u) => `https://hb.afl.rakuten.co.jp/hgc/${AFF}/?pc=${encodeURIComponent(u)}`;
+  const di = document.getElementById('hdate');
+  const dq = () => {
+    const v = di && di.value;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v || '')) return '';
+    const [y, m, d] = v.split('-').map(Number);
+    const o = new Date(Date.UTC(y, m - 1, d + 1));
+    return `f_nen1=${y}&f_tuki1=${m}&f_hi1=${d}&f_nen2=${o.getUTCFullYear()}&f_tuki2=${o.getUTCMonth() + 1}&f_hi2=${o.getUTCDate()}&f_heya_su=1&f_otona_su=1&f_s1=0&f_s2=0&f_y1=0&f_y2=0&f_y3=0&f_y4=0`;
+  };
+  const relink = () => {
+    const q = dq();
+    document.querySelectorAll('a.dl').forEach((a) => { a.href = aff(`https://hotel.travel.rakuten.co.jp/hotelinfo/plan/${a.dataset.no}${q ? '?' + q + '&f_no=' + a.dataset.no : ''}`); });
+    const b = document.getElementById('areabtn');
+    if (b) b.href = aff(`https://search.travel.rakuten.co.jp/ds/vacant/searchVacant?f_cd=04&f_dai=japan&f_chu=${b.dataset.chu}&f_shou=${b.dataset.shou}&f_sai=${b.dataset.sai}&f_image=1&f_hyoji=30${q ? '&' + q : ''}`);
+  };
+  if (di) { di.addEventListener('change', relink); relink(); }
   const ol = document.getElementById('hl');
   if (ol) {
     const meta = document.getElementById('hmeta');
