@@ -42,6 +42,7 @@ const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 const nextEv = s.events.map((e) => e.date).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= today).sort()[0] || '';
 const area = L && L.area;
 const routeLink = (a) => 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(a) + '&destination=' + encodeURIComponent(venueAddr || `${s.name} ${s.city}`) + '&travelmode=transit';
+const BAND = { '低': '低価格（〜7,000円）', '中': '中価格（7,000〜15,000円）', '高': '高価格（15,000円〜）' };
 const legLabel = { walk: '徒歩', bus: 'バス', car: '車' };
 const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ごとに主催球団が案内します。チケット発売後に追記します。';
 ---
@@ -81,6 +82,7 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
 .hl b{display:block}.hl .pr{color:var(--red);font-weight:900}
 .cards{list-style:none;margin:12px 0;padding:0;display:grid;gap:12px}.card{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}.card img{width:120px;height:120px;object-fit:cover;border-radius:8px;background:var(--panel)}.card h3{margin:0 0 4px;font-size:17px;line-height:1.35}.card .meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:14px}.card .dist{font-weight:900;font-size:18px}.card .price{color:var(--red);font-weight:900;font-size:18px}.card .star{color:#d08a00;font-weight:700}.card .ad{font-size:13px;color:var(--mute);margin:4px 0}.card .sp{font-size:13px;margin:4px 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.card .bt{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.card .bt .btn{flex:1 1 140px;justify-content:center;min-height:46px}@media(max-width:520px){.card{grid-template-columns:96px minmax(0,1fr)}.card img{width:96px;height:96px}}
 .gcard{grid-column:1/-1;width:100%;height:230px;border:0;border-radius:10px;background:var(--panel)}
+.band{display:inline-block;margin:4px 0 2px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:900;color:#fff}.b低{background:#2f7d4f}.b中{background:#b5741b}.b高{background:#8a2c2c}.desc{display:block;font-size:14px;margin-top:4px}
 .datebox{display:grid;gap:10px;margin:4px 0 14px;padding:14px;border:2px solid var(--red);border-radius:12px;background:var(--bg)}.datebox label{display:grid;gap:4px;font-size:13px;font-weight:700}.datebox input{font:inherit;font-size:18px;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--panel);color:var(--ink)}.btn.big{min-height:56px;font-size:17px;justify-content:center;text-align:center}
 .empty{margin-top:14px;border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
 </style>
@@ -107,23 +109,27 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
         <label>絞り込み
           <select id="hfilter"><option value="">すべて</option><option value="15">徒歩15分以内</option><option value="30">徒歩30分以内</option><option value="60">車・タクシー圏（徒歩60分超も含む）</option></select>
         </label>
+        {L.meta && <label>価格帯
+          <select id="hband"><option value="">すべて</option><option value="低">低価格（〜7,000円）</option><option value="中">中価格（7,000〜15,000円）</option><option value="高">高価格（15,000円〜）</option></select>
+        </label>}
       </div>
       <p class="note" id="hmeta">{L.hotels.length}軒の宿。球場からの距離を計算しています…</p>
       <ol class="hl" id="hl" data-venue={venueAddr} data-name={s.name} data-city={s.city}>
-        {L.hotels.map(([n, a, no]) => (
-          <li data-addr={a} data-name={n}>
-            <div class="hn"><span class="no">・</span><div><b>{n}</b><span class="note">{a}</span></div></div>
+        {L.hotels.map(([n, a, no]) => { const m = (L.meta || {})[n]; return (
+          <li data-addr={a} data-name={n} data-band={m ? m[0] : ''}>
+            <div class="hn"><span class="no">・</span><div><b>{n}</b>{m && <span class={`band b${m[0]}`}>{BAND[m[0]]}</span>}<span class="note">{a}</span>{m && <span class="desc">{m[1]}</span>}</div></div>
             <div class="hd"><span class="km">--</span><span class="wk">距離を計算中</span></div>
             <div class="hb">
               {no
-                ? <a class="btn red dl" data-no={no} href={aff(`https://hotel.travel.rakuten.co.jp/hotelinfo/plan/${no}`)} rel="nofollow sponsored" target="_blank">楽天でこの日の料金・空室</a>
-                : <a class="btn red" href={bookLink(n)} rel="nofollow sponsored" target="_blank">楽天トラベルで探す</a>}
+                ? <a class="btn red dl" data-no={no} href={aff(`https://hotel.travel.rakuten.co.jp/hotelinfo/plan/${no}`)} rel="nofollow sponsored" target="_blank">ホテル予約（この日の料金・空室）</a>
+                : <a class="btn red" href={bookLink(n)} rel="nofollow sponsored" target="_blank">ホテル予約（楽天トラベル）</a>}
               <a class="btn" href={routeLink(a)} rel="nofollow" target="_blank">球場までの行き方</a>
             </div>
           </li>
-        ))}
+        ); })}
       </ol>
       </div>
+      {L.meta && <p class="note">価格帯は通常日の大人1名・1泊の目安です。試合のある日は高くなることがあります。正確な料金は楽天トラベルで確認できます。</p>}
       <p class="note">距離は球場からの直線距離、徒歩時間は目安です。電車・バス・車での所要時間は「球場までの行き方」で確認できます。予約ボタンは楽天トラベルでその宿名を検索した結果が開きます。</p>
     </>}
     <iframe class="hmap" src={hotelMap} loading="lazy" referrerpolicy="no-referrer-when-downgrade" title={`${s.name}周辺のホテルの地図`}></iframe>
@@ -268,12 +274,13 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
       return memo[q];
     }
     function draw() {
-      const s = document.getElementById('hsort').value, f = +document.getElementById('hfilter').value || 0;
+      const s = document.getElementById('hsort').value, f = +document.getElementById('hfilter').value || 0, bsel = document.getElementById('hband'), bv = bsel ? bsel.value : '';
       const v = items.slice().sort((a, b) => s === 'name' ? a.dataset.name.localeCompare(b.dataset.name, 'ja') : ((a.dataset.d === undefined ? 1e9 : +a.dataset.d) - (b.dataset.d === undefined ? 1e9 : +b.dataset.d)) * (s === 'far' ? -1 : 1));
-      v.forEach((li, i) => { li.querySelector('.no').textContent = i + 1; li.hidden = f && f < 60 ? !(+li.dataset.w <= f) : false; ol.appendChild(li); });
+      v.forEach((li, i) => { li.querySelector('.no').textContent = i + 1; li.hidden = (f && f < 60 ? !(+li.dataset.w <= f) : false) || (bv && li.dataset.band !== bv); ol.appendChild(li); });
     }
     document.getElementById('hsort').addEventListener('change', draw);
     document.getElementById('hfilter').addEventListener('change', draw);
+    if (document.getElementById('hband')) document.getElementById('hband').addEventListener('change', draw);
     (async () => {
       let p = null;
       try { p = ol.dataset.venue ? await gsi(ol.dataset.venue) : null; } catch {}
