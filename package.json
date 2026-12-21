@@ -1,0 +1,17 @@
+{
+  "name": "ballpark-navi",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node data-src/gen.mjs && astro build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "astro": "^7.5.2"
+  },
+  "private": true,
+  "type": "module"
+}

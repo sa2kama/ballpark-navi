@@ -1,0 +1,94 @@
+// シートから書き出した data-src/sheets.json を、ページ生成用の src/data/stadiums.json に変換する
+import fs from 'node:fs';
+
+const src = JSON.parse(fs.readFileSync(new URL('./sheets.json', import.meta.url)));
+const out = [];
+
+// 「正式名称（愛称）」→ 愛称を見出しに、正式名称をサブに
+const splitName = (s) => {
+  const m = s.match(/^(.*?)（(.*)）$/);
+  return m ? { name: m[2], formal: m[1] } : { name: s, formal: '' };
+};
+const prefOf = (addr) => (addr.match(/^(.+?[都道府県])(.+?[市区町村郡])?/) || [])[0] || addr;
+const list = (s) => (s ? s.split('／').map((x) => x.trim()).filter(Boolean) : []);
+const srcs = (s) => (s ? s.split(/,\s*/) : []);
+
+for (const [short, slug, full, addr, access, parking, cap, gate, areas, caution, sources] of src.local) {
+  const n = splitName(full);
+  const events = src.games
+    .filter((g) => g[2] === short)
+    .map((g) => ({ date: g[0], label: `${g[1]}（${g[3]}）`, time: '開始時刻未発表', note: g[4] }));
+  out.push({
+    slug: `local-${slug}`, kind: '地方開催', ...n, city: prefOf(addr), address: addr,
+    access: list(access), parking, capacity: cap, gate, areas: list(areas), caution,
+    sources: srcs(sources), events,
+  });
+}
+
+const campByVenue = {};
+for (const c of src.camp) {
+  const key = c[4];
+  (campByVenue[key] ||= []).push(c);
+}
+const campEvents = (venue) =>
+  (campByVenue[venue] || []).map((c) => ({
+    date: c[2], label: `${c[0]} 春季キャンプ ${c[1]}（${c[3]}）`,
+    time: c[6] && c[6] !== '要確認' ? `休養日：${c[6]}` : '', note: c[8] === '2026年実績' ? '2027年は未発表。2026年の実績です' : '',
+  }));
+
+const farmCamp = { chikugo: 'HAWKSベースボールパーク筑後', yuu: '由宇・大野練習場' };
+for (const [team, slug, full, addr, access, parking, cap, gate, areas, caution, sources] of src.farm) {
+  const n = splitName(full);
+  const events = [
+    ...(farmCamp[slug] ? campEvents(farmCamp[slug]) : []),
+    { date: '2027-03', label: `${team} ファーム公式戦`, time: '2027年の日程は1月下旬に発表される見込み', note: '' },
+  ];
+  out.push({
+    slug: `farm-${slug}`, kind: '二軍本拠地', team, ...n, city: prefOf(addr), address: addr,
+    access: list(access), parking, capacity: cap, gate, areas: list(areas), caution,
+    sources: srcs(sources), events,
+  });
+}
+
+// キャンプ地（二軍本拠地と同じ場所はそちらに載せる）
+const campSlugs = {
+  'ひなたサンマリンスタジアム宮崎ほか': 'miyazaki-sunmarine', '沖縄セルラースタジアム那覇ほか': 'naha',
+  '高城運動公園野球場ほか': 'takajo', '読売ジャイアンツ球場': 'giants-kyujo',
+  'バイトするならエントリー宜野座スタジアム': 'ginoza', 'うるま市具志川野球場': 'gushikawa',
+  'ユニオンですからスタジアム宜野湾': 'ginowan', '嘉手納野球場': 'kadena', '天福球場': 'tenpuku',
+  '東光寺球場': 'tokoji', 'ANA BALL PARK 浦添': 'urasoe', 'ヤクルト戸田球場': 'toda',
+  '西都原運動公園野球場': 'saitobaru', 'Agreスタジアム北谷': 'chatan', 'オキハム読谷平和の森球場': 'yomitan',
+  'アイ・ホーム VITALITY FIELD 生目の杜': 'ikime', '南郷中央公園野球場': 'nango',
+  '春野総合運動公園野球場': 'haruno', 'Enagicスタジアム名護': 'nago', 'かいぎんスタジアム国頭': 'kunigami',
+  '清武総合運動公園': 'kiyotake', '都城運動公園（コアラのマーチスタジアム）': 'miyakonojo',
+  '西崎運動公園': 'nishizaki', '石垣市中央運動公園': 'ishigaki', '金武町ベースボールスタジアム': 'kin',
+  'メディキットスタジアム': 'hyuga',
+};
+for (const [venue, rows] of Object.entries(campByVenue)) {
+  const slug = campSlugs[venue];
+  if (!slug) continue;
+  const n = splitName(venue.replace(/ほか$/, ''));
+  const first = rows[0];
+  const teams = [...new Set(rows.map((r) => r[0]))].join('・');
+  out.push({
+    slug: `camp-${slug}`, kind: '春季キャンプ', team: teams, ...n, city: first[5], address: '',
+    mapQuery: `${n.name} ${first[5]}`,
+    access: [], parking: '要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）', capacity: '',
+    gate: '見学エリアと入口は球団のキャンプ案内で確認してください。',
+    areas: list(first[7].replace(/・/g, '／')), caution: rows.some((r) => r[8] === '2026年実績') ? '2027年の日程は未発表のため、2026年の実績を載せています。' : '',
+    sources: [...new Set(rows.flatMap((r) => srcs(r[9])))], events: campEvents(venue),
+  });
+}
+
+for (const [team, slug, name, addr, access, parking, areas, caution] of src.pro) {
+  out.push({
+    slug: `pro-${slug}`, kind: '一軍本拠地', team, name, formal: '', city: prefOf(addr), address: addr,
+    access: list(access), parking, capacity: '要確認', gate: '', areas: list(areas.replace(/・/g, '／')), caution,
+    sources: ['球団公式で要照合'],
+    events: [{ date: '2027-03-26', label: '2027年 公式戦開幕', time: '各試合の日程は球団公式を参照', note: '' }],
+  });
+}
+
+for (const s of out) s.events.sort((a, b) => a.date.localeCompare(b.date));
+fs.writeFileSync(new URL('../src/data/stadiums.json', import.meta.url), JSON.stringify(out, null, 1));
+console.log(out.length, 'stadiums', Object.fromEntries(['地方開催', '二軍本拠地', '春季キャンプ', '一軍本拠地'].map((k) => [k, out.filter((s) => s.kind === k).length])));

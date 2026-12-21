@@ -1,0 +1,2275 @@
+[
+ {
+  "slug": "local-matsuyama",
+  "kind": "地方開催",
+  "name": "坊っちゃんスタジアム",
+  "formal": "松山中央公園野球場",
+  "city": "愛媛県松山市",
+  "address": "愛媛県松山市市坪西町625-1",
+  "access": [
+   "JR予讃線 市坪駅から徒歩約2〜5分（プロ野球開催日は臨時列車の運行例あり）"
+  ],
+  "parking": "公園内 約1,980台（通常無料。プロ野球開催日は駐車券が必要な場合あり）",
+  "capacity": "約30,000人",
+  "gate": "",
+  "areas": [
+   "JR松山駅周辺",
+   "大街道・道後"
+  ],
+  "caution": "駐車券の要否は試合告知で確認",
+  "sources": [
+   "walkerplus.com",
+   "btimes.jp",
+   "hb-nippon.com"
+  ],
+  "events": [
+   {
+    "date": "2027-04-13",
+    "label": "ヤクルト - DeNA（セ・リーグ）",
+    "time": "開始時刻未発表",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "local-kitakyushu",
+  "kind": "地方開催",
+  "name": "北九州市民球場",
+  "formal": "",
+  "city": "福岡県北九州市",
+  "address": "福岡県北九州市小倉北区三萩野2-10-1",
+  "access": [
+   "北九州モノレール 香春口三萩野駅から徒歩約10分"
+  ],
+  "parking": "専用駐車場の情報なし（周辺コインパーキング）",
+  "capacity": "約18,760〜20,000人（資料により差あり）",
+  "gate": "",
+  "areas": [
+   "小倉駅周辺（モノレールで数駅）"
+  ],
+  "caution": "収容人数は公式資料で再確認",
+  "sources": [
+   "city.kitakyushu.lg.jp",
+   "hb-nippon.com"
+  ],
+  "events": [
+   {
+    "date": "2027-04-15",
+    "label": "ソフトバンク - オリックス（パ・リーグ）",
+    "time": "開始時刻未発表",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "local-nagasaki",
+  "kind": "地方開催",
+  "name": "ビッグNスタジアム",
+  "formal": "長崎県営野球場",
+  "city": "長崎県長崎市",
+  "address": "長崎県長崎市松山町2-5",
+  "access": [
+   "長崎電気軌道（路面電車）大橋電停すぐ",
+   "JR浦上駅から徒歩約15分"
+  ],
+  "parking": "要確認",
+  "capacity": "約25,000人",
+  "gate": "",
+  "areas": [
+   "長崎駅周辺・浜町（路面電車で1本）"
+  ],
+  "caution": "平和公園内。駐車場情報を要調査",
+  "sources": [
+   "hb-nippon.com",
+   "at-nagasaki.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-04-20",
+    "label": "巨人 - ヤクルト（セ・リーグ）",
+    "time": "開始時刻未発表",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "local-gifu",
+  "kind": "地方開催",
+  "name": "岐阜メモリアルセンター 長良川球場",
+  "formal": "",
+  "city": "岐阜県岐阜市",
+  "address": "岐阜県岐阜市長良福光大野2675-28",
+  "access": [
+   "JR岐阜駅・名鉄岐阜駅から岐阜バス約20分「岐阜メモリアルセンター前」下車、徒歩約3〜5分"
+  ],
+  "parking": "約1,351台（有料。20分以内無料、3時間まで100円など）",
+  "capacity": "約30,000人",
+  "gate": "",
+  "areas": [
+   "JR岐阜駅周辺",
+   "名古屋（JRで約20分）"
+  ],
+  "caution": "試合日の臨時バス有無を要確認",
+  "sources": [
+   "walkerplus.com",
+   "hb-nippon.com"
+  ],
+  "events": [
+   {
+    "date": "2027-04-27",
+    "label": "中日 - 広島（セ・リーグ）",
+    "time": "開始時刻未発表",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "local-shizuoka",
+  "kind": "地方開催",
+  "name": "しずてつスタジアム草薙",
+  "formal": "静岡県草薙総合運動場 硬式野球場",
+  "city": "静岡県静岡市",
+  "address": "静岡県静岡市駿河区栗原19-1",
+  "access": [
+   "静岡鉄道 県総合運動場駅から徒歩約3分",
+   "JR東静岡駅から徒歩約20分"
+  ],
+  "parking": "運動場内に約300〜430台（大会時は駐車制限あり）",
+  "capacity": "約22,000人（資料により差あり）",
+  "gate": "",
+  "areas": [
+   "静岡駅周辺・東静岡"
+  ],
+  "caution": "駐車制限日は運動場HPで告知",
+  "sources": [
+   "at-s.com",
+   "eplus.jp",
+   "pref.shizuoka.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-05-07",
+    "label": "ヤクルト - 巨人（セ・リーグ）",
+    "time": "開始時刻未発表",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "local-niigata",
+  "kind": "地方開催",
+  "name": "新潟県立鳥屋野潟公園野球場",
+  "formal": "HARD OFF ECOスタジアム新潟",
+  "city": "新潟県新潟市",
+  "address": "新潟県新潟市中央区長潟570",
+  "access": [
+   "JR新潟駅南口からバス（試合日の臨時バスは要確認）"
+  ],
+  "parking": "県スポーツ公園の駐車場（イベントにより異なる）",
+  "capacity": "約30,000人",
+  "gate": "",
+  "areas": [
+   "新潟駅周辺"
+  ],
+  "caution": "臨時バス・駐車場は試合告知で要確認",
+  "sources": [
+   "pref.niigata.lg.jp",
+   "live-events.a-jp.org"
+  ],
+  "events": [
+   {
+    "date": "2027-05-11",
+    "label": "DeNA - 巨人（セ・リーグ）",
+    "time": "開始時刻未発表",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "local-kurashiki",
+  "kind": "地方開催",
+  "name": "岡山県倉敷スポーツ公園野球場",
+  "formal": "倉敷マスカットスタジアム",
+  "city": "岡山県倉敷市",
+  "address": "岡山県倉敷市中庄3250-1",
+  "access": [
+   "JR山陽本線 中庄駅から徒歩約8〜10分（岡山駅から約11分、倉敷駅から約4分）"
+  ],
+  "parking": "約600台（無料）",
+  "capacity": "要確認",
+  "gate": "",
+  "areas": [
+   "倉敷駅周辺",
+   "岡山駅周辺"
+  ],
+  "caution": "年2回開催。収容人数を要調査",
+  "sources": [
+   "okayama-kanko.jp",
+   "walkerplus.com"
+  ],
+  "events": [
+   {
+    "date": "2027-05-11",
+    "label": "阪神 - ヤクルト（セ・リーグ）",
+    "time": "開始時刻未発表",
+    "note": ""
+   },
+   {
+    "date": "2027-09-02",
+    "label": "巨人 - 中日（セ・リーグ）",
+    "time": "開始時刻未発表",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "local-omiya",
+  "kind": "地方開催",
+  "name": "埼玉県営大宮公園野球場",
+  "formal": "",
+  "city": "埼玉県さいたま市",
+  "address": "埼玉県さいたま市大宮区高鼻町4",
+  "access": [
+   "東武アーバンパークライン 大宮公園駅・北大宮駅から徒歩約7〜10分",
+   "JR大宮駅東口から徒歩約20分"
+  ],
+  "parking": "大宮公園 東・西駐車場 計278台（有料、上限なし）",
+  "capacity": "約20,500人",
+  "gate": "",
+  "areas": [
+   "大宮駅周辺"
+  ],
+  "caution": "首都圏開催のため宿泊需要は小さめ",
+  "sources": [
+   "pref.saitama.lg.jp",
+   "bushikaku.net"
+  ],
+  "events": [
+   {
+    "date": "2027-05-11",
+    "label": "西武 - ロッテ（パ・リーグ）",
+    "time": "開始時刻未発表",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "local-toyohashi",
+  "kind": "地方開催",
+  "name": "豊橋市民球場",
+  "formal": "",
+  "city": "愛知県豊橋市",
+  "address": "愛知県豊橋市岩田町1-2（岩田運動公園内）",
+  "access": [
+   "豊橋鉄道 東田本線（市内電車）運動公園前電停から徒歩約3分"
+  ],
+  "parking": "要確認",
+  "capacity": "約15,895人",
+  "gate": "",
+  "areas": [
+   "豊橋駅周辺"
+  ],
+  "caution": "駐車場は大会ごとに臨時設定の例あり",
+  "sources": [
+   "hb-nippon.com",
+   "ticketjam.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-05-18",
+    "label": "中日 - ヤクルト（セ・リーグ）",
+    "time": "開始時刻未発表",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "local-maebashi",
+  "kind": "地方開催",
+  "name": "上毛新聞敷島球場",
+  "formal": "群馬県立敷島公園野球場",
+  "city": "群馬県前橋市",
+  "address": "群馬県前橋市敷島町66",
+  "access": [
+   "JR前橋駅からバス約20分「競技場入口」下車"
+  ],
+  "parking": "敷島公園内の駐車場（要確認）",
+  "capacity": "約20,100人",
+  "gate": "",
+  "areas": [
+   "前橋駅周辺",
+   "高崎駅周辺"
+  ],
+  "caution": "命名権契約は2026年3月末まで。現在の愛称を要確認",
+  "sources": [
+   "pref.gunma.jp",
+   "bushikaku.net"
+  ],
+  "events": [
+   {
+    "date": "2027-05-18",
+    "label": "西武 - 楽天（パ・リーグ）",
+    "time": "開始時刻未発表",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "local-kumamoto",
+  "kind": "地方開催",
+  "name": "リブワーク藤崎台球場",
+  "formal": "藤崎台県営野球場",
+  "city": "熊本県熊本市",
+  "address": "熊本県熊本市中央区宮内4-1",
+  "access": [
+   "熊本市電 蔚山町電停から徒歩約5〜10分"
+  ],
+  "parking": "約192台（無料。試合日は要確認）",
+  "capacity": "約24,000人",
+  "gate": "",
+  "areas": [
+   "通町筋・熊本市中心部",
+   "熊本駅周辺"
+  ],
+  "caution": "",
+  "sources": [
+   "walkerplus.com",
+   "hb-nippon.com"
+  ],
+  "events": [
+   {
+    "date": "2027-05-22",
+    "label": "ソフトバンク - オリックス（パ・リーグ）",
+    "time": "開始時刻未発表",
+    "note": "翌日は鹿児島。九州2連戦"
+   }
+  ]
+ },
+ {
+  "slug": "local-kagoshima",
+  "kind": "地方開催",
+  "name": "平和リース球場",
+  "formal": "鹿児島県立鴨池野球場",
+  "city": "鹿児島県鹿児島市",
+  "address": "鹿児島県鹿児島市与次郎2-2-2",
+  "access": [
+   "鹿児島市電 鴨池電停から徒歩約10分",
+   "鹿児島中央駅から車で約15分"
+  ],
+  "parking": "球場47台＋周辺の市営駐車場（有料）",
+  "capacity": "約21,000人（内野15,500・外野5,500）",
+  "gate": "",
+  "areas": [
+   "天文館",
+   "鹿児島中央駅周辺"
+  ],
+  "caution": "",
+  "sources": [
+   "pref.kagoshima.jp",
+   "walkerplus.com"
+  ],
+  "events": [
+   {
+    "date": "2027-05-23",
+    "label": "ソフトバンク - オリックス（パ・リーグ）",
+    "time": "開始時刻未発表",
+    "note": "前日は熊本。九州2連戦"
+   }
+  ]
+ },
+ {
+  "slug": "local-hitachinaka",
+  "kind": "地方開催",
+  "name": "ひたちなか市民球場",
+  "formal": "",
+  "city": "茨城県ひたちなか市",
+  "address": "茨城県ひたちなか市新光町49",
+  "access": [
+   "JR勝田駅東口からバス「市民球場入口」下車、徒歩約15分（「ひたちなか市民球場前」行きの路線もあり）"
+  ],
+  "parking": "要確認",
+  "capacity": "約25,000人",
+  "gate": "",
+  "areas": [
+   "勝田駅周辺",
+   "水戸駅周辺"
+  ],
+  "caution": "臨時バスの有無を要確認",
+  "sources": [
+   "hb-nippon.com",
+   "jorudan.co.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-05-25",
+    "label": "巨人 - DeNA（セ・リーグ）",
+    "time": "開始時刻未発表",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "local-koriyama",
+  "kind": "地方開催",
+  "name": "ヨーク開成山スタジアム",
+  "formal": "郡山総合運動場開成山野球場",
+  "city": "福島県郡山市",
+  "address": "福島県郡山市開成1-5-12",
+  "access": [
+   "JR郡山駅西口からバス「郡山市役所」下車、徒歩約2分"
+  ],
+  "parking": "要確認",
+  "capacity": "約19,680人",
+  "gate": "",
+  "areas": [
+   "郡山駅周辺"
+  ],
+  "caution": "命名権契約は2027年3月まで。開催時の愛称を要確認",
+  "sources": [
+   "city.koriyama.lg.jp",
+   "hb-nippon.com"
+  ],
+  "events": [
+   {
+    "date": "2027-06-03",
+    "label": "楽天 - DeNA（交流戦）",
+    "time": "開始時刻未発表",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "local-toyama",
+  "kind": "地方開催",
+  "name": "アルペンスタジアム",
+  "formal": "富山市民球場",
+  "city": "富山県富山市",
+  "address": "富山県富山市下飯野30-1",
+  "access": [
+   "富山駅からバス約20分＋徒歩約5分",
+   "あいの風とやま鉄道 東富山駅から徒歩約20分"
+  ],
+  "parking": "球場臨時駐車場など（大きな試合では事前予約制になった例あり）",
+  "capacity": "約30,000人",
+  "gate": "",
+  "areas": [
+   "富山駅周辺"
+  ],
+  "caution": "周辺に一般駐車場が少ない",
+  "sources": [
+   "npb.jp",
+   "city.toyama.lg.jp",
+   "hb-nippon.com"
+  ],
+  "events": [
+   {
+    "date": "2027-07-06",
+    "label": "巨人 - 広島（セ・リーグ）",
+    "time": "開始時刻未発表",
+    "note": "翌日は金沢。北陸2連戦"
+   }
+  ]
+ },
+ {
+  "slug": "local-kanazawa",
+  "kind": "地方開催",
+  "name": "石川県立野球場",
+  "formal": "",
+  "city": "石川県金沢市",
+  "address": "石川県金沢市北塚町東220（西部緑地公園内）",
+  "access": [
+   "金沢駅からバス約15〜30分（路線バスの本数は少なめ）",
+   "車で約15分"
+  ],
+  "parking": "西部緑地公園の駐車場 約3,500台以上（無料）",
+  "capacity": "約17,126人",
+  "gate": "",
+  "areas": [
+   "金沢駅周辺"
+  ],
+  "caution": "バス本数が少ないので帰りの足を要確認",
+  "sources": [
+   "pref.ishikawa.lg.jp",
+   "walkerplus.com"
+  ],
+  "events": [
+   {
+    "date": "2027-07-07",
+    "label": "巨人 - 広島（セ・リーグ）",
+    "time": "開始時刻未発表",
+    "note": "前日は富山。北陸2連戦"
+   }
+  ]
+ },
+ {
+  "slug": "local-akita",
+  "kind": "地方開催",
+  "name": "こまちスタジアム",
+  "formal": "秋田県立野球場",
+  "city": "秋田県秋田市",
+  "address": "秋田県秋田市新屋町字砂奴寄4-5",
+  "access": [
+   "秋田駅西口2番のりばからバス約25分「こまちスタジアム前」下車すぐ"
+  ],
+  "parking": "要確認",
+  "capacity": "約25,000人",
+  "gate": "",
+  "areas": [
+   "秋田駅周辺"
+  ],
+  "caution": "臨時バスの有無を要確認",
+  "sources": [
+   "hb-nippon.com",
+   "bushikaku.net"
+  ],
+  "events": [
+   {
+    "date": "2027-07-27",
+    "label": "楽天 - ロッテ（パ・リーグ）",
+    "time": "開始時刻未発表",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "local-yamagata",
+  "kind": "地方開催",
+  "name": "きらやかスタジアム",
+  "formal": "山形市総合スポーツセンター野球場",
+  "city": "山形県山形市",
+  "address": "山形県山形市落合町1",
+  "access": [
+   "JR仙山線 羽前千歳駅から徒歩約15分",
+   "山交バス「スポーツセンター前」"
+  ],
+  "parking": "要確認",
+  "capacity": "12,272席",
+  "gate": "",
+  "areas": [
+   "山形駅周辺"
+  ],
+  "caution": "収容が小さめ。チケット・宿とも早めに埋まりやすい",
+  "sources": [
+   "hb-nippon.com",
+   "楽天野球団リリース"
+  ],
+  "events": [
+   {
+    "date": "2027-08-24",
+    "label": "楽天 - ソフトバンク（パ・リーグ）",
+    "time": "開始時刻未発表",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "local-morioka",
+  "kind": "地方開催",
+  "name": "きたぎんボールパーク",
+  "formal": "いわて盛岡ボールパーク",
+  "city": "岩手県盛岡市",
+  "address": "岩手県盛岡市永井8地割",
+  "access": [
+   "JR東北本線 岩手飯岡駅から徒歩圏",
+   "盛岡駅から車で約20分"
+  ],
+  "parking": "約1,040台",
+  "capacity": "約20,000人",
+  "gate": "正面にセンターボマトリー（中央出入口）あり。詳細は要確認",
+  "areas": [
+   "盛岡駅周辺"
+  ],
+  "caution": "",
+  "sources": [
+   "city.morioka.iwate.jp",
+   "hb-nippon.com"
+  ],
+  "events": [
+   {
+    "date": "2027-08-31",
+    "label": "楽天 - 西武（パ・リーグ）",
+    "time": "開始時刻未発表",
+    "note": "翌日は弘前。東北2連戦"
+   }
+  ]
+ },
+ {
+  "slug": "local-hirosaki",
+  "kind": "地方開催",
+  "name": "はるか夢球場",
+  "formal": "弘前市運動公園野球場",
+  "city": "青森県弘前市",
+  "address": "青森県弘前市豊田2-3-1",
+  "access": [
+   "弘南鉄道 弘南線 運動公園前駅から徒歩約5分"
+  ],
+  "parking": "周辺に予約制の民間駐車場あり（要確認）",
+  "capacity": "約12,000人（資料により差あり）",
+  "gate": "",
+  "areas": [
+   "弘前駅周辺"
+  ],
+  "caution": "",
+  "sources": [
+   "hb-nippon.com",
+   "楽天野球団リリース"
+  ],
+  "events": [
+   {
+    "date": "2027-09-01",
+    "label": "楽天 - 西武（パ・リーグ）",
+    "time": "開始時刻未発表",
+    "note": "前日は盛岡。東北2連戦"
+   }
+  ]
+ },
+ {
+  "slug": "farm-kamagaya",
+  "kind": "二軍本拠地",
+  "team": "日本ハム",
+  "name": "ファイターズ鎌ケ谷スタジアム",
+  "formal": "",
+  "city": "千葉県鎌ケ谷市",
+  "address": "千葉県鎌ケ谷市中沢459",
+  "access": [
+   "試合日は東武鎌ケ谷駅からシャトルバス（片道200円）",
+   "JR西船橋駅・船橋法典駅から京成バス「ファイターズタウン鎌ヶ谷」下車"
+  ],
+  "parking": "敷地内（試合日 平日1,000円・土日祝1,500円。満車あり）",
+  "capacity": "要確認",
+  "gate": "",
+  "areas": [
+   "西船橋・船橋駅周辺"
+  ],
+  "caution": "2030年に北海道へ移転予定",
+  "sources": [
+   "maruchiba.jp",
+   "iko-yo.net",
+   "city.funabashi.lg.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-03",
+    "label": "日本ハム ファーム公式戦",
+    "time": "2027年の日程は1月下旬に発表される見込み",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "farm-izumi",
+  "kind": "二軍本拠地",
+  "team": "楽天",
+  "name": "森林どりスタジアム泉",
+  "formal": "楽天イーグルス泉練習場",
+  "city": "宮城県仙台市",
+  "address": "宮城県仙台市泉区",
+  "access": [
+   "地下鉄南北線 泉中央駅から路線バス（系統・停留所は要確認）"
+  ],
+  "parking": "要確認",
+  "capacity": "要確認",
+  "gate": "",
+  "areas": [
+   "泉中央駅周辺",
+   "仙台駅周辺"
+  ],
+  "caution": "命名権契約は2026年12月末まで。2027年の愛称を要確認",
+  "sources": [
+   "baseballking.jp",
+   "npb.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-03",
+    "label": "楽天 ファーム公式戦",
+    "time": "2027年の日程は1月下旬に発表される見込み",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "farm-car3219",
+  "kind": "二軍本拠地",
+  "team": "西武",
+  "name": "西武第二球場",
+  "formal": "CAR3219フィールド",
+  "city": "埼玉県所沢市",
+  "address": "埼玉県所沢市（ベルーナドーム隣接）",
+  "access": [
+   "西武狭山線 西武球場前駅（ベルーナドームと同じアクセス）"
+  ],
+  "parking": "ベルーナドーム周辺の駐車場（要確認）",
+  "capacity": "バックネット裏 約240席",
+  "gate": "",
+  "areas": [
+   "所沢駅周辺",
+   "池袋"
+  ],
+  "caution": "ナイター設備は2027年7月稼働予定",
+  "sources": [
+   "baseballking.jp",
+   "pacificleague.com"
+  ],
+  "events": [
+   {
+    "date": "2027-03",
+    "label": "西武 ファーム公式戦",
+    "time": "2027年の日程は1月下旬に発表される見込み",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "farm-urawa",
+  "kind": "二軍本拠地",
+  "team": "ロッテ",
+  "name": "ロッテ浦和球場",
+  "formal": "",
+  "city": "埼玉県さいたま市",
+  "address": "埼玉県さいたま市南区",
+  "access": [
+   "JR武蔵浦和駅から徒歩約10分（要確認）"
+  ],
+  "parking": "要確認",
+  "capacity": "約300人（内野のみ）",
+  "gate": "",
+  "areas": [
+   "武蔵浦和・浦和・大宮"
+  ],
+  "caution": "2030年ごろ千葉県君津市へ移転予定",
+  "sources": [
+   "nikkan-gendai.com"
+  ],
+  "events": [
+   {
+    "date": "2027-03",
+    "label": "ロッテ ファーム公式戦",
+    "time": "2027年の日程は1月下旬に発表される見込み",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "farm-g-town",
+  "kind": "二軍本拠地",
+  "team": "巨人",
+  "name": "ジャイアンツタウンスタジアム",
+  "formal": "",
+  "city": "東京都稲城市",
+  "address": "東京都稲城市矢野口3228 南山95街区1",
+  "access": [
+   "京王相模原線 京王よみうりランド駅・稲城駅から徒歩約15分"
+  ],
+  "parking": "約120台（試合日は駐車券を事前販売）",
+  "capacity": "約2,900席",
+  "gate": "",
+  "areas": [
+   "新宿・調布・川崎方面"
+  ],
+  "caution": "2027年に水族館と一体でグランドオープン予定",
+  "sources": [
+   "timeout.jp",
+   "ticketjam.jp",
+   "gltjp.com"
+  ],
+  "events": [
+   {
+    "date": "2027-03",
+    "label": "巨人 ファーム公式戦",
+    "time": "2027年の日程は1月下旬に発表される見込み",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "farm-moriya",
+  "kind": "二軍本拠地",
+  "team": "ヤクルト",
+  "name": "守谷の新ファーム施設",
+  "formal": "Swallows Wings Square",
+  "city": "茨城県守谷市",
+  "address": "茨城県守谷市野木崎",
+  "access": [
+   "守谷駅西口から車で約12分",
+   "市営バス約16分「峰林荘入口」下車、徒歩約17分"
+  ],
+  "parking": "要確認",
+  "capacity": "内野 約3,000席",
+  "gate": "",
+  "areas": [
+   "守谷駅周辺",
+   "つくば"
+  ],
+  "caution": "2027年3月開業予定。2月の二軍一次キャンプはまだ戸田球場",
+  "sources": [
+   "baseballking.jp",
+   "san-tatsu.jp",
+   "baseballchannel.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-03",
+    "label": "ヤクルト ファーム公式戦",
+    "time": "2027年の日程は1月下旬に発表される見込み",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "farm-yokosuka",
+  "kind": "二軍本拠地",
+  "team": "DeNA",
+  "name": "DOCK OF BAYSTARS YOKOSUKA",
+  "formal": "横須賀スタジアム",
+  "city": "神奈川県横須賀市",
+  "address": "神奈川県横須賀市夏島町2（追浜公園内）",
+  "access": [
+   "京急本線 追浜駅から徒歩（所要時間は要確認）"
+  ],
+  "parking": "要確認",
+  "capacity": "約5,000人",
+  "gate": "",
+  "areas": [
+   "横須賀中央・上大岡・横浜"
+  ],
+  "caution": "",
+  "sources": [
+   "daily.co.jp",
+   "guidoor.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-03",
+    "label": "DeNA ファーム公式戦",
+    "time": "2027年の日程は1月下旬に発表される見込み",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "farm-nagoya-kyujo",
+  "kind": "二軍本拠地",
+  "team": "中日",
+  "name": "ナゴヤ球場",
+  "formal": "",
+  "city": "愛知県名古屋市",
+  "address": "愛知県名古屋市中川区",
+  "access": [
+   "JR尾頭橋駅・名鉄山王駅から徒歩約7分"
+  ],
+  "parking": "要確認",
+  "capacity": "内野のみ 約4,500人",
+  "gate": "",
+  "areas": [
+   "名古屋駅・金山駅周辺"
+  ],
+  "caution": "2030年代前半に移転予定。移転先は2027年5月ごろ決定見込み",
+  "sources": [
+   "baseballchannel.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-03",
+    "label": "中日 ファーム公式戦",
+    "time": "2027年の日程は1月下旬に発表される見込み",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "farm-amagasaki",
+  "kind": "二軍本拠地",
+  "team": "阪神",
+  "name": "日鉄鋼板SGLスタジアム尼崎",
+  "formal": "",
+  "city": "兵庫県尼崎市",
+  "address": "兵庫県尼崎市杭瀬南新町3-3",
+  "access": [
+   "阪神本線 大物駅から徒歩約5分"
+  ],
+  "parking": "専用駐車場の情報なし（周辺コインパーキング）",
+  "capacity": "約3,600席＋臨時外野席800",
+  "gate": "入口は大物駅側（尼崎市イベントチラシの地図より。要確認）",
+  "areas": [
+   "梅田・尼崎駅周辺"
+  ],
+  "caution": "前売りは「甲チケ」のみ。命名権は2028年3月末まで",
+  "sources": [
+   "ticketjam.jp",
+   "city.amagasaki.hyogo.jp",
+   "kobe-np.co.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-03",
+    "label": "阪神 ファーム公式戦",
+    "time": "2027年の日程は1月下旬に発表される見込み",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "farm-yuu",
+  "kind": "二軍本拠地",
+  "team": "広島",
+  "name": "広島東洋カープ由宇練習場",
+  "formal": "",
+  "city": "山口県岩国市",
+  "address": "山口県岩国市由宇町",
+  "access": [
+   "JR山陽本線 由宇駅から防長バス約25分（本数少）またはタクシー"
+  ],
+  "parking": "要確認",
+  "capacity": "要確認",
+  "gate": "",
+  "areas": [
+   "岩国駅周辺",
+   "広島市内"
+  ],
+  "caution": "バスの本数が少なく、帰りの足に注意",
+  "sources": [
+   "wanderlog.com（要照合）"
+  ],
+  "events": [
+   {
+    "date": "2027-02-01",
+    "label": "広島 春季キャンプ 二軍（広島キャンプ）（2/1〜2/6）",
+    "time": "休養日：2/4",
+    "note": ""
+   },
+   {
+    "date": "2027-03",
+    "label": "広島 ファーム公式戦",
+    "time": "2027年の日程は1月下旬に発表される見込み",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "farm-maishima",
+  "kind": "二軍本拠地",
+  "team": "オリックス",
+  "name": "杉本商事バファローズスタジアム舞洲",
+  "formal": "",
+  "city": "大阪府大阪市",
+  "address": "大阪府大阪市此花区（舞洲スポーツアイランド）",
+  "access": [
+   "JR桜島駅前から舞洲アクティブバス（北港観光バス）"
+  ],
+  "parking": "要確認",
+  "capacity": "要確認",
+  "gate": "",
+  "areas": [
+   "USJ周辺・大阪ベイエリア"
+  ],
+  "caution": "",
+  "sources": [
+   "jorudan.co.jp",
+   "navitime.co.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-03",
+    "label": "オリックス ファーム公式戦",
+    "time": "2027年の日程は1月下旬に発表される見込み",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "farm-chikugo",
+  "kind": "二軍本拠地",
+  "team": "ソフトバンク",
+  "name": "HAWKSベースボールパーク筑後",
+  "formal": "タマホームスタジアム筑後",
+  "city": "福岡県筑後市",
+  "address": "福岡県筑後市津島757-1",
+  "access": [
+   "九州新幹線・JR鹿児島本線 筑後船小屋駅から徒歩約5〜7分"
+  ],
+  "parking": "349台（普通車1,200円・要予約）",
+  "capacity": "約3,113席",
+  "gate": "",
+  "areas": [
+   "久留米・博多（新幹線で移動）"
+  ],
+  "caution": "",
+  "sources": [
+   "walkerplus.com",
+   "ticketjam.jp",
+   "pref.fukuoka.lg.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-02-01",
+    "label": "ソフトバンク 春季キャンプ C組（2/1〜2/28）",
+    "time": "",
+    "note": ""
+   },
+   {
+    "date": "2027-03",
+    "label": "ソフトバンク ファーム公式戦",
+    "time": "2027年の日程は1月下旬に発表される見込み",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "farm-nagaoka",
+  "kind": "二軍本拠地",
+  "team": "オイシックス",
+  "name": "本拠地はHARD OFF ECOスタジアム新潟",
+  "formal": "長岡市悠久山野球場",
+  "city": "新潟県長岡市",
+  "address": "新潟県長岡市悠久町400",
+  "access": [
+   "長岡駅東口からバス約15分「悠久山」下車、徒歩2分"
+  ],
+  "parking": "600台",
+  "capacity": "要確認",
+  "gate": "",
+  "areas": [
+   "長岡駅周辺"
+  ],
+  "caution": "エコスタでの主催試合は地方開催ページ（ハードオフ新潟）を参照",
+  "sources": [
+   "sports.yahoo.co.jp",
+   "niigata-kankou.or.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-03",
+    "label": "オイシックス ファーム公式戦",
+    "time": "2027年の日程は1月下旬に発表される見込み",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "farm-shimizu",
+  "kind": "二軍本拠地",
+  "team": "ハヤテ",
+  "name": "静岡市清水庵原球場",
+  "formal": "ちゅ〜るスタジアム清水",
+  "city": "静岡県静岡市",
+  "address": "静岡県静岡市清水区庵原町3000",
+  "access": [
+   "公式戦日はJR清水駅から無料シャトルバス",
+   "路線バス「清水庵原球場入口」下車、徒歩5分"
+  ],
+  "parking": "あり（試合日1,000円・現金のみ）",
+  "capacity": "約10,000人",
+  "gate": "",
+  "areas": [
+   "清水駅・静岡駅周辺"
+  ],
+  "caution": "一部主催試合はしずてつスタジアム草薙",
+  "sources": [
+   "at-s.com",
+   "sports.yahoo.co.jp",
+   "city.shizuoka.lg.jp",
+   "hb-nippon.com"
+  ],
+  "events": [
+   {
+    "date": "2027-03",
+    "label": "ハヤテ ファーム公式戦",
+    "time": "2027年の日程は1月下旬に発表される見込み",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "camp-miyazaki-sunmarine",
+  "kind": "春季キャンプ",
+  "team": "巨人",
+  "name": "ひなたサンマリンスタジアム宮崎",
+  "formal": "",
+  "city": "宮崎県宮崎市",
+  "address": "",
+  "mapQuery": "ひなたサンマリンスタジアム宮崎 宮崎県宮崎市",
+  "access": [],
+  "parking": "要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）",
+  "capacity": "",
+  "gate": "見学エリアと入口は球団のキャンプ案内で確認してください。",
+  "areas": [
+   "宮崎駅周辺",
+   "青島"
+  ],
+  "caution": "",
+  "sources": [
+   "baseballking.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-02-01",
+    "label": "巨人 春季キャンプ 一軍（前半）（2/1〜2/14）",
+    "time": "休養日：2/5, 2/10",
+    "note": ""
+   },
+   {
+    "date": "2027-02-16",
+    "label": "巨人 春季キャンプ 二軍（後半）（2/16〜2/28）",
+    "time": "休養日：2/15, 2/19, 2/24",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "camp-naha",
+  "kind": "春季キャンプ",
+  "team": "巨人",
+  "name": "沖縄セルラースタジアム那覇",
+  "formal": "",
+  "city": "沖縄県那覇市",
+  "address": "",
+  "mapQuery": "沖縄セルラースタジアム那覇 沖縄県那覇市",
+  "access": [],
+  "parking": "要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）",
+  "capacity": "",
+  "gate": "見学エリアと入口は球団のキャンプ案内で確認してください。",
+  "areas": [
+   "那覇市内"
+  ],
+  "caution": "",
+  "sources": [
+   "baseballking.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-02-16",
+    "label": "巨人 春季キャンプ 一軍（後半）（2/16〜2/28）",
+    "time": "休養日：2/19, 2/24",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "camp-takajo",
+  "kind": "春季キャンプ",
+  "team": "巨人",
+  "name": "高城運動公園野球場",
+  "formal": "",
+  "city": "宮崎県都城市",
+  "address": "",
+  "mapQuery": "高城運動公園野球場 宮崎県都城市",
+  "access": [],
+  "parking": "要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）",
+  "capacity": "",
+  "gate": "見学エリアと入口は球団のキャンプ案内で確認してください。",
+  "areas": [
+   "都城駅周辺"
+  ],
+  "caution": "",
+  "sources": [
+   "baseballking.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-02-01",
+    "label": "巨人 春季キャンプ 二軍（前半）（2/1〜2/14）",
+    "time": "休養日：2/5, 2/10",
+    "note": ""
+   },
+   {
+    "date": "2027-02-16",
+    "label": "巨人 春季キャンプ 三軍（後半）（2/16〜3/1）",
+    "time": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "camp-giants-kyujo",
+  "kind": "春季キャンプ",
+  "team": "巨人",
+  "name": "読売ジャイアンツ球場",
+  "formal": "",
+  "city": "神奈川県川崎市",
+  "address": "",
+  "mapQuery": "読売ジャイアンツ球場 神奈川県川崎市",
+  "access": [],
+  "parking": "要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）",
+  "capacity": "",
+  "gate": "見学エリアと入口は球団のキャンプ案内で確認してください。",
+  "areas": [
+   "登戸",
+   "新百合ヶ丘"
+  ],
+  "caution": "",
+  "sources": [
+   "baseballking.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-02-01",
+    "label": "巨人 春季キャンプ 三軍（前半）（2/1〜2/14）",
+    "time": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "camp-ginoza",
+  "kind": "春季キャンプ",
+  "team": "阪神",
+  "name": "バイトするならエントリー宜野座スタジアム",
+  "formal": "",
+  "city": "沖縄県宜野座村",
+  "address": "",
+  "mapQuery": "バイトするならエントリー宜野座スタジアム 沖縄県宜野座村",
+  "access": [],
+  "parking": "要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）",
+  "capacity": "",
+  "gate": "見学エリアと入口は球団のキャンプ案内で確認してください。",
+  "areas": [
+   "恩納村",
+   "名護"
+  ],
+  "caution": "2027年の日程は未発表のため、2026年の実績を載せています。",
+  "sources": [
+   "goal.com"
+  ],
+  "events": [
+   {
+    "date": "2027-02-01",
+    "label": "阪神 春季キャンプ 一軍（未発表（2026年は2/1〜2/25））",
+    "time": "休養日：未発表",
+    "note": "2027年は未発表。2026年の実績です"
+   }
+  ]
+ },
+ {
+  "slug": "camp-gushikawa",
+  "kind": "春季キャンプ",
+  "team": "阪神",
+  "name": "うるま市具志川野球場",
+  "formal": "",
+  "city": "沖縄県うるま市",
+  "address": "",
+  "mapQuery": "うるま市具志川野球場 沖縄県うるま市",
+  "access": [],
+  "parking": "要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）",
+  "capacity": "",
+  "gate": "見学エリアと入口は球団のキャンプ案内で確認してください。",
+  "areas": [
+   "うるま",
+   "北谷"
+  ],
+  "caution": "2027年の日程は未発表のため、2026年の実績を載せています。",
+  "sources": [
+   "goal.com"
+  ],
+  "events": [
+   {
+    "date": "2027-02-01",
+    "label": "阪神 春季キャンプ 二軍（未発表（2026年は2/1〜2/25））",
+    "time": "休養日：未発表",
+    "note": "2027年は未発表。2026年の実績です"
+   }
+  ]
+ },
+ {
+  "slug": "camp-ginowan",
+  "kind": "春季キャンプ",
+  "team": "DeNA",
+  "name": "ユニオンですからスタジアム宜野湾",
+  "formal": "",
+  "city": "沖縄県宜野湾市",
+  "address": "",
+  "mapQuery": "ユニオンですからスタジアム宜野湾 沖縄県宜野湾市",
+  "access": [],
+  "parking": "要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）",
+  "capacity": "",
+  "gate": "見学エリアと入口は球団のキャンプ案内で確認してください。",
+  "areas": [
+   "北谷",
+   "宜野湾",
+   "那覇"
+  ],
+  "caution": "",
+  "sources": [
+   "baystars.co.jp",
+   "baseballking.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-02-01",
+    "label": "DeNA 春季キャンプ A班（2/1〜2/23）",
+    "time": "休養日：2/4, 2/8, 2/12, 2/18",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "camp-kadena",
+  "kind": "春季キャンプ",
+  "team": "DeNA",
+  "name": "嘉手納野球場",
+  "formal": "",
+  "city": "沖縄県嘉手納町",
+  "address": "",
+  "mapQuery": "嘉手納野球場 沖縄県嘉手納町",
+  "access": [],
+  "parking": "要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）",
+  "capacity": "",
+  "gate": "見学エリアと入口は球団のキャンプ案内で確認してください。",
+  "areas": [
+   "北谷",
+   "読谷"
+  ],
+  "caution": "",
+  "sources": [
+   "baystars.co.jp",
+   "baseballking.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-02-01",
+    "label": "DeNA 春季キャンプ B班（2/1〜2/21）",
+    "time": "休養日：2/4, 2/8, 2/12, 2/18",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "camp-tenpuku",
+  "kind": "春季キャンプ",
+  "team": "広島",
+  "name": "天福球場",
+  "formal": "",
+  "city": "宮崎県日南市",
+  "address": "",
+  "mapQuery": "天福球場 宮崎県日南市",
+  "access": [],
+  "parking": "要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）",
+  "capacity": "",
+  "gate": "見学エリアと入口は球団のキャンプ案内で確認してください。",
+  "areas": [
+   "日南",
+   "油津",
+   "宮崎市"
+  ],
+  "caution": "",
+  "sources": [
+   "baseballking.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-02-01",
+    "label": "広島 春季キャンプ 一軍（前半）（2/1〜2/11）",
+    "time": "休養日：2/5",
+    "note": ""
+   },
+   {
+    "date": "2027-02-12",
+    "label": "広島 春季キャンプ 二軍（日南後半）（2/12〜2/25）",
+    "time": "休養日：2/12, 2/22",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "camp-tokoji",
+  "kind": "春季キャンプ",
+  "team": "広島",
+  "name": "東光寺球場",
+  "formal": "",
+  "city": "宮崎県日南市",
+  "address": "",
+  "mapQuery": "東光寺球場 宮崎県日南市",
+  "access": [],
+  "parking": "要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）",
+  "capacity": "",
+  "gate": "見学エリアと入口は球団のキャンプ案内で確認してください。",
+  "areas": [
+   "日南",
+   "油津"
+  ],
+  "caution": "",
+  "sources": [
+   "baseballking.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-02-08",
+    "label": "広島 春季キャンプ 二軍（日南前半）（2/8〜2/11）",
+    "time": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "camp-urasoe",
+  "kind": "春季キャンプ",
+  "team": "ヤクルト",
+  "name": "ANA BALL PARK 浦添",
+  "formal": "",
+  "city": "沖縄県浦添市",
+  "address": "",
+  "mapQuery": "ANA BALL PARK 浦添 沖縄県浦添市",
+  "access": [],
+  "parking": "要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）",
+  "capacity": "",
+  "gate": "見学エリアと入口は球団のキャンプ案内で確認してください。",
+  "areas": [
+   "那覇",
+   "浦添"
+  ],
+  "caution": "",
+  "sources": [
+   "baseballking.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-02-01",
+    "label": "ヤクルト 春季キャンプ 一軍（2/1〜2/28）",
+    "time": "休養日：2/5, 2/12, 2/19, 2/26",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "camp-toda",
+  "kind": "春季キャンプ",
+  "team": "ヤクルト",
+  "name": "ヤクルト戸田球場",
+  "formal": "",
+  "city": "埼玉県戸田市",
+  "address": "",
+  "mapQuery": "ヤクルト戸田球場 埼玉県戸田市",
+  "access": [],
+  "parking": "要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）",
+  "capacity": "",
+  "gate": "見学エリアと入口は球団のキャンプ案内で確認してください。",
+  "areas": [
+   "戸田公園",
+   "浦和"
+  ],
+  "caution": "",
+  "sources": [
+   "baseballking.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-02-01",
+    "label": "ヤクルト 春季キャンプ 二軍（一次）（2/1〜2/11）",
+    "time": "休養日：2/5",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "camp-saitobaru",
+  "kind": "春季キャンプ",
+  "team": "ヤクルト",
+  "name": "西都原運動公園野球場",
+  "formal": "",
+  "city": "宮崎県西都市",
+  "address": "",
+  "mapQuery": "西都原運動公園野球場 宮崎県西都市",
+  "access": [],
+  "parking": "要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）",
+  "capacity": "",
+  "gate": "見学エリアと入口は球団のキャンプ案内で確認してください。",
+  "areas": [
+   "宮崎市内"
+  ],
+  "caution": "",
+  "sources": [
+   "baseballking.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-02-13",
+    "label": "ヤクルト 春季キャンプ 二軍（二次）（2/13〜3/4）",
+    "time": "休養日：2/19, 2/26",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "camp-chatan",
+  "kind": "春季キャンプ",
+  "team": "中日",
+  "name": "Agreスタジアム北谷",
+  "formal": "",
+  "city": "沖縄県北谷町",
+  "address": "",
+  "mapQuery": "Agreスタジアム北谷 沖縄県北谷町",
+  "access": [],
+  "parking": "要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）",
+  "capacity": "",
+  "gate": "見学エリアと入口は球団のキャンプ案内で確認してください。",
+  "areas": [
+   "北谷",
+   "美浜"
+  ],
+  "caution": "",
+  "sources": [
+   "baseballking.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-02-01",
+    "label": "中日 春季キャンプ 一軍（2/1〜2/24）",
+    "time": "休養日：2/4, 2/8, 2/12, 2/16, 2/19",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "camp-yomitan",
+  "kind": "春季キャンプ",
+  "team": "中日",
+  "name": "オキハム読谷平和の森球場",
+  "formal": "",
+  "city": "沖縄県読谷村",
+  "address": "",
+  "mapQuery": "オキハム読谷平和の森球場 沖縄県読谷村",
+  "access": [],
+  "parking": "要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）",
+  "capacity": "",
+  "gate": "見学エリアと入口は球団のキャンプ案内で確認してください。",
+  "areas": [
+   "読谷",
+   "北谷"
+  ],
+  "caution": "",
+  "sources": [
+   "baseballking.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-02-01",
+    "label": "中日 春季キャンプ 二軍（2/1〜2/24）",
+    "time": "休養日：2/4, 2/8, 2/12, 2/16, 2/19",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "camp-ikime",
+  "kind": "春季キャンプ",
+  "team": "ソフトバンク",
+  "name": "アイ・ホーム VITALITY FIELD 生目の杜",
+  "formal": "",
+  "city": "宮崎県宮崎市",
+  "address": "",
+  "mapQuery": "アイ・ホーム VITALITY FIELD 生目の杜 宮崎県宮崎市",
+  "access": [],
+  "parking": "要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）",
+  "capacity": "",
+  "gate": "見学エリアと入口は球団のキャンプ案内で確認してください。",
+  "areas": [
+   "宮崎駅周辺"
+  ],
+  "caution": "",
+  "sources": [
+   "baseball-compass.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-02-01",
+    "label": "ソフトバンク 春季キャンプ B組（2/1〜2/28）",
+    "time": "休養日：2/4, 2/8, 2/12, 2/17, 2/22, 2/26",
+    "note": ""
+   },
+   {
+    "date": "2027-02-09",
+    "label": "ソフトバンク 春季キャンプ A組（2/9〜2/28）",
+    "time": "休養日：2/12, 2/17, 2/22, 2/26",
+    "note": ""
+   },
+   {
+    "date": "2027-02-13",
+    "label": "ソフトバンク 春季キャンプ S組（2/13〜2/28）",
+    "time": "休養日：2/17, 2/22, 2/26",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "camp-nango",
+  "kind": "春季キャンプ",
+  "team": "西武",
+  "name": "南郷中央公園野球場",
+  "formal": "",
+  "city": "宮崎県日南市",
+  "address": "",
+  "mapQuery": "南郷中央公園野球場 宮崎県日南市",
+  "access": [],
+  "parking": "要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）",
+  "capacity": "",
+  "gate": "見学エリアと入口は球団のキャンプ案内で確認してください。",
+  "areas": [
+   "日南",
+   "油津",
+   "宮崎市"
+  ],
+  "caution": "",
+  "sources": [
+   "baseballchannel.jp",
+   "baseballking.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-02-01",
+    "label": "西武 春季キャンプ 一軍（2/1〜2/21）",
+    "time": "休養日：2/4, 2/8, 2/12, 2/17",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "camp-haruno",
+  "kind": "春季キャンプ",
+  "team": "西武",
+  "name": "春野総合運動公園野球場",
+  "formal": "",
+  "city": "高知県高知市",
+  "address": "",
+  "mapQuery": "春野総合運動公園野球場 高知県高知市",
+  "access": [],
+  "parking": "要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）",
+  "capacity": "",
+  "gate": "見学エリアと入口は球団のキャンプ案内で確認してください。",
+  "areas": [
+   "高知市内"
+  ],
+  "caution": "",
+  "sources": [
+   "baseballchannel.jp",
+   "baseballking.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-02-01",
+    "label": "西武 春季キャンプ 二軍・三軍（2/1〜3/3）",
+    "time": "休養日：2/4, 2/8, 2/12, 2/17, 2/22, 2/26",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "camp-nago",
+  "kind": "春季キャンプ",
+  "team": "日本ハム",
+  "name": "Enagicスタジアム名護",
+  "formal": "",
+  "city": "沖縄県名護市",
+  "address": "",
+  "mapQuery": "Enagicスタジアム名護 沖縄県名護市",
+  "access": [],
+  "parking": "要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）",
+  "capacity": "",
+  "gate": "見学エリアと入口は球団のキャンプ案内で確認してください。",
+  "areas": [
+   "名護市内"
+  ],
+  "caution": "",
+  "sources": [
+   "baseball-compass.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-02-01",
+    "label": "日本ハム 春季キャンプ 一軍（2/1〜2/24）",
+    "time": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "camp-kunigami",
+  "kind": "春季キャンプ",
+  "team": "日本ハム",
+  "name": "かいぎんスタジアム国頭",
+  "formal": "",
+  "city": "沖縄県国頭村",
+  "address": "",
+  "mapQuery": "かいぎんスタジアム国頭 沖縄県国頭村",
+  "access": [],
+  "parking": "要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）",
+  "capacity": "",
+  "gate": "見学エリアと入口は球団のキャンプ案内で確認してください。",
+  "areas": [
+   "名護",
+   "本部"
+  ],
+  "caution": "",
+  "sources": [
+   "baseball-compass.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-02-01",
+    "label": "日本ハム 春季キャンプ 二軍（2/1〜2/24）",
+    "time": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "camp-kiyotake",
+  "kind": "春季キャンプ",
+  "team": "オリックス",
+  "name": "清武総合運動公園",
+  "formal": "",
+  "city": "宮崎県宮崎市",
+  "address": "",
+  "mapQuery": "清武総合運動公園 宮崎県宮崎市",
+  "access": [],
+  "parking": "要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）",
+  "capacity": "",
+  "gate": "見学エリアと入口は球団のキャンプ案内で確認してください。",
+  "areas": [
+   "宮崎駅周辺"
+  ],
+  "caution": "",
+  "sources": [
+   "baseballking.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-02-01",
+    "label": "オリックス 春季キャンプ 全体（2/1〜2/28）",
+    "time": "休養日：2/5, 2/10, 2/15, 2/19, 2/22",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "camp-miyakonojo",
+  "kind": "春季キャンプ",
+  "team": "ロッテ",
+  "name": "コアラのマーチスタジアム",
+  "formal": "都城運動公園",
+  "city": "宮崎県都城市",
+  "address": "",
+  "mapQuery": "コアラのマーチスタジアム 宮崎県都城市",
+  "access": [],
+  "parking": "要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）",
+  "capacity": "",
+  "gate": "見学エリアと入口は球団のキャンプ案内で確認してください。",
+  "areas": [
+   "都城駅周辺"
+  ],
+  "caution": "",
+  "sources": [
+   "baseball-compass.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-02-01",
+    "label": "ロッテ 春季キャンプ 一軍（前半）（2/1〜2/11）",
+    "time": "",
+    "note": ""
+   },
+   {
+    "date": "2027-02-14",
+    "label": "ロッテ 春季キャンプ 二軍（後半）（2/14〜2/22）",
+    "time": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "camp-nishizaki",
+  "kind": "春季キャンプ",
+  "team": "ロッテ",
+  "name": "西崎運動公園",
+  "formal": "",
+  "city": "沖縄県糸満市",
+  "address": "",
+  "mapQuery": "西崎運動公園 沖縄県糸満市",
+  "access": [],
+  "parking": "要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）",
+  "capacity": "",
+  "gate": "見学エリアと入口は球団のキャンプ案内で確認してください。",
+  "areas": [
+   "那覇",
+   "糸満"
+  ],
+  "caution": "",
+  "sources": [
+   "baseball-compass.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-02-13",
+    "label": "ロッテ 春季キャンプ 一軍（後半）（2/13〜2/23）",
+    "time": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "camp-ishigaki",
+  "kind": "春季キャンプ",
+  "team": "ロッテ",
+  "name": "石垣市中央運動公園",
+  "formal": "",
+  "city": "沖縄県石垣市",
+  "address": "",
+  "mapQuery": "石垣市中央運動公園 沖縄県石垣市",
+  "access": [],
+  "parking": "要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）",
+  "capacity": "",
+  "gate": "見学エリアと入口は球団のキャンプ案内で確認してください。",
+  "areas": [
+   "石垣市街"
+  ],
+  "caution": "",
+  "sources": [
+   "baseball-compass.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-02-01",
+    "label": "ロッテ 春季キャンプ 二軍（前半）（2/1〜2/12）",
+    "time": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "camp-kin",
+  "kind": "春季キャンプ",
+  "team": "楽天",
+  "name": "金武町ベースボールスタジアム",
+  "formal": "",
+  "city": "沖縄県金武町",
+  "address": "",
+  "mapQuery": "金武町ベースボールスタジアム 沖縄県金武町",
+  "access": [],
+  "parking": "要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）",
+  "capacity": "",
+  "gate": "見学エリアと入口は球団のキャンプ案内で確認してください。",
+  "areas": [
+   "恩納村",
+   "名護"
+  ],
+  "caution": "",
+  "sources": [
+   "baseball-compass.jp",
+   "ryukyushimpo.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-02-01",
+    "label": "楽天 春季キャンプ 一軍（2/1〜2/28）",
+    "time": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "camp-hyuga",
+  "kind": "春季キャンプ",
+  "team": "楽天",
+  "name": "メディキットスタジアム",
+  "formal": "",
+  "city": "宮崎県日向市",
+  "address": "",
+  "mapQuery": "メディキットスタジアム 宮崎県日向市",
+  "access": [],
+  "parking": "要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）",
+  "capacity": "",
+  "gate": "見学エリアと入口は球団のキャンプ案内で確認してください。",
+  "areas": [
+   "日向市駅周辺"
+  ],
+  "caution": "",
+  "sources": [
+   "baseball-compass.jp"
+  ],
+  "events": [
+   {
+    "date": "2027-02-01",
+    "label": "楽天 春季キャンプ 二軍（2/1〜3/4）",
+    "time": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "pro-escon",
+  "kind": "一軍本拠地",
+  "team": "日本ハム",
+  "name": "エスコンフィールドHOKKAIDO",
+  "formal": "",
+  "city": "北海道北広島市",
+  "address": "北海道北広島市Fビレッジ1番地",
+  "access": [
+   "JR北広島駅から徒歩約20分",
+   "シャトルバス"
+  ],
+  "parking": "要確認",
+  "capacity": "要確認",
+  "gate": "",
+  "areas": [
+   "北広島",
+   "札幌"
+  ],
+  "caution": "",
+  "sources": [
+   "球団公式で要照合"
+  ],
+  "events": [
+   {
+    "date": "2027-03-26",
+    "label": "2027年 公式戦開幕",
+    "time": "各試合の日程は球団公式を参照",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "pro-miyagi",
+  "kind": "一軍本拠地",
+  "team": "楽天",
+  "name": "楽天モバイル 最強パーク宮城",
+  "formal": "",
+  "city": "宮城県仙台市",
+  "address": "宮城県仙台市宮城野区宮城野2-11-6",
+  "access": [
+   "JR宮城野原駅から徒歩5分",
+   "榴ヶ岡駅から徒歩7分"
+  ],
+  "parking": "一軍試合日は前売制",
+  "capacity": "要確認",
+  "gate": "",
+  "areas": [
+   "仙台駅周辺"
+  ],
+  "caution": "",
+  "sources": [
+   "球団公式で要照合"
+  ],
+  "events": [
+   {
+    "date": "2027-03-26",
+    "label": "2027年 公式戦開幕",
+    "time": "各試合の日程は球団公式を参照",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "pro-belluna",
+  "kind": "一軍本拠地",
+  "team": "西武",
+  "name": "ベルーナドーム",
+  "formal": "",
+  "city": "埼玉県所沢市",
+  "address": "埼玉県所沢市上山口2135",
+  "access": [
+   "西武狭山線・山口線 西武球場前駅すぐ"
+  ],
+  "parking": "要確認",
+  "capacity": "要確認",
+  "gate": "",
+  "areas": [
+   "所沢",
+   "池袋"
+  ],
+  "caution": "",
+  "sources": [
+   "球団公式で要照合"
+  ],
+  "events": [
+   {
+    "date": "2027-03-26",
+    "label": "2027年 公式戦開幕",
+    "time": "各試合の日程は球団公式を参照",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "pro-zozo",
+  "kind": "一軍本拠地",
+  "team": "ロッテ",
+  "name": "ZOZOマリンスタジアム",
+  "formal": "",
+  "city": "千葉県千葉市",
+  "address": "千葉県千葉市美浜区美浜1",
+  "access": [
+   "JR京葉線 海浜幕張駅から徒歩約15分"
+  ],
+  "parking": "要確認",
+  "capacity": "要確認",
+  "gate": "",
+  "areas": [
+   "海浜幕張"
+  ],
+  "caution": "",
+  "sources": [
+   "球団公式で要照合"
+  ],
+  "events": [
+   {
+    "date": "2027-03-26",
+    "label": "2027年 公式戦開幕",
+    "time": "各試合の日程は球団公式を参照",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "pro-kyocera",
+  "kind": "一軍本拠地",
+  "team": "オリックス",
+  "name": "京セラドーム大阪",
+  "formal": "",
+  "city": "大阪府大阪市",
+  "address": "大阪府大阪市西区千代崎3-中2-1",
+  "access": [
+   "地下鉄長堀鶴見緑地線 ドーム前千代崎駅",
+   "阪神なんば線 ドーム前駅すぐ"
+  ],
+  "parking": "要確認",
+  "capacity": "要確認",
+  "gate": "",
+  "areas": [
+   "なんば",
+   "心斎橋",
+   "弁天町"
+  ],
+  "caution": "準本拠地：ほっともっとフィールド神戸",
+  "sources": [
+   "球団公式で要照合"
+  ],
+  "events": [
+   {
+    "date": "2027-03-26",
+    "label": "2027年 公式戦開幕",
+    "time": "各試合の日程は球団公式を参照",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "pro-fukuoka-dome",
+  "kind": "一軍本拠地",
+  "team": "ソフトバンク",
+  "name": "みずほPayPayドーム福岡",
+  "formal": "",
+  "city": "福岡県福岡市",
+  "address": "福岡県福岡市中央区地行浜2-2-2",
+  "access": [
+   "地下鉄空港線 唐人町駅から徒歩約15分"
+  ],
+  "parking": "要確認",
+  "capacity": "要確認",
+  "gate": "",
+  "areas": [
+   "天神",
+   "博多",
+   "百道浜"
+  ],
+  "caution": "",
+  "sources": [
+   "球団公式で要照合"
+  ],
+  "events": [
+   {
+    "date": "2027-03-26",
+    "label": "2027年 公式戦開幕",
+    "time": "各試合の日程は球団公式を参照",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "pro-tokyo-dome",
+  "kind": "一軍本拠地",
+  "team": "巨人",
+  "name": "東京ドーム",
+  "formal": "",
+  "city": "東京都文京区",
+  "address": "東京都文京区後楽1-3-61",
+  "access": [
+   "JR・都営 水道橋駅、丸ノ内線・南北線 後楽園駅から徒歩すぐ"
+  ],
+  "parking": "要確認",
+  "capacity": "要確認",
+  "gate": "",
+  "areas": [
+   "水道橋",
+   "飯田橋"
+  ],
+  "caution": "",
+  "sources": [
+   "球団公式で要照合"
+  ],
+  "events": [
+   {
+    "date": "2027-03-26",
+    "label": "2027年 公式戦開幕",
+    "time": "各試合の日程は球団公式を参照",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "pro-jingu",
+  "kind": "一軍本拠地",
+  "team": "ヤクルト",
+  "name": "明治神宮野球場",
+  "formal": "",
+  "city": "東京都新宿区",
+  "address": "東京都新宿区霞ヶ丘町3-1",
+  "access": [
+   "銀座線 外苑前駅から徒歩約5分"
+  ],
+  "parking": "要確認",
+  "capacity": "要確認",
+  "gate": "",
+  "areas": [
+   "青山",
+   "新宿",
+   "渋谷"
+  ],
+  "caution": "建て替え計画あり",
+  "sources": [
+   "球団公式で要照合"
+  ],
+  "events": [
+   {
+    "date": "2027-03-26",
+    "label": "2027年 公式戦開幕",
+    "time": "各試合の日程は球団公式を参照",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "pro-hamasta",
+  "kind": "一軍本拠地",
+  "team": "DeNA",
+  "name": "横浜スタジアム",
+  "formal": "",
+  "city": "神奈川県横浜市",
+  "address": "神奈川県横浜市中区横浜公園",
+  "access": [
+   "JR関内駅から徒歩約2分",
+   "みなとみらい線 日本大通り駅"
+  ],
+  "parking": "要確認",
+  "capacity": "要確認",
+  "gate": "",
+  "areas": [
+   "関内",
+   "桜木町",
+   "みなとみらい"
+  ],
+  "caution": "",
+  "sources": [
+   "球団公式で要照合"
+  ],
+  "events": [
+   {
+    "date": "2027-03-26",
+    "label": "2027年 公式戦開幕",
+    "time": "各試合の日程は球団公式を参照",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "pro-vantelin",
+  "kind": "一軍本拠地",
+  "team": "中日",
+  "name": "バンテリンドーム ナゴヤ",
+  "formal": "",
+  "city": "愛知県名古屋市",
+  "address": "愛知県名古屋市東区大幸南1-1-1",
+  "access": [
+   "地下鉄名城線 ナゴヤドーム前矢田駅から徒歩約5分"
+  ],
+  "parking": "要確認",
+  "capacity": "要確認",
+  "gate": "",
+  "areas": [
+   "名古屋駅",
+   "栄"
+  ],
+  "caution": "",
+  "sources": [
+   "球団公式で要照合"
+  ],
+  "events": [
+   {
+    "date": "2027-03-26",
+    "label": "2027年 公式戦開幕",
+    "time": "各試合の日程は球団公式を参照",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "pro-koshien",
+  "kind": "一軍本拠地",
+  "team": "阪神",
+  "name": "阪神甲子園球場",
+  "formal": "",
+  "city": "兵庫県西宮市",
+  "address": "兵庫県西宮市甲子園町1-82",
+  "access": [
+   "阪神本線 甲子園駅から徒歩約2分"
+  ],
+  "parking": "なし（公共交通を案内）",
+  "capacity": "要確認",
+  "gate": "",
+  "areas": [
+   "梅田",
+   "三宮",
+   "尼崎"
+  ],
+  "caution": "京セラドーム大阪でも主催（3月・8月）",
+  "sources": [
+   "球団公式で要照合"
+  ],
+  "events": [
+   {
+    "date": "2027-03-26",
+    "label": "2027年 公式戦開幕",
+    "time": "各試合の日程は球団公式を参照",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "slug": "pro-mazda",
+  "kind": "一軍本拠地",
+  "team": "広島",
+  "name": "MAZDA Zoom-Zoom スタジアム広島",
+  "formal": "",
+  "city": "広島県広島市",
+  "address": "広島県広島市南区南蟹屋2-3-1",
+  "access": [
+   "JR広島駅から徒歩約10分"
+  ],
+  "parking": "要確認",
+  "capacity": "要確認",
+  "gate": "",
+  "areas": [
+   "広島駅周辺"
+  ],
+  "caution": "",
+  "sources": [
+   "球団公式で要照合"
+  ],
+  "events": [
+   {
+    "date": "2027-03-26",
+    "label": "2027年 公式戦開幕",
+    "time": "各試合の日程は球団公式を参照",
+    "note": ""
+   }
+  ]
+ }
+]
