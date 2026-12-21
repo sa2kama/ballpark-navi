@@ -4,7 +4,7 @@
   "description": "",
   "scripts": {
     "dev": "astro dev",
-    "build": "node setup.mjs && node data-src/gen.mjs && astro build"
+    "build": "node data-src/gen.mjs && astro build"
   },
   "keywords": [],
   "author": "",

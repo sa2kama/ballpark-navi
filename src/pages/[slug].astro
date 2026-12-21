@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import data from '../data/stadiums.json';
+import { rakutenTravelLink } from '../data/affiliate.js';
 
 export function getStaticPaths() {
   return data.map((s) => ({ params: { slug: s.slug }, props: { s } }));
@@ -25,12 +26,13 @@ const routes = s.access.map((t) => {
   const mode = /徒歩/.test(t) && !/バス|車|モノレール|電車|鉄道|線/.test(m ? m[3] : t) ? 'walk' : /車|タクシー/.test(t) && !/バス/.test(t) ? 'car' : /バス/.test(m ? m[3] : t) ? 'bus' : 'walk';
   return m ? { from: m[2] ? `${m[1]}・${m[2]}` : m[1], leg: m[3], mode } : { from: '', leg: t, mode };
 });
+const rakuten = rakutenTravelLink(s.address || s.city);
 const legLabel = { walk: '徒歩', bus: 'バス', car: '車' };
 const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ごとに主催球団が案内します。チケット発売後に追記します。';
 ---
 <Base title={`${s.name}の行き方・近くのホテル・駐車場｜球場遠征ナビ`} description={`${s.name}${s.formal ? `（${s.formal}）` : ''}への行き方を図で解説。入場ゲート、駐車場、泊まるエリアと近くのホテルの空室。`}>
 
-<style>
+<style is:global>
 .hero{background:var(--field);color:var(--field-ink);padding:22px 0 34px}
 .hero h1{font-size:clamp(28px,5vw,46px);font-weight:900;margin:10px 0 6px}
 .hero .sub{opacity:.85}
@@ -43,7 +45,7 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
   <div class="sub">{s.formal && `${s.formal}・`}{s.city}</div>
 </div></div>
 
-<style>
+<style is:global>
 .hotel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:-22px;position:relative}
 .hrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .hrow input{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink)}
@@ -69,16 +71,16 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
     <ul class="hl" id="hl"></ul>
     <div class="empty" id="hempty">
       <strong>ここに空室と料金が自動で並びます</strong>
-      <div class="note">楽天トラベルの空室検索（球場から半径3km）につながると表示されます。</div>
+      <div class="note">空室の自動表示は準備中です。今は楽天トラベルの宿一覧から探せます。</div>
       <div class="hrow" style="justify-content:center;margin-top:12px">
-        <a class="btn red" href="https://travel.rakuten.co.jp/" rel="nofollow sponsored">楽天トラベルで探す</a>
+        <a class="btn red" href={rakuten} rel="nofollow sponsored">楽天トラベルで{s.city.match(/^.+?[都道府県]/)?.[0] || ''}の宿を探す</a>
         <a class="btn" href="https://www.jalan.net/" rel="nofollow sponsored">じゃらんで探す</a>
       </div>
     </div>
   </div>
 </div>
 
-<style>
+<style is:global>
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
 .route{list-style:none;margin:0 0 14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
@@ -106,7 +108,7 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
         <li class={`leg ${r.mode}`}><div class="d"><span></span></div><div class="lb"><em>{legLabel[r.mode]}</em>{r.leg}</div></li>
         <li class="node goal"><div class="d"><span></span></div><div class="nm">{s.name}</div></li>
       </ol>
-    )) : <div class="box">公共交通での行き方は調査中です。球団のキャンプ案内か自治体の観光案内を確認してください。</div>}
+    )) : <div class="box">{s.city}にあります。キャンプ地は車での来場が中心です。地図で場所と周辺の道路を確認してください。</div>}
     {s.address && <p class="note">住所：{s.address}</p>}
   </div>
   <div>
@@ -118,7 +120,7 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
 
 <section class="blk"><div class="wrap cols">
   <div class="box warn"><h3>入場ゲート・入口</h3><p style="margin:0">{gate}</p></div>
-  <div class="box"><h3>駐車場</h3><p style="margin:0">{s.parking || '要確認'}</p></div>
+  {s.parking && <div class="box"><h3>駐車場</h3><p style="margin:0">{s.parking}</p></div>}
   {s.capacity && <div class="box"><h3>収容人数</h3><p style="margin:0;font-size:22px;font-weight:900">{s.capacity}</p></div>}
   {s.caution && <div class="box"><h3>注意</h3><p style="margin:0">{s.caution}</p></div>}
 </div></section>
@@ -129,7 +131,7 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
   <div style="display:flex;flex-wrap:wrap;gap:10px">{s.areas.map((a) => <span class="box" style="padding:10px 16px;font-weight:700">{a}</span>)}</div>
 </div></section>)}
 
-<style>
+<style is:global>
 .ev{width:100%;border-collapse:collapse;background:var(--panel)}
 .ev td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 .ev td:first-child{font-weight:900;white-space:nowrap;width:1%}
@@ -142,7 +144,7 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
 </div></section>
 
 <section class="blk"><div class="wrap note">
-  <p>出典：{s.sources.join('、')}（2026年12月時点）</p>
+  <p>{s.sources.length ? `出典：${s.sources.join('、')}（2026年12月時点）` : '情報は2026年12月時点の公開情報をもとにしています。'}</p>
 </div></section>
 
 <script>
