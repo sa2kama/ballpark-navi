@@ -4,7 +4,7 @@ import data from '../data/stadiums.json';
 import { rakutenTravelLink } from '../data/affiliate.js';
 import Encoding from 'encoding-japanese';
 import lists from '../../data-src/hotel-lists.json';
-import { RAKUTEN_AFF } from '../data/affiliate.js';
+import { RAKUTEN_AFF, PREF, prefOfText } from '../data/affiliate.js';
 
 export function getStaticPaths() {
   return data.map((s) => ({ params: { slug: s.slug }, props: { s } }));
@@ -60,7 +60,11 @@ const bookLink = (n) => `https://hb.afl.rakuten.co.jp/hgc/${RAKUTEN_AFF}/?pc=${e
 const aff = (u) => `https://hb.afl.rakuten.co.jp/hgc/${RAKUTEN_AFF}/?pc=${encodeURIComponent(u)}`;
 const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 const nextEv = s.events.map((e) => e.date).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= today).sort()[0] || '';
-const area = L && L.area;
+const prefName = prefOfText(venueAddr) || prefOfText(s.city);
+const area = L && (L.area || (prefName && { chu: PREF[prefName], shou: '', sai: '', label: prefName }));
+const areaUrl = (a) => `https://search.travel.rakuten.co.jp/ds/vacant/searchVacant?f_cd=02&f_dai=japan&f_chu=${a.chu}${a.shou ? `&f_shou=${a.shou}` : ''}${a.sai ? `&f_sai=${a.sai}` : ''}&f_image=1&f_hyoji=30`;
+const carAlways = s.kind === '春季キャンプ';
+const carUrl = 'https://cars.travel.rakuten.co.jp/';
 const routeLink = (a) => 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(a) + '&destination=' + encodeURIComponent(venueAddr || `${s.name} ${s.city}`) + '&travelmode=transit';
 const BAND = { '低': '低価格（〜7,000円）', '中': '中価格（7,000〜15,000円）', '高': '高価格（15,000円〜）' };
 const legLabel = { walk: '徒歩', bus: 'バス', car: '車' };
@@ -92,7 +96,7 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
 .hctl{display:flex;flex-wrap:wrap;gap:10px}.hctl label{display:grid;gap:4px;font-size:13px;font-weight:700}.hctl select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .hl{list-style:none;margin:14px 0 6px;padding:0;display:grid;gap:10px}
 .hl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
-.hl li[hidden]{display:none}
+.hl li[hidden],#carbtn[hidden]{display:none}
 .hn{display:flex;gap:10px;align-items:flex-start}.hn b{display:block;font-size:16px;line-height:1.35}
 .no{flex:none;width:26px;height:26px;border-radius:50%;background:var(--field);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center}
 .hd{text-align:right;font-size:13px;color:var(--mute)}.hd .km{display:block;font-size:22px;font-weight:900;color:var(--ink)}
@@ -116,7 +120,8 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
     {L && <>
       <div class="datebox">
         <label>宿泊日（チェックイン）<input type="date" id="hdate" value={nextEv} min={today}></label>
-        {area && <a class="btn red big" id="areabtn" data-chu={area.chu} data-shou={area.shou} data-sai={area.sai} href={aff(`https://search.travel.rakuten.co.jp/ds/vacant/searchVacant?f_dai=japan&f_chu=${area.chu}&f_shou=${area.shou}&f_sai=${area.sai}`)} rel="nofollow sponsored" target="_blank">この日の{area.label}の空室と料金を楽天で一覧</a>}
+        {area && <a class="btn red big" id="areabtn" data-base={areaUrl(area)} href={aff(areaUrl(area))} rel="nofollow sponsored" target="_blank">この日の{area.label}の空室と料金を楽天で一覧</a>}
+        <a class="btn" id="carbtn" href={aff(carUrl)} rel="nofollow sponsored" target="_blank" hidden={!carAlways} style="justify-content:center">🚗 車が便利な球場です：レンタカーを楽天トラベルで探す</a>
         <p class="note" style="margin:0">日付を変えると、下のボタンがその日の料金・空室ページに切り替わります（大人1名・1室・1泊）。</p>
       </div>
       <div id="apiwrap" hidden>
@@ -246,7 +251,7 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
     const q = dq();
     document.querySelectorAll('a.dl').forEach((a) => { a.href = aff(`https://hotel.travel.rakuten.co.jp/hotelinfo/plan/${a.dataset.no}${q ? '?' + q + '&f_no=' + a.dataset.no : ''}`); });
     const b = document.getElementById('areabtn');
-    if (b) b.href = aff(`https://search.travel.rakuten.co.jp/ds/vacant/searchVacant?f_cd=04&f_dai=japan&f_chu=${b.dataset.chu}&f_shou=${b.dataset.shou}&f_sai=${b.dataset.sai}&f_image=1&f_hyoji=30${q ? '&' + q : ''}`);
+    if (b) b.href = aff(b.dataset.base + (q ? '&' + q : ''));
   };
   const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const cards = document.getElementById('cards');
@@ -321,6 +326,9 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
         draw();
       }
       meta.textContent = `${items.length}軒の宿（球場からの距離を計算済み ${ok}軒）。料金と空室は予約ページで確認できます。`;
+      const ds = items.map((li) => +li.dataset.d).filter((x) => x >= 0);
+      const cb = document.getElementById('carbtn');
+      if (cb && ds.length && Math.min(...ds) > 2.5) cb.hidden = false;
     })();
   }
 }
