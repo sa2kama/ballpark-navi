@@ -2,93 +2,189 @@
 import Base from '../layouts/Base.astro';
 import data from '../data/stadiums.json';
 
-const fmt = (d) => {
-  const [y, m, day] = d.split('-').map(Number);
-  const w = '日月火水木金土'[new Date(y, m - 1, day).getDay()];
-  return `${m}/${day}（${w}）`;
-};
-// 日付が決まっている予定だけを日付ごとにまとめる
-const byDate = {};
-for (const s of data) for (const e of s.events) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date) || s.kind === '一軍本拠地') continue;
-  (byDate[e.date] ||= []).push({ ...e, s });
-}
-const dates = Object.keys(byDate).sort();
-const months = [...new Set(dates.map((d) => d.slice(0, 7)))];
-const kinds = [
-  ['春季キャンプ', '2月の沖縄・宮崎・高知'],
-  ['二軍本拠地', 'ファームの14球団'],
-  ['地方開催', '一軍公式戦の地方球場'],
-  ['一軍本拠地', '12球団のホーム'],
+const REGION = [
+  ['北海道・東北', ['北海道', '青森県', '岩手県', '宮城県', '秋田県', '山形県', '福島県']],
+  ['関東', ['茨城県', '栃木県', '群馬県', '埼玉県', '千葉県', '東京都', '神奈川県']],
+  ['中部', ['新潟県', '富山県', '石川県', '福井県', '山梨県', '長野県', '岐阜県', '静岡県', '愛知県']],
+  ['近畿', ['三重県', '滋賀県', '京都府', '大阪府', '兵庫県', '奈良県', '和歌山県']],
+  ['中国・四国', ['鳥取県', '島根県', '岡山県', '広島県', '山口県', '徳島県', '香川県', '愛媛県', '高知県']],
+  ['九州・沖縄', ['福岡県', '佐賀県', '長崎県', '熊本県', '大分県', '宮崎県', '鹿児島県', '沖縄県']],
 ];
+const prefOf = (s) => (s.match(/^.+?[都道府県]/) || [''])[0];
+const items = data.map((s) => {
+  const pref = prefOf(s.city);
+  return {
+    slug: s.slug, name: s.name, formal: s.formal, kind: s.kind, team: s.team || '', city: s.city, pref,
+    region: (REGION.find(([, ps]) => ps.includes(pref)) || [''])[0],
+    events: s.events.filter((e) => /^\d{4}-\d{2}-\d{2}$/.test(e.date) && s.kind !== '一軍本拠地').map((e) => ({ d: e.date, l: e.label })),
+    teams: [...new Set([s.team, ...s.events.map((e) => (e.label.match(/^(\S+?) /) || [])[1])].join('・').split(/[・\s-]+/).filter(Boolean))],
+  };
+});
+const TEAMS = ['巨人', '阪神', 'DeNA', '広島', 'ヤクルト', '中日', 'ソフトバンク', '日本ハム', 'オリックス', '楽天', '西武', 'ロッテ', 'オイシックス', 'ハヤテ'];
+const KINDS = ['春季キャンプ', '二軍本拠地', '地方開催', '一軍本拠地'];
 ---
-<Base title="球場遠征ナビ（仮）｜プロ野球の遠征ホテルと行き方" description="プロ野球の地方開催・二軍・春季キャンプへの遠征ガイド。日程から球場、球場から近いホテルへ。">
+<Base title="球場遠征ナビ｜プロ野球の遠征ホテルと球場への行き方" description="プロ野球の春季キャンプ・二軍・地方開催・一軍本拠地への遠征ガイド。球場名やカレンダーから探して、行き方と近くの宿をチェック。">
 
-<style>
-.top{background:var(--field);color:var(--field-ink);padding:34px 0 30px}
-.top h1{font-size:clamp(30px,5.5vw,48px);font-weight:900;line-height:1.08}
-.top p{max-width:34em;opacity:.9;margin:12px 0 0}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;max-width:560px}
-.tabs a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;background:#fff;color:#123;font-weight:900;text-decoration:none;font-size:17px}
+<style is:global>
+.top{color:var(--field-ink);padding:40px 0 0;background:linear-gradient(100deg,var(--field) 0%,color-mix(in srgb,var(--field) 82%,transparent) 42%,color-mix(in srgb,var(--field) 20%,transparent) 100%),url(./hero.svg) center 60%/cover no-repeat,var(--field)}
+.top h1{text-shadow:0 2px 14px rgba(0,0,0,.25)}
+.top h1{font-size:clamp(28px,5vw,44px);font-weight:900;line-height:1.1}
+.top p{opacity:.9;margin:10px 0 18px;max-width:36em}
+.tabs{display:flex;gap:6px}
+.tabs button{font:inherit;font-weight:900;font-size:16px;flex:1;max-width:240px;min-height:52px;border:0;border-radius:12px 12px 0 0;background:rgba(255,255,255,.14);color:var(--field-ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 </style>
 <div class="top"><div class="wrap">
-  <h1>日程から、球場へ。<br>球場から、今夜の宿へ。</h1>
-  <p>地方開催・二軍・春季キャンプの遠征に。行き方の図、入場口、駐車場と、近いホテルの空室をひとつのページで。</p>
-  <div class="tabs"><a href="#kyujo">球場から探す</a><a href="#nittei">日程から探す</a></div>
+  <h1>球場への行き方と、近くの宿。</h1>
+  <p>春季キャンプ・二軍・地方開催・一軍本拠地、{data.length}か所の球場から探せます。</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-kyujo" aria-selected="true" aria-controls="kyujo">球場から探す</button>
+    <button role="tab" id="t-nittei" aria-selected="false" aria-controls="nittei">日程から探す</button>
+  </div>
 </div></div>
 
-<style>
-.genre{display:grid;gap:10px}
-.genre details{background:var(--panel);border:1px solid var(--line);border-radius:14px}
-.genre summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;min-height:60px}
-.genre summary::-webkit-details-marker{display:none}
-.genre summary b{font-size:19px}
-.genre summary::after{content:"＋";font-weight:900;color:var(--red);font-size:20px}
-.genre details[open] summary::after{content:"－"}
-.genre ul{list-style:none;margin:0;padding:0 10px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
-.genre li a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;background:var(--bg)}
-.genre li small{display:block;color:var(--mute);font-size:13px}
+<style is:global>
+.panel{padding:22px 0 10px}
+.search{display:flex;gap:8px}
+.search input{flex:1;font:inherit;font-size:16px;min-height:50px;padding:0 16px;border:2px solid var(--ink);border-radius:12px;background:var(--panel);color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.chips button{font:inherit;font-weight:700;font-size:14px;white-space:nowrap;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:var(--panel);color:var(--ink);cursor:pointer;flex:none}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.sel select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+.count{margin:14px 0 8px;font-weight:700}
+.res{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.res a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;min-height:64px}
+.res b{font-size:16px}
+.res .k{font-size:12px;font-weight:700;color:var(--red)}
+.none{padding:20px;text-align:center;color:var(--mute)}
 </style>
-<section class="blk" id="kyujo" style="border-top:0"><div class="wrap">
-  <h2>球場から探す</h2>
-  <div class="genre">
-    {kinds.map(([k, sub]) => {
-      const ss = data.filter((s) => s.kind === k);
-      return (
-        <details id={k}>
-          <summary><span><b>{k}</b> <span class="note">{sub}・{ss.length}か所</span></span></summary>
-          <ul>{ss.map((s) => <li><a href={`./${s.slug}.html`}>{s.name}<small>{s.team ? `${s.team}・` : ''}{s.city}</small></a></li>)}</ul>
-        </details>
-      );
-    })}
+<section class="panel" id="kyujo" role="tabpanel" aria-labelledby="t-kyujo"><div class="wrap">
+  <div class="search">
+    <input id="q" type="search" placeholder="球場名・球団・地名で検索（例：宮崎、巨人、甲子園）" aria-label="球場を検索">
+  </div>
+  <div class="chips" id="kinds" role="group" aria-label="ジャンル">
+    <button aria-pressed="true" data-k="">すべて</button>
+    {KINDS.map((k) => <button aria-pressed="false" data-k={k}>{k}</button>)}
+  </div>
+  <div class="sel">
+    <select id="team" aria-label="球団で絞り込む"><option value="">すべての球団</option>{TEAMS.map((t) => <option>{t}</option>)}</select>
+    <select id="region" aria-label="地方で絞り込む"><option value="">すべての地方</option>{REGION.map(([r]) => <option>{r}</option>)}</select>
+  </div>
+  <div class="count" id="count"></div>
+  <ul class="res" id="res"></ul>
+</div></section>
+
+<style is:global>
+.cal{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;max-width:520px}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cal-h b{font-size:19px}
+.cal-h button{font:inherit;font-size:20px;font-weight:900;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}
+.cal-h button:disabled{opacity:.3;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.grid .w{font-size:12px;font-weight:700;color:var(--mute);padding:4px 0}
+.grid button{font:inherit;font-size:15px;aspect-ratio:1;border:0;border-radius:10px;background:transparent;color:var(--ink);position:relative;cursor:default}
+.grid button.has{background:var(--bg);font-weight:900;cursor:pointer}
+.grid button.has::after{content:"";position:absolute;left:50%;bottom:6px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--red)}
+.grid button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid button.sun{color:var(--red)}
+.calwrap{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.calwrap{grid-template-columns:minmax(0,1fr)}}
+.day h3{font-size:20px;margin-bottom:10px}
+</style>
+<section class="panel" id="nittei" role="tabpanel" aria-labelledby="t-nittei" hidden><div class="wrap">
+  <div class="chips" id="ckinds" role="group" aria-label="ジャンル" style="padding-top:0">
+    <button aria-pressed="true" data-k="">すべて</button>
+    {['春季キャンプ', '二軍本拠地', '地方開催'].map((k) => <button aria-pressed="false" data-k={k}>{k}</button>)}
+  </div>
+  <div class="calwrap" style="margin-top:8px">
+    <div class="cal">
+      <div class="cal-h"><button id="prev" aria-label="前の月">‹</button><b id="ym"></b><button id="next" aria-label="次の月">›</button></div>
+      <div class="grid" id="grid"></div>
+      <p class="note" style="margin:8px 0 0">赤い点のある日に予定があります。二軍の公式戦は2027年1月下旬の日程発表後に追加します。</p>
+    </div>
+    <div class="day" id="day"></div>
   </div>
 </div></section>
 
-<style>
-.mon{font-size:15px;font-weight:900;margin:18px 0 8px;color:var(--mute)}
-.days{display:grid;gap:8px}
-.days details{background:var(--panel);border:1px solid var(--line);border-radius:12px}
-.days summary{cursor:pointer;list-style:none;display:flex;gap:14px;align-items:center;padding:12px 16px;min-height:52px}
-.days summary::-webkit-details-marker{display:none}
-.days summary b{font-size:18px;min-width:6.5em}
-.days ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;gap:6px}
-.days li a{display:block;padding:10px 12px;border-radius:10px;background:var(--bg);text-decoration:none}
-</style>
-<section class="blk" id="nittei"><div class="wrap">
-  <h2>日程から探す</h2>
-  <p class="note" style="margin-top:0">日付が決まっている予定だけを載せています。二軍の公式戦は2027年1月下旬の発表後に追加します。</p>
-  {months.map((mo) => (
-    <>
-      <div class="mon">{+mo.slice(5)}月</div>
-      <div class="days">
-        {dates.filter((d) => d.startsWith(mo)).map((d) => (
-          <details>
-            <summary><b>{fmt(d)}</b><span class="note">{byDate[d].length}件</span></summary>
-            <ul>{byDate[d].map((e) => <li><a href={`./${e.s.slug}.html`}><b>{e.s.name}</b><br><span class="note">{e.label}</span></a></li>)}</ul>
-          </details>
-        ))}
-      </div>
-    </>
-  ))}
-</div></section>
+<script id="data" type="application/json" set:html={JSON.stringify(items)}></script>
+<script>
+{
+  const items = JSON.parse(document.getElementById('data').textContent);
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+  // タブ
+  const tabs = { kyujo: $('t-kyujo'), nittei: $('t-nittei') };
+  function show(name) {
+    for (const [k, b] of Object.entries(tabs)) { b.setAttribute('aria-selected', String(k === name)); $(k).hidden = k !== name; }
+  }
+  tabs.kyujo.addEventListener('click', () => { show('kyujo'); history.replaceState(null, '', '#kyujo'); });
+  tabs.nittei.addEventListener('click', () => { show('nittei'); history.replaceState(null, '', '#nittei'); });
+  const fromHash = () => show(location.hash === '#nittei' ? 'nittei' : 'kyujo');
+  addEventListener('hashchange', fromHash); fromHash();
+
+  // 球場検索
+  let kind = '';
+  const norm = (s) => s.toLowerCase().replace(/[ァ-ン]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+  function search() {
+    const q = norm($('q').value.trim()); const team = $('team').value; const region = $('region').value;
+    const hit = items.filter((s) => (!kind || s.kind === kind) && (!team || s.teams.includes(team)) && (!region || s.region === region)
+      && (!q || norm([s.name, s.formal, s.team, s.city, s.kind, ...s.teams].join(' ')).includes(q)));
+    $('count').textContent = `${hit.length}件`;
+    $('res').innerHTML = hit.length ? hit.map((s) => `<li><a href="./${esc(s.slug)}.html"><span class="k">${esc(s.kind)}</span><br><b>${esc(s.name)}</b><br><span class="note">${esc(s.team ? s.team + '・' : '')}${esc(s.city)}</span></a></li>`).join('')
+      : '<li class="none">見つかりませんでした。キーワードを変えるか、絞り込みを外してください。</li>';
+  }
+  $('kinds').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    kind = b.dataset.k; $('kinds').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); search();
+  });
+  ['q', 'team', 'region'].forEach((id) => $(id).addEventListener('input', search));
+  search();
+
+  // カレンダー
+  let ckind = '';
+  const byDate = () => {
+    const m = {};
+    for (const s of items) if (!ckind || s.kind === ckind) for (const e of s.events) (m[e.d] ||= []).push({ ...e, s });
+    return m;
+  };
+  let map = byDate();
+  const all = Object.keys(map).sort();
+  const months = [...new Set(all.map((d) => d.slice(0, 7)))];
+  let mi = 0, picked = all[0];
+  const W = '日月火水木金土';
+  function drawCal() {
+    const [y, m] = months[mi].split('-').map(Number);
+    $('ym').textContent = `${y}年${m}月`;
+    $('prev').disabled = mi === 0; $('next').disabled = mi === months.length - 1;
+    const first = new Date(y, m - 1, 1).getDay(); const days = new Date(y, m, 0).getDate();
+    let h = [...W].map((w) => `<div class="w">${w}</div>`).join('') + '<span></span>'.repeat(first);
+    for (let d = 1; d <= days; d++) {
+      const key = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const has = !!map[key]; const sun = new Date(y, m - 1, d).getDay() === 0;
+      h += `<button type="button" class="${has ? 'has' : ''} ${sun ? 'sun' : ''}" data-d="${key}" aria-pressed="${key === picked}" ${has ? '' : 'disabled'} aria-label="${m}月${d}日${has ? '、予定あり' : ''}">${d}</button>`;
+    }
+    $('grid').innerHTML = h;
+  }
+  function drawDay() {
+    const list = map[picked] || [];
+    if (!picked || !list.length) { $('day').innerHTML = '<p class="note">カレンダーで日付を選んでください。</p>'; return; }
+    const [y, m, d] = picked.split('-').map(Number);
+    $('day').innerHTML = `<h3>${m}月${d}日（${W[new Date(y, m - 1, d).getDay()]}）の予定 ${list.length}件</h3><ul class="res" style="grid-template-columns:1fr">${list.map((e) => `<li><a href="./${esc(e.s.slug)}.html"><span class="k">${esc(e.s.kind)}</span><br><b>${esc(e.s.name)}</b><br><span class="note">${esc(e.l)}</span></a></li>`).join('')}</ul>`;
+  }
+  $('grid').addEventListener('click', (e) => {
+    const b = e.target.closest('button.has'); if (!b) return;
+    picked = b.dataset.d; drawCal(); drawDay();
+  });
+  $('prev').addEventListener('click', () => { if (mi > 0) { mi--; drawCal(); } });
+  $('next').addEventListener('click', () => { if (mi < months.length - 1) { mi++; drawCal(); } });
+  $('ckinds').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    ckind = b.dataset.k; $('ckinds').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    map = byDate(); if (!map[picked]) picked = Object.keys(map).sort().find((d) => d.startsWith(months[mi])) || ''; drawCal(); drawDay();
+  });
+  drawCal(); drawDay();
+}
+</script>
 </Base>

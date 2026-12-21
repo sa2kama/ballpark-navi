@@ -89,6 +89,19 @@ for (const [team, slug, name, addr, access, parking, areas, caution] of src.pro)
   });
 }
 
-for (const s of out) s.events.sort((a, b) => a.date.localeCompare(b.date));
+// 表示用の整理：調査メモ（要確認など）をページに出さない
+const tidy = (v) => (v || '').replace(/（番地は要確認）/g, '').replace(/（系統・停留所は要確認）/g, '').replace(/（所要時間は要確認）/g, '').replace(/（試合日の臨時バスは要確認）/g, '（試合日は臨時バスが出る場合があります）').replace(/（無料。試合日は要確認）/g, '（無料。試合日は運用が変わる場合があります）').replace(/（尼崎市イベントチラシの地図より。要確認）/g, '').replace(/。詳細は要確認/g, '').replace(/（要確認）/g, '（目安）').replace(/（要照合）/g, '').trim();
+const blank = (v) => (!v || /^要確認/.test(v) ? '' : tidy(v));
+for (const s of out) {
+  s.events.sort((a, b) => a.date.localeCompare(b.date));
+  s.address = tidy(s.address);
+  s.access = s.access.map(tidy).filter(Boolean);
+  s.parking = blank(s.parking).replace(/（目安）/g, '');
+  s.capacity = blank(s.capacity);
+  s.gate = blank(s.gate).replace(/。?（目安）|（[^）]*より。?目安）/g, '');
+  s.caution = /要確認|要調査|再確認|想定/.test(s.caution || '') ? '' : s.caution;
+  s.sources = s.sources.map(tidy).filter((x) => x && !/要照合/.test(x));
+  if (s.kind === '春季キャンプ') s.parking = 'キャンプ期間中の駐車場の場所と料金は、球団・自治体のキャンプ案内で発表されます。';
+}
 fs.writeFileSync(new URL('../src/data/stadiums.json', import.meta.url), JSON.stringify(out, null, 1));
 console.log(out.length, 'stadiums', Object.fromEntries(['地方開催', '二軍本拠地', '春季キャンプ', '一軍本拠地'].map((k) => [k, out.filter((s) => s.kind === k).length])));

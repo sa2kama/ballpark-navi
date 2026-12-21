@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site.js';
+const mail = SITE.contactEmail;
+---
+<Base title={`お問い合わせ｜${SITE.name}`} description={`${SITE.name}へのお問い合わせ。掲載情報の誤り、掲載のご依頼など。`}>
+<style>
+.f{display:grid;gap:14px;max-width:560px}
+.f label{display:grid;gap:6px;font-weight:700}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);min-height:44px}
+.f textarea{min-height:160px}
+.f button{font:inherit;font-weight:900;min-height:48px;border:0;border-radius:10px;background:var(--red);color:#fff;cursor:pointer}
+</style>
+<section class="blk" style="border-top:0"><div class="wrap doc">
+  <h1 style="font-size:32px;font-weight:900;margin:8px 0 18px">お問い合わせ</h1>
+  <p>掲載情報の誤り・変更のお知らせ、掲載のご依頼、そのほかのご意見はこちらからお送りください。内容を確認のうえ、必要に応じてメールでご返信します。</p>
+  <ul class="note">
+    <li>試合のチケットや球場の運営に関するお問い合わせには、お答えできません。主催球団・球場へお問い合わせください。</li>
+    <li>いただいた個人情報は<a href="./privacy.html">プライバシーポリシー</a>に沿って取り扱います。</li>
+  </ul>
+
+  <form class="f" id="cf" data-mail={mail}>
+    <label>お名前<input id="cf-name" name="name" autocomplete="name" required></label>
+    <label>メールアドレス<input id="cf-mail" name="email" type="email" autocomplete="email" required></label>
+    <label>種類
+      <select id="cf-type" name="type">
+        <option>掲載情報の誤り・変更</option>
+        <option>掲載のご依頼</option>
+        <option>広告・取材</option>
+        <option>その他</option>
+      </select>
+    </label>
+    <label>内容<textarea id="cf-body" name="body" required placeholder="球場名やページのURLがあれば書き添えてください"></textarea></label>
+    <button type="submit">メールソフトで送る</button>
+  </form>
+  {mail && <p class="note">メールアドレス：{mail}</p>}
+  <p class="note" id="cf-msg"></p>
+</div></section>
+<script>
+{
+  const f = document.getElementById('cf');
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const to = f.dataset.mail;
+    const v = (id) => document.getElementById(id).value;
+    if (!to) { document.getElementById('cf-msg').textContent = '現在メールでの受付を準備しています。しばらくしてから再度お試しください。'; return; }
+    const subject = `【球場遠征ナビ】${v('cf-type')}`;
+    const body = `お名前：${v('cf-name')}\nメール：${v('cf-mail')}\n\n${v('cf-body')}`;
+    location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+}
+</script>
+</Base>

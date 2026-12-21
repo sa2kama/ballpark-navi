@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site.js';
+import data from '../data/stadiums.json';
+const count = data.length;
+---
+<Base title={`運営者情報｜${SITE.name}`} description={`${SITE.name}の運営者情報とサイトの方針。`}>
+<section class="blk" style="border-top:0"><div class="wrap doc">
+  <h1 style="font-size:32px;font-weight:900;margin:8px 0 18px">運営者情報</h1>
+
+  <h2>このサイトについて</h2>
+  <p>{SITE.name}は、プロ野球の春季キャンプ・二軍（ファーム）・地方開催・一軍本拠地へ遠征する人のためのガイドです。球場ごとに、行き方、入場口、駐車場、泊まるエリアと近くの宿をまとめています。現在 {count} か所の球場・キャンプ地を掲載しています。</p>
+
+  <h2>情報の集め方と更新</h2>
+  <ul>
+    <li>日程は日本野球機構（NPB）と各球団の公式発表をもとにしています。</li>
+    <li>球場の所在地・交通・駐車場は、自治体・球場・観光協会などの公開情報をもとにまとめ、各ページに出典を記載しています。</li>
+    <li>臨時バスや入場ゲートなど試合ごとに変わる情報は、主催球団・球場の当日案内を優先してください。</li>
+    <li>誤りに気づいた場合は、<a href="./contact.html">お問い合わせ</a>からお知らせください。確認のうえ修正します。</li>
+  </ul>
+
+  <h2>広告について</h2>
+  <p>当サイトは楽天アフィリエイトなどのアフィリエイトプログラムに参加しています。宿泊予約サイトへのリンクから予約が成立すると、運営者に報酬が支払われる場合があります。掲載する宿や順番は、球場からの距離や料金などの客観的な条件で決めています。</p>
+
+  <h2>掲載しない情報</h2>
+  <p>選手個人の宿泊先・移動経路・私生活に関する情報は、うわさを含めて一切掲載しません。</p>
+
+  <h2>運営者</h2>
+  <table style="border-collapse:collapse;width:100%">
+    <tbody>
+      <tr><th style="text-align:left;padding:10px;border-bottom:1px solid var(--line);width:8em">サイト名</th><td style="padding:10px;border-bottom:1px solid var(--line)">{SITE.name}</td></tr>
+      <tr><th style="text-align:left;padding:10px;border-bottom:1px solid var(--line)">運営</th><td style="padding:10px;border-bottom:1px solid var(--line)">{SITE.operator}</td></tr>
+      <tr><th style="text-align:left;padding:10px;border-bottom:1px solid var(--line)">開設</th><td style="padding:10px;border-bottom:1px solid var(--line)">{SITE.established}</td></tr>
+      <tr><th style="text-align:left;padding:10px;border-bottom:1px solid var(--line)">連絡先</th><td style="padding:10px;border-bottom:1px solid var(--line)"><a href="./contact.html">お問い合わせページ</a></td></tr>
+    </tbody>
+  </table>
+</div></section>
+</Base>

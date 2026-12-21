@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1f33"/><stop offset=".6" stop-color="#1d4a5e"/><stop offset="1" stop-color="#e8b46a"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe6" stop-opacity=".95"/><stop offset=".35" stop-color="#fff1b8" stop-opacity=".45"/><stop offset="1" stop-color="#fff1b8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f9a5c"/><stop offset="1" stop-color="#1c5e36"/></linearGradient>
+  </defs>
+  <rect width="1600" height="700" fill="url(#sky)"/>
+  <g fill="#fff" opacity=".6"><circle cx="210" cy="80" r="1.6"/><circle cx="420" cy="140" r="1.2"/><circle cx="980" cy="60" r="1.5"/><circle cx="1260" cy="120" r="1.3"/><circle cx="1480" cy="70" r="1.6"/><circle cx="700" cy="40" r="1.1"/></g>
+  <!-- stands -->
+  <path d="M0 420 Q800 300 1600 420 L1600 520 L0 520Z" fill="#14202b"/>
+  <g fill="#e9e2d0" opacity=".18">
+    <path d="M0 440 Q800 330 1600 440 L1600 450 Q800 342 0 450Z"/>
+    <path d="M0 470 Q800 362 1600 470 L1600 478 Q800 372 0 478Z"/>
+  </g>
+  <!-- light towers -->
+  <g>
+    <rect x="248" y="200" width="10" height="240" fill="#2a3640"/><rect x="200" y="170" width="106" height="42" rx="4" fill="#3a4650"/>
+    <circle cx="253" cy="190" r="180" fill="url(#glow)"/>
+    <rect x="1342" y="200" width="10" height="240" fill="#2a3640"/><rect x="1294" y="170" width="106" height="42" rx="4" fill="#3a4650"/>
+    <circle cx="1347" cy="190" r="180" fill="url(#glow)"/>
+    <rect x="795" y="250" width="10" height="120" fill="#2a3640"/><rect x="760" y="230" width="80" height="30" rx="4" fill="#3a4650"/>
+    <circle cx="800" cy="245" r="120" fill="url(#glow)"/>
+  </g>
+  <!-- field -->
+  <path d="M-100 700 L-100 520 Q800 440 1700 520 L1700 700Z" fill="url(#grass)"/>
+  <g fill="#000" opacity=".06"><path d="M-100 560 Q800 480 1700 560 L1700 590 Q800 512 -100 590Z"/><path d="M-100 630 Q800 552 1700 630 L1700 660 Q800 584 -100 660Z"/></g>
+  <path d="M800 520 L1040 640 L800 760 L560 640Z" fill="#c4935f"/>
+  <path d="M800 560 L960 640 L800 720 L640 640Z" fill="#3f9a5c"/>
+  <g fill="#fff"><rect x="1032" y="632" width="16" height="16" transform="rotate(45 1040 640)"/><rect x="792" y="512" width="16" height="16" transform="rotate(45 800 520)"/><rect x="552" y="632" width="16" height="16" transform="rotate(45 560 640)"/></g>
+  <circle cx="800" cy="640" r="18" fill="#d6a978"/>
+</svg>

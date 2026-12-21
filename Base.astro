@@ -7,7 +7,6 @@ const { title, description = '' } = Astro.props;
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
-<meta name="claude:search" content="プロ野球の遠征向けサイトの見本。球場ごとに行き方の図、入場ゲート、駐車場、帰り方、泊まるエリアと空室検索の枠をまとめる。地方開催・二軍・春季キャンプのページを試作したもの。">
 <meta name="description" content={description}>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,22 +29,34 @@ section.blk{padding:34px 0;border-top:1px solid var(--line)}
 .tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--dirt);color:#1a120a}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);font-weight:700;text-decoration:none;background:var(--panel)}
 .btn.red{background:var(--red);border-color:var(--red);color:#fff}
-.scroll{overflow-x:auto}
+.doc{max-width:760px}
+.doc h2{margin-top:30px}
+.doc h3{font-size:18px;margin:22px 0 6px}
+.doc p,.doc li{line-height:1.9}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header style="background:var(--field);color:var(--field-ink)">
-  <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;min-height:56px;gap:12px">
-    <a href="./index.html" style="text-decoration:none;font-weight:900;font-size:18px">球場遠征ナビ<span style="opacity:.7;font-weight:500;font-size:13px">（仮）</span></a>
-    <span style="font-size:13px;opacity:.85">見本プレビュー</span>
+  <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;min-height:56px;gap:12px;flex-wrap:wrap">
+    <a href="./index.html" style="text-decoration:none;font-weight:900;font-size:19px">球場遠征ナビ</a>
+    <nav style="display:flex;gap:16px;font-size:14px;font-weight:700">
+      <a href="./index.html#kyujo" style="text-decoration:none">球場から探す</a>
+      <a href="./index.html#nittei" style="text-decoration:none">日程から探す</a>
+    </nav>
   </div>
 </header>
 <slot />
 <footer style="background:var(--field);color:var(--field-ink);margin-top:40px">
-  <div class="wrap" style="padding:26px 18px;font-size:13px;line-height:1.8">
+  <div class="wrap" style="padding:26px 18px;font-size:13px;line-height:1.9">
+    <nav style="display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:700;font-size:14px;margin-bottom:12px">
+      <a href="./about.html">運営者情報</a>
+      <a href="./privacy.html">プライバシーポリシー・免責事項</a>
+      <a href="./contact.html">お問い合わせ</a>
+    </nav>
+    当サイトはアフィリエイト広告（楽天アフィリエイト）を利用しています。<br>
     掲載情報は公開資料をもとにまとめたもので、試合ごとの入場方法・臨時交通は主催球団と球場の当日案内が優先です。<br>
-    宿の料金・空室は予約サイトのリアルタイム情報を表示します（本番で接続）。
+    © 球場遠征ナビ
   </div>
 </footer>
 </body>
