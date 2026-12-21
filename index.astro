@@ -16,12 +16,13 @@ const items = data.map((s) => {
   return {
     slug: s.slug, name: s.name, formal: s.formal, kind: s.kind, team: s.team || '', city: s.city, pref,
     region: (REGION.find(([, ps]) => ps.includes(pref)) || [''])[0],
-    events: s.events.filter((e) => /^\d{4}-\d{2}-\d{2}$/.test(e.date) && s.kind !== '一軍本拠地').map((e) => ({ d: e.date, l: e.label })),
+    events: s.events.filter((e) => /^\d{4}-\d{2}-\d{2}$/.test(e.date)).map((e) => ({ d: e.date, e: e.end || '', l: e.label, c: e.cat || '', t: e.time || '' })),
     teams: [...new Set([s.team, ...s.events.map((e) => (e.label.match(/^(\S+?) /) || [])[1])].join('・').split(/[・\s-]+/).filter(Boolean))],
   };
 });
 const TEAMS = ['巨人', '阪神', 'DeNA', '広島', 'ヤクルト', '中日', 'ソフトバンク', '日本ハム', 'オリックス', '楽天', '西武', 'ロッテ', 'オイシックス', 'ハヤテ'];
-const KINDS = ['春季キャンプ', '二軍本拠地', '地方開催', '一軍本拠地'];
+const KINDS = ['春季キャンプ', '二軍本拠地', '地方開催', '一軍本拠地', 'その他の球場'];
+const CATS = ['キャンプ', 'オープン戦', '練習試合', '公式戦', '地方開催', 'オールスター'];
 ---
 <Base title="球場遠征ナビ｜プロ野球の遠征ホテルと球場への行き方" description="プロ野球の春季キャンプ・二軍・地方開催・一軍本拠地への遠征ガイド。球場名やカレンダーから探して、行き方と近くの宿をチェック。">
 
@@ -95,13 +96,13 @@ const KINDS = ['春季キャンプ', '二軍本拠地', '地方開催', '一軍�
 <section class="panel" id="nittei" role="tabpanel" aria-labelledby="t-nittei" hidden><div class="wrap">
   <div class="chips" id="ckinds" role="group" aria-label="ジャンル" style="padding-top:0">
     <button aria-pressed="true" data-k="">すべて</button>
-    {['春季キャンプ', '二軍本拠地', '地方開催'].map((k) => <button aria-pressed="false" data-k={k}>{k}</button>)}
+    {CATS.map((k) => <button aria-pressed="false" data-k={k}>{k}</button>)}
   </div>
   <div class="calwrap" style="margin-top:8px">
     <div class="cal">
       <div class="cal-h"><button id="prev" aria-label="前の月">‹</button><b id="ym"></b><button id="next" aria-label="次の月">›</button></div>
       <div class="grid" id="grid"></div>
-      <p class="note" style="margin:8px 0 0">赤い点のある日に予定があります。二軍の公式戦は2027年1月下旬の日程発表後に追加します。</p>
+      <p class="note" style="margin:8px 0 0">赤い点のある日に予定があります。キャンプは期間中の毎日に表示します。二軍の公式戦は2027年1月下旬の日程発表後に追加します。</p>
     </div>
     <div class="day" id="day"></div>
   </div>
@@ -146,7 +147,16 @@ const KINDS = ['春季キャンプ', '二軍本拠地', '地方開催', '一軍�
   let ckind = '';
   const byDate = () => {
     const m = {};
-    for (const s of items) if (!ckind || s.kind === ckind) for (const e of s.events) (m[e.d] ||= []).push({ ...e, s });
+    const add = (k, v) => (m[k] ||= []).push(v);
+    for (const s of items) for (const e of s.events) {
+      if (ckind && e.c !== ckind && !(ckind === '公式戦' && e.c === '地方開催')) continue;
+      if (e.e && e.e > e.d) {
+        const [y, mo, d] = e.d.split('-').map(Number); const dt = new Date(y, mo - 1, d);
+        for (let k = e.d; k <= e.e; dt.setDate(dt.getDate() + 1), k = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`) add(k, { ...e, s });
+      } else add(e.d, { ...e, s });
+    }
+    const order = ['公式戦', '地方開催', 'オールスター', 'オープン戦', '練習試合', 'キャンプ'];
+    for (const k in m) m[k].sort((a, b) => order.indexOf(a.c) - order.indexOf(b.c));
     return m;
   };
   let map = byDate();
@@ -171,7 +181,7 @@ const KINDS = ['春季キャンプ', '二軍本拠地', '地方開催', '一軍�
     const list = map[picked] || [];
     if (!picked || !list.length) { $('day').innerHTML = '<p class="note">カレンダーで日付を選んでください。</p>'; return; }
     const [y, m, d] = picked.split('-').map(Number);
-    $('day').innerHTML = `<h3>${m}月${d}日（${W[new Date(y, m - 1, d).getDay()]}）の予定 ${list.length}件</h3><ul class="res" style="grid-template-columns:1fr">${list.map((e) => `<li><a href="./${esc(e.s.slug)}.html"><span class="k">${esc(e.s.kind)}</span><br><b>${esc(e.s.name)}</b><br><span class="note">${esc(e.l)}</span></a></li>`).join('')}</ul>`;
+    $('day').innerHTML = `<h3>${m}月${d}日（${W[new Date(y, m - 1, d).getDay()]}）の予定 ${list.length}件</h3><ul class="res" style="grid-template-columns:1fr">${list.map((e) => `<li><a href="./${esc(e.s.slug)}.html"><span class="k">${esc(e.c || e.s.kind)}</span><br><b>${esc(e.l)}</b><br><span class="note">${esc(e.s.name)}（${esc(e.s.city)}）${e.t ? '・' + esc(e.t) : ''}</span></a></li>`).join('')}</ul>`;
   }
   $('grid').addEventListener('click', (e) => {
     const b = e.target.closest('button.has'); if (!b) return;

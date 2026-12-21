@@ -12,6 +12,7 @@ const map = {
   'site.js': 'src/data/site.js',
   'gen.mjs': 'data-src/gen.mjs',
   'sheets.json': 'data-src/sheets.json',
+  'events.json': 'data-src/events.json',
   'hotels.js': 'functions/api/hotels.js',
   'hero.svg': 'public/hero.svg',
 };

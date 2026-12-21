@@ -17,7 +17,7 @@ for (const [short, slug, full, addr, access, parking, cap, gate, areas, caution,
   const n = splitName(full);
   const events = src.games
     .filter((g) => g[2] === short)
-    .map((g) => ({ date: g[0], label: `${g[1]}（${g[3]}）`, time: '開始時刻未発表', note: g[4] }));
+    .map((g) => ({ date: g[0], label: `${g[1]}（${g[3]}）`, time: '開始時刻未発表', note: g[4], cat: '地方開催' }));
   out.push({
     slug: `local-${slug}`, kind: '地方開催', ...n, city: prefOf(addr), address: addr,
     access: list(access), parking, capacity: cap, gate, areas: list(areas), caution,
@@ -32,7 +32,10 @@ for (const c of src.camp) {
 }
 const campEvents = (venue) =>
   (campByVenue[venue] || []).map((c) => ({
-    date: c[2], label: `${c[0]} 春季キャンプ ${c[1]}（${c[3]}）`,
+    date: c[8] === '2026年実績' ? '2027-02' : c[2],
+    end: c[8] === '2026年実績' ? '' : (() => { const m = [...c[3].matchAll(/(\d+)\/(\d+)/g)].pop(); return m ? `2027-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}` : ''; })(),
+    cat: 'キャンプ',
+    label: `${c[0]} 春季キャンプ ${c[1]}（${c[3]}）`,
     time: c[6] && c[6] !== '要確認' ? `休養日：${c[6]}` : '', note: c[8] === '2026年実績' ? '2027年は未発表。2026年の実績です' : '',
   }));
 
@@ -41,7 +44,7 @@ for (const [team, slug, full, addr, access, parking, cap, gate, areas, caution, 
   const n = splitName(full);
   const events = [
     ...(farmCamp[slug] ? campEvents(farmCamp[slug]) : []),
-    { date: '2027-03', label: `${team} ファーム公式戦`, time: '2027年の日程は1月下旬に発表される見込み', note: '' },
+    { date: '2027-03', label: `${team} ファーム公式戦`, time: '2027年の日程は1月下旬に発表される見込み', note: '', cat: 'ファーム' },
   ];
   out.push({
     slug: `farm-${slug}`, kind: '二軍本拠地', team, ...n, city: prefOf(addr), address: addr,
@@ -85,9 +88,34 @@ for (const [team, slug, name, addr, access, parking, areas, caution] of src.pro)
     slug: `pro-${slug}`, kind: '一軍本拠地', team, name, formal: '', city: prefOf(addr), address: addr,
     access: list(access), parking, capacity: '要確認', gate: '', areas: list(areas.replace(/・/g, '／')), caution,
     sources: ['球団公式で要照合'],
-    events: [{ date: '2027-03-26', label: '2027年 公式戦開幕', time: '各試合の日程は球団公式を参照', note: '' }],
+    events: [],
   });
 }
+
+// オープン戦・練習試合・開幕戦などを球場ページに割り当てる
+const ev = JSON.parse(fs.readFileSync(new URL('./events.json', import.meta.url)));
+const extra = [
+  ['ivy', 'ひなたアイビースタジアム', '宮崎県総合運動公園', '宮崎県宮崎市'],
+  ['naruto', 'むつみスタジアム', '鳴門総合運動公園野球場', '徳島県鳴門市'],
+  ['ise', 'ダイムスタジアム伊勢', '伊勢市倉田山公園野球場', '三重県伊勢市'],
+  ['okazaki', '岡崎市民球場', '', '愛知県岡崎市'],
+  ['hotto-kobe', 'ほっともっとフィールド神戸', '神戸総合運動公園野球場', '兵庫県神戸市'],
+];
+for (const [slug, name, formal, city] of extra) {
+  out.push({ slug: `other-${slug}`, kind: slug === 'hotto-kobe' ? '一軍本拠地' : 'その他の球場', team: slug === 'hotto-kobe' ? 'オリックス（準本拠地）' : '', name, formal, city, address: '', mapQuery: `${name} ${city}`,
+    access: [], parking: '', capacity: '', gate: '', areas: [], caution: '', sources: ['npb.jp'], events: [] });
+}
+const VENUE = {
+  金武: 'camp-kin', 北谷: 'camp-chatan', 浦添: 'camp-urasoe', 那覇: 'camp-naha', 名護: 'camp-nago', 宜野湾: 'camp-ginowan',
+  都城: 'camp-miyakonojo', 春野: 'camp-haruno', アイビー: 'other-ivy', 鳴門: 'other-naruto', 伊勢: 'other-ise', 岡崎: 'other-okazaki',
+  ほっと神戸: 'other-hotto-kobe', 静岡: 'local-shizuoka', SGL: 'farm-amagasaki', エスコン: 'pro-escon', バンテリン: 'pro-vantelin',
+  京セラ: 'pro-kyocera', 甲子園: 'pro-koshien', みずほ: 'pro-fukuoka-dome', マツダ: 'pro-mazda', ZOZO: 'pro-zozo', 神宮: 'pro-jingu',
+  横浜: 'pro-hamasta', 東京ドーム: 'pro-tokyo-dome', 楽天モバイル: 'pro-miyagi', ベルーナ: 'pro-belluna',
+};
+const bySlug = Object.fromEntries(out.map((s) => [s.slug, s]));
+const put = (venue, e) => { const s = bySlug[VENUE[venue]]; if (!s) throw new Error('no venue ' + venue); s.events.push(e); if (!s.sources.includes('npb.jp')) s.sources.push('npb.jp'); };
+for (const [d, card, v, t] of ev.op) put(v, { date: d, label: `オープン戦 ${card}`, time: t ? `${t}開始` : '', note: '', cat: 'オープン戦' });
+for (const [d, label, v, t, cat] of ev.other) put(v, { date: d, label, time: t ? `${t}開始` : '', note: '', cat });
 
 // 表示用の整理：調査メモ（要確認など）をページに出さない
 const tidy = (v) => (v || '').replace(/（番地は要確認）/g, '').replace(/（系統・停留所は要確認）/g, '').replace(/（所要時間は要確認）/g, '').replace(/（試合日の臨時バスは要確認）/g, '（試合日は臨時バスが出る場合があります）').replace(/（無料。試合日は要確認）/g, '（無料。試合日は運用が変わる場合があります）').replace(/（尼崎市イベントチラシの地図より。要確認）/g, '').replace(/。詳細は要確認/g, '').replace(/（要確認）/g, '（目安）').replace(/（要照合）/g, '').trim();
