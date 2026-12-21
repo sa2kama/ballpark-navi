@@ -79,6 +79,7 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
 .hl li a{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg)}
 .hl img{width:84px;height:84px;object-fit:cover;border-radius:8px}
 .hl b{display:block}.hl .pr{color:var(--red);font-weight:900}
+.cards{list-style:none;margin:12px 0;padding:0;display:grid;gap:12px}.card{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}.card img{width:120px;height:120px;object-fit:cover;border-radius:8px;background:var(--panel)}.card h3{margin:0 0 4px;font-size:17px;line-height:1.35}.card .meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:14px}.card .dist{font-weight:900;font-size:18px}.card .price{color:var(--red);font-weight:900;font-size:18px}.card .star{color:#d08a00;font-weight:700}.card .ad{font-size:13px;color:var(--mute);margin:4px 0}.card .sp{font-size:13px;margin:4px 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.card .bt{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.card .bt .btn{flex:1 1 140px;justify-content:center;min-height:46px}@media(max-width:520px){.card{grid-template-columns:96px minmax(0,1fr)}.card img{width:96px;height:96px}}
 .datebox{display:grid;gap:10px;margin:4px 0 14px;padding:14px;border:2px solid var(--red);border-radius:12px;background:var(--bg)}.datebox label{display:grid;gap:4px;font-size:13px;font-weight:700}.datebox input{font:inherit;font-size:18px;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--panel);color:var(--ink)}.btn.big{min-height:56px;font-size:17px;justify-content:center;text-align:center}
 .empty{margin-top:14px;border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
 </style>
@@ -92,6 +93,12 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
         {area && <a class="btn red big" id="areabtn" data-chu={area.chu} data-shou={area.shou} data-sai={area.sai} href={aff(`https://search.travel.rakuten.co.jp/ds/vacant/searchVacant?f_dai=japan&f_chu=${area.chu}&f_shou=${area.shou}&f_sai=${area.sai}`)} rel="nofollow sponsored" target="_blank">この日の{area.label}の空室と料金を楽天で一覧</a>}
         <p class="note" style="margin:0">日付を変えると、下のボタンがその日の料金・空室ページに切り替わります（大人1名・1室・1泊）。</p>
       </div>
+      <div id="apiwrap" hidden>
+        <div class="hctl"><label>並び順<select id="asort"><option value="dist">球場に近い順</option><option value="price">値段が安い順</option></select></label></div>
+        <ol class="cards" id="cards" data-addr={venueAddr}></ol>
+        <p class="note">情報提供：楽天ウェブサービス。料金は大人1名・1室・1泊の参考価格（税込）で、空室を保証するものではありません。</p>
+      </div>
+      <div id="staticwrap">
       <div class="hctl">
         <label>並び順
           <select id="hsort"><option value="dist">球場に近い順</option><option value="far">球場から遠い順</option><option value="name">名前順</option></select>
@@ -115,6 +122,7 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
           </li>
         ))}
       </ol>
+      </div>
       <p class="note">距離は球場からの直線距離、徒歩時間は目安です。電車・バス・車での所要時間は「球場までの行き方」で確認できます。予約ボタンは楽天トラベルでその宿名を検索した結果が開きます。</p>
     </>}
     <iframe class="hmap" src={hotelMap} loading="lazy" referrerpolicy="no-referrer-when-downgrade" title={`${s.name}周辺のホテルの地図`}></iframe>
@@ -211,7 +219,33 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
     const b = document.getElementById('areabtn');
     if (b) b.href = aff(`https://search.travel.rakuten.co.jp/ds/vacant/searchVacant?f_cd=04&f_dai=japan&f_chu=${b.dataset.chu}&f_shou=${b.dataset.shou}&f_sai=${b.dataset.sai}&f_image=1&f_hyoji=30${q ? '&' + q : ''}`);
   };
-  if (di) { di.addEventListener('change', relink); relink(); }
+  const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const cards = document.getElementById('cards');
+  const srt = document.getElementById('asort');
+  async function loadApi() {
+    if (!cards) return;
+    try {
+      const u = `/api/hotels?addr=${encodeURIComponent(cards.dataset.addr || '')}&date=${(di && di.value) || ''}&sort=${srt ? srt.value : 'dist'}`;
+      const j = await (await fetch(u)).json();
+      if (!j.hotels || !j.hotels.length) return;
+      cards.innerHTML = j.hotels.map((h) => `<li class="card">
+        ${h.thumb ? `<img src="${esc(h.thumb)}" alt="${esc(h.name)}" loading="lazy">` : '<div></div>'}
+        <div><h3>${esc(h.name)}</h3>
+          <div class="meta"><span>球場から <span class="dist">${h.dist < 1 ? Math.round(h.dist * 1000) + 'm' : h.dist + 'km'}</span></span>
+          ${h.minCharge ? `<span>参考価格 <span class="price">${Number(h.minCharge).toLocaleString()}円〜</span></span>` : ''}
+          ${h.review ? `<span class="star">★${esc(h.review)}${h.reviews ? `（${esc(h.reviews)}件）` : ''}</span>` : ''}</div>
+          <div class="ad">${esc(h.address)}</div>
+          ${h.special ? `<div class="sp">${esc(h.special)}</div>` : ''}</div>
+        <div class="bt"><a class="btn red" href="${esc(h.plan || h.url)}" rel="nofollow sponsored" target="_blank">ホテル予約（楽天トラベル）</a>
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(h.address || h.name)}&destination=${encodeURIComponent(cards.dataset.addr || '')}&travelmode=transit" rel="nofollow" target="_blank">球場までの行き方</a></div>
+      </li>`).join('');
+      document.getElementById('apiwrap').hidden = false;
+      document.getElementById('staticwrap').hidden = true;
+    } catch {}
+  }
+  if (srt) srt.addEventListener('change', loadApi);
+  if (di) { di.addEventListener('change', () => { relink(); loadApi(); }); relink(); }
+  loadApi();
   const ol = document.getElementById('hl');
   if (ol) {
     const meta = document.getElementById('hmeta');

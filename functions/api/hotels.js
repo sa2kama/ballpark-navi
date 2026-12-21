@@ -68,8 +68,13 @@ export async function onRequestGet({ request, env }) {
       name: b.hotelName,
       url: b.hotelInformationUrl,
       thumb: b.hotelThumbnailUrl,
+      plan: b.planListUrl,
       minCharge: b.hotelMinCharge,
       review: b.reviewAverage,
+      reviews: b.reviewCount,
+      address: `${b.address1 || ''}${b.address2 || ''}`,
+      special: b.hotelSpecial || '',
+      access: b.access || '',
       dist: Math.round(km(at, { lat: +b.latitude, lng: +b.longitude }) * 10) / 10,
     };
   }).filter((h) => h.name && h.url);
