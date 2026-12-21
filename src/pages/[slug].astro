@@ -234,7 +234,7 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
     }
     function draw() {
       const s = document.getElementById('hsort').value, f = +document.getElementById('hfilter').value || 0;
-      const v = items.slice().sort((a, b) => s === 'name' ? a.dataset.name.localeCompare(b.dataset.name, 'ja') : ((+a.dataset.d || 1e9) - (+b.dataset.d || 1e9)) * (s === 'far' ? -1 : 1));
+      const v = items.slice().sort((a, b) => s === 'name' ? a.dataset.name.localeCompare(b.dataset.name, 'ja') : ((a.dataset.d === undefined ? 1e9 : +a.dataset.d) - (b.dataset.d === undefined ? 1e9 : +b.dataset.d)) * (s === 'far' ? -1 : 1));
       v.forEach((li, i) => { li.querySelector('.no').textContent = i + 1; li.hidden = f && f < 60 ? !(+li.dataset.w <= f) : false; ol.appendChild(li); });
     }
     document.getElementById('hsort').addEventListener('change', draw);
