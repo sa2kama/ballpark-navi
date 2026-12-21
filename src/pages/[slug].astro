@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import data from '../data/stadiums.json';
 import { rakutenTravelLink } from '../data/affiliate.js';
 import Encoding from 'encoding-japanese';
+import lists from '../../data-src/hotel-lists.json';
 import { RAKUTEN_AFF } from '../data/affiliate.js';
 
 export function getStaticPaths() {
@@ -32,7 +33,11 @@ const rakuten = rakutenTravelLink(s.address || s.city);
 const cityName = (s.city.match(/^.+?[都道府県](.+?[市区町村郡])/) || s.city.match(/^(.+?[都道府県])/) || [, ''])[1];
 const sjis = (t) => Encoding.urlEncode(Encoding.convert(Encoding.stringToCode(t), { to: 'SJIS', from: 'UNICODE' }));
 const rakutenCity = `https://hb.afl.rakuten.co.jp/hgc/${RAKUTEN_AFF}/?pc=${encodeURIComponent('https://kw.travel.rakuten.co.jp/keyword/Search.do?f_query=' + sjis(cityName))}`;
-const hotelMap = 'https://maps.google.com/maps?q=' + encodeURIComponent(`${s.name} ${s.city} 周辺 ホテル`) + '&z=14&output=embed';
+const L = lists[s.slug];
+const venueAddr = (L && L.addr) || s.address;
+const hotelMap = 'https://maps.google.com/maps?q=' + encodeURIComponent(`ホテル near ${venueAddr || s.name + ' ' + s.city}`) + '&z=14&output=embed';
+const bookLink = (n) => `https://hb.afl.rakuten.co.jp/hgc/${RAKUTEN_AFF}/?pc=${encodeURIComponent('https://kw.travel.rakuten.co.jp/keyword/Search.do?f_query=' + sjis(n))}`;
+const routeLink = (a) => 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(a) + '&destination=' + encodeURIComponent(venueAddr || `${s.name} ${s.city}`) + '&travelmode=transit';
 const legLabel = { walk: '徒歩', bus: 'バス', car: '車' };
 const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ごとに主催球団が案内します。チケット発売後に追記します。';
 ---
@@ -76,6 +81,30 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
   <div class="hotel" id="hotel">
     <h2 style="margin-bottom:4px">{s.name}の近くのホテル</h2>
     <p class="note" style="margin:0 0 10px">地図のピンが球場周辺の宿です。ピンを押すと宿名・評価・球場からの経路が見られます。料金と空室は楽天トラベルで確認できます。</p>
+    {L && <>
+      <div class="hctl">
+        <label>並び順
+          <select id="hsort"><option value="dist">球場に近い順</option><option value="far">球場から遠い順</option><option value="name">名前順</option></select>
+        </label>
+        <label>絞り込み
+          <select id="hfilter"><option value="">すべて</option><option value="15">徒歩15分以内</option><option value="30">徒歩30分以内</option><option value="60">車・タクシー圏（徒歩60分超も含む）</option></select>
+        </label>
+      </div>
+      <p class="note" id="hmeta">{L.hotels.length}軒の宿。球場からの距離を計算しています…</p>
+      <ol class="hl" id="hl" data-venue={venueAddr} data-name={s.name} data-city={s.city}>
+        {L.hotels.map(([n, a]) => (
+          <li data-addr={a} data-name={n}>
+            <div class="hn"><span class="no">・</span><div><b>{n}</b><span class="note">{a}</span></div></div>
+            <div class="hd"><span class="km">--</span><span class="wk">距離を計算中</span></div>
+            <div class="hb">
+              <a class="btn red" href={bookLink(n)} rel="nofollow sponsored" target="_blank">楽天トラベルで予約</a>
+              <a class="btn" href={routeLink(a)} rel="nofollow" target="_blank">球場までの行き方</a>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="note">距離は球場からの直線距離、徒歩時間は目安です。電車・バス・車での所要時間は「球場までの行き方」で確認できます。予約ボタンは楽天トラベルでその宿名を検索した結果が開きます。</p>
+    </>}
     <iframe class="hmap" src={hotelMap} loading="lazy" referrerpolicy="no-referrer-when-downgrade" title={`${s.name}周辺のホテルの地図`}></iframe>
     <div class="hrow" style="margin-top:12px">
       <a class="btn red" href={rakutenCity} rel="nofollow sponsored">楽天トラベルで{cityName}の宿を探す</a>
@@ -152,4 +181,55 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
 </div></section>
 
 
+<script>
+{
+  const ol = document.getElementById('hl');
+  if (ol) {
+    const meta = document.getElementById('hmeta');
+    const items = [...ol.children];
+    const km = (a, b) => { const R = 6371, r = Math.PI / 180, h = Math.sin(((b.lat - a.lat) * r) / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(((b.lon - a.lon) * r) / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+    const memo = (() => { try { return JSON.parse(localStorage.getItem('bpn-geo') || '{}'); } catch { return {}; } })();
+    const save = () => { try { localStorage.setItem('bpn-geo', JSON.stringify(memo)); } catch {} };
+    async function gsi(q) {
+      if (memo[q]) return memo[q];
+      const r = await fetch('https://msearch.gsi.go.jp/address-search/AddressSearch?q=' + encodeURIComponent(q));
+      const c = (await r.json())?.[0]?.geometry?.coordinates;
+      if (c) { memo[q] = { lat: c[1], lon: c[0] }; save(); }
+      return memo[q];
+    }
+    async function nomi(q) {
+      if (memo[q]) return memo[q];
+      const j = await (await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=jp&q=' + encodeURIComponent(q))).json();
+      if (j?.[0]) { memo[q] = { lat: +j[0].lat, lon: +j[0].lon }; save(); }
+      return memo[q];
+    }
+    function draw() {
+      const s = document.getElementById('hsort').value, f = +document.getElementById('hfilter').value || 0;
+      const v = items.slice().sort((a, b) => s === 'name' ? a.dataset.name.localeCompare(b.dataset.name, 'ja') : ((+a.dataset.d || 1e9) - (+b.dataset.d || 1e9)) * (s === 'far' ? -1 : 1));
+      v.forEach((li, i) => { li.querySelector('.no').textContent = i + 1; li.hidden = f && f < 60 ? !(+li.dataset.w <= f) : false; ol.appendChild(li); });
+    }
+    document.getElementById('hsort').addEventListener('change', draw);
+    document.getElementById('hfilter').addEventListener('change', draw);
+    (async () => {
+      let p = null;
+      try { p = ol.dataset.venue ? await gsi(ol.dataset.venue) : null; } catch {}
+      if (!p) { try { p = await nomi(ol.dataset.name + ' ' + ol.dataset.city); } catch {} }
+      if (!p) { meta.textContent = `${items.length}軒の宿（球場の位置を取得できなかったため、距離は表示していません）`; return; }
+      let ok = 0;
+      for (const li of items) {
+        try {
+          const h = await gsi(li.dataset.addr);
+          if (!h) continue;
+          const d = km(p, h), w = Math.max(1, Math.round((d * 1.25) / 0.08));
+          li.dataset.d = d; li.dataset.w = w; ok++;
+          li.querySelector('.km').textContent = d.toFixed(1) + 'km';
+          li.querySelector('.wk').textContent = w <= 60 ? `球場まで徒歩約${w}分` : '車・タクシー推奨';
+        } catch {}
+        draw();
+      }
+      meta.textContent = `${items.length}軒の宿（球場からの距離を計算済み ${ok}軒）。料金と空室は予約ページで確認できます。`;
+    })();
+  }
+}
+</script>
 </Base>
