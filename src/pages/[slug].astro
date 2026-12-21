@@ -94,7 +94,7 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
 .gcard{grid-column:1/-1;width:100%;height:230px;border:0;border-radius:10px;background:var(--panel)}
 .band{display:inline-block;margin:4px 0 2px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:900;color:#fff}.b低{background:#2f7d4f}.b中{background:#b5741b}.b高{background:#8a2c2c}.desc{display:block;font-size:14px;margin-top:4px}
 .addr{display:block;font-size:14px;margin-top:2px}
-.sv{grid-column:1/-1;width:100%;height:200px;border:0;border-radius:10px;background:var(--panel)}
+.hl li{grid-template-columns:200px minmax(0,1fr) auto;grid-template-areas:'sv hn hd' 'sv hb hb'}.hl li .hn{grid-area:hn}.hl li .hd{grid-area:hd}.hl li .hb{grid-area:hb}.sv{grid-area:sv;width:200px;height:150px;border:0;border-radius:10px;background:var(--panel);align-self:start}.hl li:not(:has(.sv)){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'hn hd' 'hb hb'}@media(max-width:600px){.hl li{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'sv sv' 'hn hd' 'hb hb'}.sv{width:100%;max-width:360px;height:170px;justify-self:center}}
 .datebox{display:grid;gap:10px;margin:4px 0 14px;padding:14px;border:2px solid var(--red);border-radius:12px;background:var(--bg)}.datebox label{display:grid;gap:4px;font-size:13px;font-weight:700}.datebox input{font:inherit;font-size:18px;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--panel);color:var(--ink)}.btn.big{min-height:56px;font-size:17px;justify-content:center;text-align:center}
 .empty{margin-top:14px;border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
 </style>
