@@ -114,7 +114,6 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
           <li data-addr={a} data-name={n}>
             <div class="hn"><span class="no">・</span><div><b>{n}</b><span class="note">{a}</span></div></div>
             <div class="hd"><span class="km">--</span><span class="wk">距離を計算中</span></div>
-            <iframe class="gcard" src={`https://maps.google.com/maps?q=${encodeURIComponent(n + ' ' + a)}&z=16&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" title={`${n}の地図と評価`}></iframe>
             <div class="hb">
               {no
                 ? <a class="btn red dl" data-no={no} href={aff(`https://hotel.travel.rakuten.co.jp/hotelinfo/plan/${no}`)} rel="nofollow sponsored" target="_blank">楽天でこの日の料金・空室</a>
