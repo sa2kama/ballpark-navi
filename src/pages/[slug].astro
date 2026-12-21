@@ -177,7 +177,8 @@ const sjis = (t) => Encoding.urlEncode(Encoding.convert(Encoding.stringToCode(t)
 const book = (n) => `https://hb.afl.rakuten.co.jp/hgc/${AFF}/?pc=${encodeURIComponent('https://kw.travel.rakuten.co.jp/keyword/Search.do?f_query=' + sjis(n))}`;
 const km = (a, b) => { const R = 6371, r = Math.PI / 180, h = Math.sin(((b.lat - a.lat) * r) / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(((b.lon - a.lon) * r) / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
 const cache = { get(k) { try { const v = JSON.parse(localStorage.getItem(k)); return v && v.t > Date.now() - 864e5 * 7 ? v.d : null; } catch { return null; } }, set(k, d) { try { localStorage.setItem(k, JSON.stringify({ t: Date.now(), d })); } catch {} } };
-const getJSON = async (u, o) => { const r = await fetch(u, o); if (!r.ok) throw new Error(r.status); return r.json(); };
+const errs = [];
+const getJSON = async (u, o) => { try { const r = await fetch(u, o); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); } catch (e) { errs.push(new URL(u).host + ': ' + (e.message || e)); throw e; } };
 
 async function locate() {
   const tries = [];
@@ -224,6 +225,6 @@ async function load() {
 }
 document.getElementById('hsort').addEventListener('change', draw);
 document.getElementById('hfilter').addEventListener('change', draw);
-load().catch(() => { meta.textContent = '宿の一覧を読み込めませんでした。時間をおいて再読み込みするか、下のボタンから探してください。'; });
+load().catch((e) => { meta.textContent = '宿の一覧を読み込めませんでした。時間をおいて再読み込みするか、下のボタンから探してください。'; meta.dataset.err = (e.message || '') + ' | ' + errs.join(' / '); meta.title = meta.dataset.err; console.log('hotel-load', meta.dataset.err); const d = document.createElement('small'); d.className = 'note'; d.id = 'herr'; d.textContent = '（' + meta.dataset.err + '）'; meta.after(d); });
 </script>
 </Base>
