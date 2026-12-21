@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import data from '../data/stadiums.json';
+
+const fmt = (d) => {
+  const [y, m, day] = d.split('-').map(Number);
+  const w = '日月火水木金土'[new Date(y, m - 1, day).getDay()];
+  return `${m}/${day}（${w}）`;
+};
+// 日付が決まっている予定だけを日付ごとにまとめる
+const byDate = {};
+for (const s of data) for (const e of s.events) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date) || s.kind === '一軍本拠地') continue;
+  (byDate[e.date] ||= []).push({ ...e, s });
+}
+const dates = Object.keys(byDate).sort();
+const months = [...new Set(dates.map((d) => d.slice(0, 7)))];
+const kinds = [
+  ['春季キャンプ', '2月の沖縄・宮崎・高知'],
+  ['二軍本拠地', 'ファームの14球団'],
+  ['地方開催', '一軍公式戦の地方球場'],
+  ['一軍本拠地', '12球団のホーム'],
+];
+---
+<Base title="球場遠征ナビ（仮）｜プロ野球の遠征ホテルと行き方" description="プロ野球の地方開催・二軍・春季キャンプへの遠征ガイド。日程から球場、球場から近いホテルへ。">
+
+<style>
+.top{background:var(--field);color:var(--field-ink);padding:34px 0 30px}
+.top h1{font-size:clamp(30px,5.5vw,48px);font-weight:900;line-height:1.08}
+.top p{max-width:34em;opacity:.9;margin:12px 0 0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;max-width:560px}
+.tabs a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;background:#fff;color:#123;font-weight:900;text-decoration:none;font-size:17px}
+</style>
+<div class="top"><div class="wrap">
+  <h1>日程から、球場へ。<br>球場から、今夜の宿へ。</h1>
+  <p>地方開催・二軍・春季キャンプの遠征に。行き方の図、入場口、駐車場と、近いホテルの空室をひとつのページで。</p>
+  <div class="tabs"><a href="#kyujo">球場から探す</a><a href="#nittei">日程から探す</a></div>
+</div></div>
+
+<style>
+.genre{display:grid;gap:10px}
+.genre details{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.genre summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;min-height:60px}
+.genre summary::-webkit-details-marker{display:none}
+.genre summary b{font-size:19px}
+.genre summary::after{content:"＋";font-weight:900;color:var(--red);font-size:20px}
+.genre details[open] summary::after{content:"－"}
+.genre ul{list-style:none;margin:0;padding:0 10px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
+.genre li a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;background:var(--bg)}
+.genre li small{display:block;color:var(--mute);font-size:13px}
+</style>
+<section class="blk" id="kyujo" style="border-top:0"><div class="wrap">
+  <h2>球場から探す</h2>
+  <div class="genre">
+    {kinds.map(([k, sub]) => {
+      const ss = data.filter((s) => s.kind === k);
+      return (
+        <details id={k}>
+          <summary><span><b>{k}</b> <span class="note">{sub}・{ss.length}か所</span></span></summary>
+          <ul>{ss.map((s) => <li><a href={`./${s.slug}.html`}>{s.name}<small>{s.team ? `${s.team}・` : ''}{s.city}</small></a></li>)}</ul>
+        </details>
+      );
+    })}
+  </div>
+</div></section>
+
+<style>
+.mon{font-size:15px;font-weight:900;margin:18px 0 8px;color:var(--mute)}
+.days{display:grid;gap:8px}
+.days details{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.days summary{cursor:pointer;list-style:none;display:flex;gap:14px;align-items:center;padding:12px 16px;min-height:52px}
+.days summary::-webkit-details-marker{display:none}
+.days summary b{font-size:18px;min-width:6.5em}
+.days ul{list-style:none;margin:0;padding:0 12px 12px;display:grid;gap:6px}
+.days li a{display:block;padding:10px 12px;border-radius:10px;background:var(--bg);text-decoration:none}
+</style>
+<section class="blk" id="nittei"><div class="wrap">
+  <h2>日程から探す</h2>
+  <p class="note" style="margin-top:0">日付が決まっている予定だけを載せています。二軍の公式戦は2027年1月下旬の発表後に追加します。</p>
+  {months.map((mo) => (
+    <>
+      <div class="mon">{+mo.slice(5)}月</div>
+      <div class="days">
+        {dates.filter((d) => d.startsWith(mo)).map((d) => (
+          <details>
+            <summary><b>{fmt(d)}</b><span class="note">{byDate[d].length}件</span></summary>
+            <ul>{byDate[d].map((e) => <li><a href={`./${e.s.slug}.html`}><b>{e.s.name}</b><br><span class="note">{e.label}</span></a></li>)}</ul>
+          </details>
+        ))}
+      </div>
+    </>
+  ))}
+</div></section>
+</Base>
