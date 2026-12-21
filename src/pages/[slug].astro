@@ -54,6 +54,7 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
 .seg{display:flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
 .seg button{font:inherit;font-weight:700;min-height:40px;padding:0 14px;border:0;background:transparent;color:var(--ink);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hctl{display:flex;flex-wrap:wrap;gap:10px}.hctl label{display:grid;gap:4px;font-size:13px;font-weight:700}.hctl select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .hl{list-style:none;margin:14px 0 6px;padding:0;display:grid;gap:10px}
 .hl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
 .hl li[hidden]{display:none}
@@ -67,29 +68,29 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
 .empty{margin-top:14px;border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
 </style>
 <div class="wrap">
-  <div class="hotel">
+  <div class="hotel" id="hotel" data-name={s.name} data-formal={s.formal} data-city={s.city} data-addr={s.address} data-slug={s.slug}>
     <h2 style="margin-bottom:4px">{s.name}の近くのホテル</h2>
-    {H.length ? <>
-      <p class="note" style="margin:0 0 10px">球場から半径3km以内の宿 {H.length}軒（近い順）。料金と空室は予約ページで確認できます。</p>
-      <div class="seg" role="group" aria-label="絞り込み" style="width:max-content">
-        <button type="button" aria-pressed="true" data-f="">すべて</button>
-        <button type="button" aria-pressed="false" data-f="ホテル">ホテルのみ</button>
-        <button type="button" aria-pressed="false" data-f="1">徒歩15分以内</button>
-      </div>
-      <ol class="hl" id="hl">
-        {H.map((h, i) => (
-          <li data-kind={h.kind} data-walk={h.walk}>
-            <div class="hn"><span class="no">{i + 1}</span><div><b>{h.name}</b><span class="note">{h.kind}</span></div></div>
-            <div class="hd"><span class="km">{h.dist}km</span><span>球場まで徒歩約{h.walk}分</span></div>
-            <div class="hb">
-              <a class="btn red" href={h.book} rel="nofollow sponsored">楽天トラベルで予約</a>
-              <a class="btn" href={h.route} rel="nofollow">球場までの道順</a>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <p class="note">宿の位置は © OpenStreetMap contributors のデータをもとにしています。距離は直線距離、徒歩時間は目安です。予約ページは楽天トラベルでその宿名を検索した結果が開きます。</p>
-    </> : <p class="note">近くの宿のデータを準備しています。</p>}
+    <p class="note" id="hmeta" style="margin:0 0 10px">球場から半径3km以内の宿を探しています…</p>
+    <div class="hctl">
+      <label>並び順
+        <select id="hsort">
+          <option value="dist">球場に近い順</option>
+          <option value="far">球場から遠い順</option>
+          <option value="name">名前順</option>
+          <option value="hotel">ホテルを先に</option>
+        </select>
+      </label>
+      <label>絞り込み
+        <select id="hfilter">
+          <option value="">すべて</option>
+          <option value="ホテル">ホテルのみ</option>
+          <option value="15">徒歩15分以内</option>
+          <option value="30">徒歩30分以内</option>
+        </select>
+      </label>
+    </div>
+    <ol class="hl" id="hl"></ol>
+    <p class="note" id="hnote" hidden>宿の位置は © OpenStreetMap contributors のデータをもとにしています。距離は球場からの直線距離、徒歩時間は目安です。電車・バスでの所要時間は「球場までの行き方」から確認できます。予約ページは楽天トラベルでその宿名を検索した結果が開きます。</p>
     <div class="hrow" style="margin-top:12px">
       <a class="btn" href={rakuten} rel="nofollow sponsored">楽天トラベルで{s.city.match(/^.+?[都道府県]/)?.[0] || ''}の宿をすべて見る</a>
     </div>
@@ -164,15 +165,65 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
 </div></section>
 
 <script>
-{
-  const btns = document.querySelectorAll('.hotel .seg button');
-  btns.forEach((b) => b.addEventListener('click', () => {
-    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    const f = b.dataset.f;
-    document.querySelectorAll('#hl li').forEach((li) => {
-      li.hidden = f === 'ホテル' ? li.dataset.kind !== 'ホテル' : f === '1' ? +li.dataset.walk > 15 : false;
-    });
-  }));
+import Encoding from 'encoding-japanese';
+const AFF = '5b41b377.dbb7c93b.5b41b378.9a190cd9';
+const box = document.getElementById('hotel');
+const list = document.getElementById('hl');
+const meta = document.getElementById('hmeta');
+const D = box.dataset;
+const KIND = { hotel: 'ホテル', hostel: 'ホステル', guest_house: 'ゲストハウス・民宿', motel: 'モーテル', apartment: 'コンドミニアム' };
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const sjis = (t) => Encoding.urlEncode(Encoding.convert(Encoding.stringToCode(t), { to: 'SJIS', from: 'UNICODE' }));
+const book = (n) => `https://hb.afl.rakuten.co.jp/hgc/${AFF}/?pc=${encodeURIComponent('https://kw.travel.rakuten.co.jp/keyword/Search.do?f_query=' + sjis(n))}`;
+const km = (a, b) => { const R = 6371, r = Math.PI / 180, h = Math.sin(((b.lat - a.lat) * r) / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(((b.lon - a.lon) * r) / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+const cache = { get(k) { try { const v = JSON.parse(localStorage.getItem(k)); return v && v.t > Date.now() - 864e5 * 7 ? v.d : null; } catch { return null; } }, set(k, d) { try { localStorage.setItem(k, JSON.stringify({ t: Date.now(), d })); } catch {} } };
+const getJSON = async (u, o) => { const r = await fetch(u, o); if (!r.ok) throw new Error(r.status); return r.json(); };
+
+async function locate() {
+  const tries = [];
+  if (/\d/.test(D.addr)) tries.push(async () => { const j = await getJSON('https://msearch.gsi.go.jp/address-search/AddressSearch?q=' + encodeURIComponent(D.addr)); const c = j?.[0]?.geometry?.coordinates; return c && { lat: c[1], lon: c[0] }; });
+  for (const q of [`${D.name} ${D.city}`, D.formal && `${D.formal} ${D.city}`, D.name].filter(Boolean))
+    tries.push(async () => { const j = await getJSON('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=jp&q=' + encodeURIComponent(q)); return j?.[0] && { lat: +j[0].lat, lon: +j[0].lon }; });
+  for (const t of tries) { try { const p = await t(); if (p) return p; } catch {} }
+  return null;
 }
+async function hotelsNear(p) {
+  const q = `[out:json][timeout:25];nwr(around:3000,${p.lat},${p.lon})["tourism"~"^(hotel|hostel|guest_house|motel|apartment)$"]["name"];out center tags;`;
+  for (const ep of ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']) {
+    try { const j = await getJSON(ep, { method: 'POST', body: 'data=' + encodeURIComponent(q) }); return j.elements; } catch {}
+  }
+  throw new Error('overpass');
+}
+let rows = [];
+function draw() {
+  const s = document.getElementById('hsort').value, f = document.getElementById('hfilter').value;
+  let v = rows.filter((h) => (f === 'ホテル' ? h.kind === 'ホテル' : f ? h.walk <= +f : true));
+  v = v.slice().sort((a, b) => s === 'far' ? b.dist - a.dist : s === 'name' ? a.name.localeCompare(b.name, 'ja') : s === 'hotel' ? (a.kind !== 'ホテル') - (b.kind !== 'ホテル') || a.dist - b.dist : a.dist - b.dist);
+  list.innerHTML = v.map((h, i) => `<li><div class="hn"><span class="no">${i + 1}</span><div><b>${esc(h.name)}</b><span class="note">${esc(h.kind)}</span></div></div><div class="hd"><span class="km">${h.dist.toFixed(1)}km</span><span>球場まで徒歩約${h.walk}分</span></div><div class="hb"><a class="btn red" href="${esc(book(h.name))}" rel="nofollow sponsored" target="_blank">楽天トラベルで予約</a><a class="btn" href="${esc(h.route)}" rel="nofollow" target="_blank">球場までの行き方</a></div></li>`).join('') || '<li><span class="note">条件に合う宿がありません。絞り込みを変えてください。</span></li>';
+  meta.textContent = `球場から半径3km以内の宿 ${rows.length}軒${v.length !== rows.length ? `（表示中 ${v.length}軒）` : ''}。料金と空室は予約ページで確認できます。`;
+}
+async function load() {
+  const key = 'bpn-h1-' + D.slug;
+  let data = cache.get(key);
+  if (!data) {
+    const p = await locate();
+    if (!p) throw new Error('locate');
+    const els = await hotelsNear(p);
+    const seen = new Set();
+    data = els.map((e) => ({ name: e.tags.name, kind: KIND[e.tags.tourism] || '宿', lat: e.lat ?? e.center?.lat, lon: e.lon ?? e.center?.lon }))
+      .filter((h) => h.name && h.lat && !seen.has(h.name) && seen.add(h.name))
+      .map((h) => { const d = km(p, h); return { name: h.name, kind: h.kind, dist: d, walk: Math.max(1, Math.round((d * 1.25) / 0.08)),
+        route: `https://www.google.com/maps/dir/?api=1&origin=${h.lat},${h.lon}&destination=${p.lat},${p.lon}&travelmode=transit` }; })
+      .filter((h) => h.dist <= 3);
+    cache.set(key, data);
+  }
+  rows = data;
+  document.getElementById('hnote').hidden = false;
+  if (!rows.length) { meta.textContent = '球場から半径3km以内に、地図データに登録された宿が見つかりませんでした。下のボタンから周辺の宿を探せます。'; return; }
+  draw();
+}
+document.getElementById('hsort').addEventListener('change', draw);
+document.getElementById('hfilter').addEventListener('change', draw);
+load().catch(() => { meta.textContent = '宿の一覧を読み込めませんでした。時間をおいて再読み込みするか、下のボタンから探してください。'; });
 </script>
 </Base>
