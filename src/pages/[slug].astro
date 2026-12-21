@@ -33,7 +33,17 @@ const rakuten = rakutenTravelLink(s.address || s.city);
 const cityName = (s.city.match(/^.+?[都道府県](.+?[市区町村郡])/) || s.city.match(/^(.+?[都道府県])/) || [, ''])[1];
 const sjis = (t) => Encoding.urlEncode(Encoding.convert(Encoding.stringToCode(t), { to: 'SJIS', from: 'UNICODE' }));
 const rakutenCity = `https://hb.afl.rakuten.co.jp/hgc/${RAKUTEN_AFF}/?pc=${encodeURIComponent('https://kw.travel.rakuten.co.jp/keyword/Search.do?f_query=' + sjis(cityName))}`;
-const L = lists[s.slug];
+const L0 = lists[s.slug];
+// 宿の種類から価格帯と説明文を決める（個別に書いたものがあればそちらを優先）
+const KIND = [
+  [/カプセル|ゲストハウス|ホステル|hostel|guest ?house|民宿|民泊|ドミトリー/i, '低', 'カプセルホテル・ゲストハウス系の宿。とにかく安く泊まりたい人向けです。'],
+  [/ヒルトン|ハイアット|シェラトン|インターコンチネンタル|リッツ|ニューオータニ|オークラ|ロワジール|椿山荘|ウェスティン|マリオット|ANAクラウン|ANAインター|グランドプリンス|メルキュール|ザ・ブセナ|ハレクラニ|リーガロイヤル|プレミア/, '高', 'シティホテル・高級ホテル。設備やサービスを重視する人向けです。'],
+  [/リゾート|resort|ヴィラ|villa|コンドミニアム|貸別荘|コテージ|グランピング|ペンション/i, '高', 'リゾートホテル・貸切タイプの宿。家族やグループでの滞在に向いています。'],
+  [/東横|ルートイン|アパ|スーパーホテル|リブマックス|ドーミー|コンフォート|ダイワロイネット|リッチモンド|ビジネス|イン|INN|Inn|ホテル|HOTEL|Hotel|旅館|荘/, '中', 'ビジネスホテル。一人での遠征や試合後に泊まるのに使いやすい宿です。'],
+];
+const town = (a) => (a.match(/^.+?[都道府県]((?:.+?郡)?.+?[市町村](?:.+?区)?)/) || [, ''])[1].replace(/^.+?郡/, '');
+const guess = (n, a) => { const k = KIND.find(([re]) => re.test(n)) || KIND[3]; return [k[1], `${town(a) ? town(a) + 'にある' : ''}${k[2]}`]; };
+const L = L0 && { ...L0, meta: Object.fromEntries(L0.hotels.map(([n, a]) => [n, (L0.meta || {})[n] || guess(n, a)])) };
 const venueAddr = (L && L.addr) || s.address;
 const hotelMap = 'https://maps.google.com/maps?q=' + encodeURIComponent(`ホテル near ${venueAddr || s.name + ' ' + s.city}`) + '&z=14&output=embed';
 const bookLink = (n) => `https://hb.afl.rakuten.co.jp/hgc/${RAKUTEN_AFF}/?pc=${encodeURIComponent('https://kw.travel.rakuten.co.jp/keyword/Search.do?f_query=' + sjis(n))}`;
