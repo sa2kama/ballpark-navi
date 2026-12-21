@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import data from '../data/stadiums.json';
 import { rakutenTravelLink } from '../data/affiliate.js';
+import hotels from '../data/hotels.json';
 
 export function getStaticPaths() {
   return data.map((s) => ({ params: { slug: s.slug }, props: { s } }));
@@ -27,6 +28,7 @@ const routes = s.access.map((t) => {
   return m ? { from: m[2] ? `${m[1]}・${m[2]}` : m[1], leg: m[3], mode } : { from: '', leg: t, mode };
 });
 const rakuten = rakutenTravelLink(s.address || s.city);
+const H = hotels[s.slug]?.hotels || [];
 const legLabel = { walk: '徒歩', bus: 'バス', car: '車' };
 const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ごとに主催球団が案内します。チケット発売後に追記します。';
 ---
@@ -52,30 +54,44 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
 .seg{display:flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
 .seg button{font:inherit;font-weight:700;min-height:40px;padding:0 14px;border:0;background:transparent;color:var(--ink);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.hl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.hl{list-style:none;margin:14px 0 6px;padding:0;display:grid;gap:10px}
+.hl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.hl li[hidden]{display:none}
+.hn{display:flex;gap:10px;align-items:flex-start}.hn b{display:block;font-size:16px;line-height:1.35}
+.no{flex:none;width:26px;height:26px;border-radius:50%;background:var(--field);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center}
+.hd{text-align:right;font-size:13px;color:var(--mute)}.hd .km{display:block;font-size:22px;font-weight:900;color:var(--ink)}
+.hb{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.hb .btn{min-height:44px;font-size:14px;flex:1 1 140px;justify-content:center;white-space:nowrap}
 .hl li a{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg)}
 .hl img{width:84px;height:84px;object-fit:cover;border-radius:8px}
 .hl b{display:block}.hl .pr{color:var(--red);font-weight:900}
 .empty{margin-top:14px;border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
 </style>
 <div class="wrap">
-  <div class="hotel" data-q={q} data-addr={s.address}>
-    <h2 style="margin-bottom:10px">{s.name}の近くのホテル</h2>
-    <div class="hrow">
-      <label>泊まる日 <input type="date" id="checkin" value={checkin}></label>
-      <div class="seg" role="group" aria-label="並び順">
-        <button type="button" aria-pressed="true" data-sort="dist">近い順</button>
-        <button type="button" aria-pressed="false" data-sort="price">安い順</button>
+  <div class="hotel">
+    <h2 style="margin-bottom:4px">{s.name}の近くのホテル</h2>
+    {H.length ? <>
+      <p class="note" style="margin:0 0 10px">球場から半径3km以内の宿 {H.length}軒（近い順）。料金と空室は予約ページで確認できます。</p>
+      <div class="seg" role="group" aria-label="絞り込み" style="width:max-content">
+        <button type="button" aria-pressed="true" data-f="">すべて</button>
+        <button type="button" aria-pressed="false" data-f="ホテル">ホテルのみ</button>
+        <button type="button" aria-pressed="false" data-f="1">徒歩15分以内</button>
       </div>
-    </div>
-    <ul class="hl" id="hl"></ul>
-    <div class="empty" id="hempty">
-      <strong>ここに空室と料金が自動で並びます</strong>
-      <div class="note">空室の自動表示は準備中です。今は楽天トラベルの宿一覧から探せます。</div>
-      <div class="hrow" style="justify-content:center;margin-top:12px">
-        <a class="btn red" href={rakuten} rel="nofollow sponsored">楽天トラベルで{s.city.match(/^.+?[都道府県]/)?.[0] || ''}の宿を探す</a>
-        <a class="btn" href="https://www.jalan.net/" rel="nofollow sponsored">じゃらんで探す</a>
-      </div>
+      <ol class="hl" id="hl">
+        {H.map((h, i) => (
+          <li data-kind={h.kind} data-walk={h.walk}>
+            <div class="hn"><span class="no">{i + 1}</span><div><b>{h.name}</b><span class="note">{h.kind}</span></div></div>
+            <div class="hd"><span class="km">{h.dist}km</span><span>球場まで徒歩約{h.walk}分</span></div>
+            <div class="hb">
+              <a class="btn red" href={h.book} rel="nofollow sponsored">楽天トラベルで予約</a>
+              <a class="btn" href={h.route} rel="nofollow">球場までの道順</a>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="note">宿の位置は © OpenStreetMap contributors のデータをもとにしています。距離は直線距離、徒歩時間は目安です。予約ページは楽天トラベルでその宿名を検索した結果が開きます。</p>
+    </> : <p class="note">近くの宿のデータを準備しています。</p>}
+    <div class="hrow" style="margin-top:12px">
+      <a class="btn" href={rakuten} rel="nofollow sponsored">楽天トラベルで{s.city.match(/^.+?[都道府県]/)?.[0] || ''}の宿をすべて見る</a>
     </div>
   </div>
 </div>
@@ -149,30 +165,14 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
 
 <script>
 {
-  const box = document.querySelector('.hotel');
-  const list = document.getElementById('hl');
-  const empty = document.getElementById('hempty');
-  const date = document.getElementById('checkin');
-  const btns = box.querySelectorAll('.seg button');
-  let sort = 'dist';
-  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  async function load() {
-    const p = new URLSearchParams({ addr: box.dataset.addr || box.dataset.q, date: date.value, sort });
-    try {
-      const r = await fetch('/api/hotels?' + p);
-      if (!r.ok) throw 0;
-      const { hotels } = await r.json();
-      if (!hotels?.length) throw 0;
-      list.innerHTML = hotels.map((h) => `<li><a href="${esc(h.url)}" rel="nofollow sponsored">${h.thumb ? `<img src="${esc(h.thumb)}" alt="" loading="lazy">` : '<span></span>'}<span><b>${esc(h.name)}</b><span class="pr">${h.minCharge ? esc(Number(h.minCharge).toLocaleString()) + '円〜' : ''}</span> <span class="note">${h.review ? '★' + esc(h.review) : ''} 球場から${esc(h.dist)}km</span></span></a></li>`).join('');
-      empty.hidden = true;
-    } catch { list.innerHTML = ''; empty.hidden = false; }
-  }
+  const btns = document.querySelectorAll('.hotel .seg button');
   btns.forEach((b) => b.addEventListener('click', () => {
     btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    sort = b.dataset.sort; load();
+    const f = b.dataset.f;
+    document.querySelectorAll('#hl li').forEach((li) => {
+      li.hidden = f === 'ホテル' ? li.dataset.kind !== 'ホテル' : f === '1' ? +li.dataset.walk > 15 : false;
+    });
   }));
-  date.addEventListener('change', load);
-  load();
 }
 </script>
 </Base>
