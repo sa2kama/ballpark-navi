@@ -50,14 +50,7 @@ const TYPES = [
   ['biz', 'ビジネスホテル', /./],
 ];
 const typeOf = (n) => TYPES.find(([, , re]) => re.test(n));
-const ICON = {
-  capsule: '<rect x="8" y="14" width="48" height="16" rx="8"/><rect x="8" y="36" width="48" height="16" rx="8"/><circle cx="18" cy="22" r="3" fill="#fff"/><circle cx="18" cy="44" r="3" fill="#fff"/>',
-  guest: '<path d="M10 30 32 12l22 18v24H10z"/><rect x="26" y="38" width="12" height="16" fill="#fff"/><circle cx="20" cy="34" r="3" fill="#fff"/><circle cx="44" cy="34" r="3" fill="#fff"/>',
-  ryokan: '<path d="M6 28 32 12l26 16z"/><rect x="12" y="28" width="40" height="24"/><rect x="18" y="34" width="10" height="18" fill="#fff"/><rect x="36" y="34" width="10" height="10" fill="#fff"/>',
-  resort: '<path d="M30 54V26"/><path d="M30 26c-8-10-18-8-22-4 8-2 14 0 22 4zM30 26c8-10 18-8 22-4-8-2-14 0-22 4zM30 26c-2-10 4-16 10-16-4 4-8 8-10 16z"/><rect x="6" y="52" width="52" height="4" rx="2"/>',
-  city: '<rect x="14" y="8" width="22" height="48"/><rect x="36" y="24" width="16" height="32"/><g fill="#fff"><rect x="19" y="14" width="4" height="4"/><rect x="27" y="14" width="4" height="4"/><rect x="19" y="24" width="4" height="4"/><rect x="27" y="24" width="4" height="4"/><rect x="19" y="34" width="4" height="4"/><rect x="27" y="34" width="4" height="4"/><rect x="40" y="30" width="4" height="4"/><rect x="40" y="40" width="4" height="4"/></g>',
-  biz: '<rect x="16" y="10" width="32" height="46"/><g fill="#fff"><rect x="21" y="16" width="6" height="5"/><rect x="37" y="16" width="6" height="5"/><rect x="21" y="26" width="6" height="5"/><rect x="37" y="26" width="6" height="5"/><rect x="21" y="36" width="6" height="5"/><rect x="37" y="36" width="6" height="5"/><rect x="28" y="46" width="8" height="10"/></g>',
-};
+const ICON = { capsule: '🛏️', guest: '🏠', ryokan: '♨️', resort: '🌴', city: '🏙️', biz: '🏨' };
 const town = (a) => (a.match(/^.+?[都道府県]((?:.+?郡)?.+?[市町村](?:.+?区)?)/) || [, ''])[1].replace(/^.+?郡/, '');
 const guess = (n, a) => { const k = KIND.find(([re]) => re.test(n)) || KIND[3]; return [k[1], `${town(a) ? town(a) + 'にある' : ''}${k[2]}`]; };
 const L = L0 && { ...L0, meta: Object.fromEntries(L0.hotels.map(([n, a]) => [n, (L0.meta || {})[n] || guess(n, a)])) };
@@ -111,7 +104,8 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
 .gcard{grid-column:1/-1;width:100%;height:230px;border:0;border-radius:10px;background:var(--panel)}
 .band{display:inline-block;margin:4px 0 2px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:900;color:#fff}.b低{background:#2f7d4f}.b中{background:#b5741b}.b高{background:#8a2c2c}.desc{display:block;font-size:14px;margin-top:4px}
 .addr{display:block;font-size:14px;margin-top:2px}
-.hl li{grid-template-columns:72px minmax(0,1fr) auto;grid-template-areas:'ic hn hd' 'hb hb hb'}.hl li .hn{grid-area:hn}.hl li .hd{grid-area:hd}.hl li .hb{grid-area:hb}.ic{grid-area:ic;width:72px;height:72px;border-radius:12px;background:var(--field);color:#fff;display:grid;place-items:center;align-self:start}.ic svg{width:48px;height:48px}.ic svg path[d^='M30 54']{fill:none;stroke-width:4}.tp{display:inline-block;margin:4px 6px 2px 0;padding:2px 8px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700}@media(max-width:520px){.hl li{grid-template-columns:56px minmax(0,1fr) auto}.ic{width:56px;height:56px}.ic svg{width:38px;height:38px}}
+.hl li{grid-template-columns:72px minmax(0,1fr) auto;grid-template-areas:'ic hn hd' 'hb hb hb'}.hl li .hn{grid-area:hn}.hl li .hd{grid-area:hd}.hl li .hb{grid-area:hb}.ic{grid-area:ic;width:72px;height:72px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;align-self:start;font-size:40px;line-height:1}.tp{display:inline-block;margin:4px 6px 2px 0;padding:2px 8px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700}@media(max-width:520px){.hl li{grid-template-columns:56px minmax(0,1fr) auto}.ic{width:56px;height:56px;font-size:32px}}
+.hl .hb{display:flex;flex-direction:column;align-items:center;gap:6px}.hl .hb .btn.red{width:100%;max-width:440px;min-height:54px;font-size:17px;justify-content:center;flex:none}.hl .hb .btn:not(.red),.hrow .btn:not(.red){min-height:32px;font-size:13px;padding:4px 12px;flex:none;font-weight:700}
 .datebox{display:grid;gap:10px;margin:4px 0 14px;padding:14px;border:2px solid var(--red);border-radius:12px;background:var(--bg)}.datebox label{display:grid;gap:4px;font-size:13px;font-weight:700}.datebox input{font:inherit;font-size:18px;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--panel);color:var(--ink)}.btn.big{min-height:56px;font-size:17px;justify-content:center;text-align:center}
 .empty{margin-top:14px;border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
 </style>
@@ -146,7 +140,7 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
       <ol class="hl" id="hl" data-venue={venueAddr} data-name={s.name} data-city={s.city}>
         {L.hotels.map(([n, a, no]) => { const m = (L.meta || {})[n]; return (
           <li data-addr={a} data-name={n} data-band={m ? m[0] : ''}>
-            <div class="ic" set:html={`<svg viewBox="0 0 64 64" fill="currentColor" stroke="currentColor" stroke-width="0" aria-hidden="true">${ICON[typeOf(n)[0]]}</svg>`}></div><div class="hn"><span class="no">・</span><div><b>{n}</b><span class="tp">{typeOf(n)[1]}</span>{m && <span class={`band b${m[0]}`}>{BAND[m[0]]}</span>}<span class="addr">住所：{a}</span>{m && <span class="desc">{m[1]}</span>}</div></div>
+            <div class="ic" aria-hidden="true">{ICON[typeOf(n)[0]]}</div><div class="hn"><span class="no">・</span><div><b>{n}</b><span class="tp">{typeOf(n)[1]}</span>{m && <span class={`band b${m[0]}`}>{BAND[m[0]]}</span>}<span class="addr">住所：{a}</span>{m && <span class="desc">{m[1]}</span>}</div></div>
             <div class="hd"><span class="km">--</span><span class="wk">距離を計算中</span></div>
             <div class="hb">
               {no
