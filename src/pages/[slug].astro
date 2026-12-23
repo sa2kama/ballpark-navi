@@ -420,6 +420,7 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
       let ok = 0;
       for (const li of items) {
         try {
+          if (/Fビレッジ/.test(li.dataset.addr)) { li.dataset.d = 0; li.dataset.w = 1; ok++; li.querySelector('.km').textContent = '敷地内'; li.querySelector('.wk').textContent = 'ボールパーク（Fビレッジ）内の宿'; draw(); continue; }
           const h = await gsi(li.dataset.addr);
           if (!h) continue;
           const d = km(p, h), w = Math.max(1, Math.round((d * 1.25) / 0.08));
