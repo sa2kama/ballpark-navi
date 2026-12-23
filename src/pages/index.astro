@@ -46,7 +46,8 @@ const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャン�
 .tabs button{font:inherit;font-weight:900;font-size:15px;flex:1 0 auto;min-width:110px;max-width:200px;min-height:50px;padding:0 14px;border:0;border-radius:12px 12px 0 0;background:rgba(255,255,255,.16);color:var(--field-ink);cursor:pointer;white-space:nowrap}
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 .tabs .bd{display:inline-block;font-size:11px;background:var(--red);color:#fff;border-radius:99px;padding:1px 7px;margin-left:5px;vertical-align:2px}
-.topcols{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding:22px 0 10px}
+.topcols{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-top:22px;padding-bottom:10px}
+@media(max-width:640px){.tabs{gap:4px}.tabs button{flex:1 1 0;min-width:0;font-size:13px;padding:0 2px;min-height:46px}.tabs .bd{display:none}.evd{grid-template-columns:52px minmax(0,1fr)}.evd li a{display:block}.evd .tag{margin-right:6px}.evd li a .note{display:block}.pf{grid-template-columns:72px minmax(0,1fr)}.ctab th:nth-child(4),.ctab td:nth-child(4){display:none}.ctab th,.ctab td{padding:9px 8px;font-size:14px}}
 @media(min-width:1000px){.wrap{max-width:1320px}.topcols{grid-template-columns:minmax(0,1fr) 400px;align-items:start}.tabs{margin-right:422px}.tabs button{flex:1 1 0;min-width:0;max-width:none;padding:0 8px}}
 .panel h2{font-size:21px;margin:0 0 4px}
 .panel .lead{color:var(--mute);font-size:14px;margin:0 0 14px}
@@ -132,11 +133,11 @@ const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャン�
   <p>春季キャンプ・二軍・地方開催・一軍本拠地、{data.length}か所の球場の遠征情報をまとめています。</p>
   <div class="qbox"><input id="gq" type="search" placeholder="球場名・球団・地名で検索（例：宮崎、巨人、甲子園）" aria-label="球場を検索"></div>
   <div class="tabs" role="tablist">
-    <button role="tab" id="t-nittei" aria-controls="p-nittei">日程から</button>
-    <button role="tab" id="t-team" aria-controls="p-team">チームから</button>
-    <button role="tab" id="t-area" aria-controls="p-area">エリアから</button>
-    <button role="tab" id="t-kyujo" aria-controls="p-kyujo">球場名から</button>
-    <button role="tab" id="t-camp" aria-controls="p-camp">春季キャンプ<span class="bd">2月</span></button>
+    <button role="tab" id="t-nittei" aria-controls="p-nittei">日程</button>
+    <button role="tab" id="t-team" aria-controls="p-team">チーム</button>
+    <button role="tab" id="t-area" aria-controls="p-area">エリア</button>
+    <button role="tab" id="t-kyujo" aria-controls="p-kyujo">球場名</button>
+    <button role="tab" id="t-camp" aria-controls="p-camp">キャンプ<span class="bd">2月</span></button>
   </div>
 </div></div>
 
@@ -279,7 +280,8 @@ const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャン�
 
   // 日程タブ
   const nf = { cat: '', team: '', region: '' };
-  let nShow = 20;
+  const NS = matchMedia('(max-width:640px)').matches ? 10 : 20;
+  let nShow = NS;
   function drawEv() {
     const m = byDate(nf);
     // キャンプは開始日だけ出す（毎日並ぶと長すぎるため）
@@ -298,9 +300,9 @@ const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャン�
     $('evlist').innerHTML = h || '<p class="none">条件に合う予定がありません。絞り込みを外してください。</p>';
     $('evmore').hidden = rows.length <= nShow;
   }
-  $('ncat').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; nf.cat = b.dataset.k; pressOne($('ncat'), b); nShow = 20; drawEv(); });
-  $('nteam').addEventListener('change', () => { nf.team = $('nteam').value; nShow = 20; drawEv(); });
-  $('nregion').addEventListener('change', () => { nf.region = $('nregion').value; nShow = 20; drawEv(); });
+  $('ncat').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; nf.cat = b.dataset.k; pressOne($('ncat'), b); nShow = NS; drawEv(); });
+  $('nteam').addEventListener('change', () => { nf.team = $('nteam').value; nShow = NS; drawEv(); });
+  $('nregion').addEventListener('change', () => { nf.region = $('nregion').value; nShow = NS; drawEv(); });
   $('evmore').addEventListener('click', () => { nShow += 30; drawEv(); });
 
   // チームタブ
