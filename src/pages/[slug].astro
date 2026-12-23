@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import data from '../data/stadiums.json';
+import GATES from '../data/gates.json';
 import { rakutenTravelLink } from '../data/affiliate.js';
 import Encoding from 'encoding-japanese';
 import lists from '../../data-src/hotel-lists.json';
@@ -90,7 +91,7 @@ const carUrl = 'https://cars.travel.rakuten.co.jp/';
 const routeLink = (a) => 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(a) + '&destination=' + encodeURIComponent(venueAddr || `${s.name} ${s.city}`) + '&travelmode=transit';
 const BAND = { '低': '低価格（〜7,000円）', '中': '中価格（7,000〜15,000円）', '高': '高価格（15,000円〜）' };
 const legLabel = { walk: '徒歩', bus: 'バス', car: '車' };
-const GT = s.gates || null;
+const GT = GATES[s.slug] || null;
 const gpos = GT ? GT.gates.map((g, i) => { const a = g[1] * Math.PI / 180; return { n: i + 1, name: g[0], note: g[2], x: 160 + 128 * Math.sin(a), y: 160 + 128 * Math.cos(a) }; }) : [];
 const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ごとに主催球団が案内します。チケット発売後に追記します。';
 ---
