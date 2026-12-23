@@ -78,7 +78,7 @@ const jsonld = { '@context': 'https://schema.org', '@graph': [
           <div class="lb">{e.label}</div>
           <div class="note">{[e.time, e.note, s.city].filter(Boolean).join('｜')}</div>
           <div class="bts">
-            <a class="btn red" href={`../${s.slug}.html?date=${d}#hotels`}>{s.name}の近くのホテル（この日の空室）</a>
+            <a class="btn red" href={`../${s.slug}.html?date=${d}#hotels`}>近くのホテル（この日の空室・料金）</a>
             {LT && LT.to.filter((t) => t !== LT.from).slice(0, 1).map((t) => <a class="btn" href={ltUrl(LT.from, t)} rel="nofollow" target="_blank">終電（{plain(LT.from)}→{plain(t)}）</a>)}
             <a class="btn" href={`../${s.slug}.html`}>行き方・駐車場</a>
           </div>
@@ -95,7 +95,7 @@ const jsonld = { '@context': 'https://schema.org', '@graph': [
           <div class="lb">{e.label}</div>
           <div class="note">{[e.time, s.city].filter(Boolean).join('｜')}</div>
           <div class="bts">
-            <a class="btn red" href={`../${s.slug}.html?date=${d}#hotels`}>{s.name}の近くのホテル（この日の空室）</a>
+            <a class="btn red" href={`../${s.slug}.html?date=${d}#hotels`}>近くのホテル（この日の空室・料金）</a>
             <a class="btn" href={`../${s.slug}.html`}>アクセス・駐車場</a>
           </div>
         </li>))}
