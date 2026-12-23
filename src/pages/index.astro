@@ -47,7 +47,6 @@ const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャン�
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 .tabs .bd{display:inline-block;font-size:11px;background:var(--red);color:#fff;border-radius:99px;padding:1px 7px;margin-left:5px;vertical-align:2px}
 .topcols{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-top:22px;padding-bottom:10px}
-@media(max-width:640px){.tabs{gap:4px}.tabs button{flex:1 1 0;min-width:0;font-size:13px;padding:0 2px;min-height:46px}.tabs .bd{display:none}.evd{grid-template-columns:52px minmax(0,1fr)}.evd li a{display:block}.evd .tag{margin-right:6px}.evd li a .note{display:block}.pf{grid-template-columns:72px minmax(0,1fr)}.ctab th:nth-child(4),.ctab td:nth-child(4){display:none}.ctab th,.ctab td{padding:9px 8px;font-size:14px}}
 @media(min-width:1000px){.wrap{max-width:1320px}.topcols{grid-template-columns:minmax(0,1fr) 400px;align-items:start}.tabs{margin-right:422px}.tabs button{flex:1 1 0;min-width:0;max-width:none;padding:0 8px}}
 .panel h2{font-size:21px;margin:0 0 4px}
 .panel .lead{color:var(--mute);font-size:14px;margin:0 0 14px}
@@ -125,6 +124,7 @@ const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャン�
 .day ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:420px;overflow:auto}
 .day li a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);font-size:14px}
 .day li a:hover{border-color:var(--ink)}
+@media(max-width:640px){.tabs{gap:4px}.tabs button{flex:1 1 0;min-width:0;font-size:13px;padding:0 2px;min-height:46px}.tabs .bd{display:none}.evd{grid-template-columns:52px minmax(0,1fr)}.evd li a{display:block}.evd .tag{margin-right:6px}.evd li a .note{display:block}.pf{grid-template-columns:72px minmax(0,1fr)}.ctab th:nth-child(4),.ctab td:nth-child(4){display:none}.ctab th,.ctab td{padding:9px 8px;font-size:14px}}
 .day .go{display:block;text-align:center;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border-radius:10px;padding:10px;margin-bottom:8px}
 </style>
 
