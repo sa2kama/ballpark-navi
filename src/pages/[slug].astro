@@ -297,12 +297,13 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
   <p class="gnote">{GT.note} 開門時刻と、試合ごとに使うゲートは主催球団の案内で確認してください。</p>
 </div></section>)}
 
+{(!GT || s.parking || s.capacity || s.caution) && (
 <section class="blk"><div class="wrap cols">
   {!GT && <div class="box warn"><h3>入場ゲート・入口</h3><p style="margin:0">{gate}</p></div>}
   {s.parking && <div class="box"><h3>駐車場</h3><p style="margin:0">{s.parking}</p></div>}
   {s.capacity && <div class="box"><h3>収容人数</h3><p style="margin:0;font-size:22px;font-weight:900">{s.capacity}</p></div>}
   {s.caution && <div class="box"><h3>注意</h3><p style="margin:0">{s.caution}</p></div>}
-</div></section>
+</div></section>)}
 
 {s.areas.length > 0 && (
 <section class="blk"><div class="wrap">
