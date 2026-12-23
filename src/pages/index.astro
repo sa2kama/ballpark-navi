@@ -126,6 +126,26 @@ const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャン�
 .day li a:hover{border-color:var(--ink)}
 @media(max-width:640px){.tabs{gap:4px}.tabs button{flex:1 1 0;min-width:0;font-size:13px;padding:0 2px;min-height:46px}.tabs .bd{display:none}.evd{grid-template-columns:52px minmax(0,1fr)}.evd li a{display:block}.evd .tag{margin-right:6px}.evd li a .note{display:block}.pf{grid-template-columns:72px minmax(0,1fr)}.ctab th:nth-child(4),.ctab td:nth-child(4){display:none}.ctab th,.ctab td{padding:9px 8px;font-size:14px}}
 @media(max-width:640px){.top{padding-top:14px}.top h1{font-size:20px;line-height:1.3}.top p{display:none}.qbox{margin:10px 0 12px}.qbox input{min-height:46px;font-size:15px}.panel .lead,.tg h3,.area+p{display:none}.panel h2{font-size:18px;margin-bottom:8px}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}.chips button{flex:none;min-height:36px;font-size:13px;padding:0 12px}.tg .chips{flex-wrap:wrap;overflow:visible;margin-right:0}.sel select{min-height:40px;font-size:14px}}
+/* カレンダーをメインに出すとき */
+body.calmode .side{display:none}
+body.calmode .tabs{margin-right:0!important}
+@media(min-width:1000px){body.calmode .topcols{grid-template-columns:minmax(0,1fr)}body.calmode .tabs button{max-width:200px}}
+#calslot .cf{grid-template-columns:repeat(3,minmax(0,1fr));max-width:720px}
+#calslot .cf select:last-child{grid-column:auto}
+#calslot .calcols{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+@media(min-width:900px){#calslot .calcols{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}#calslot .day{margin-top:0;border-top:0;padding-top:4px}#calslot .day ul{max-height:640px}}
+#calslot .calm{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+#calslot .grid button{aspect-ratio:auto;min-height:74px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:6px;text-align:left;gap:2px}
+#calslot .grid button.has::after{display:none}
+#calslot .grid .dn{font-size:15px}
+.grid .ct{display:none}
+#calslot .grid .ct{display:block;font-size:11px;font-weight:700;line-height:1.3}
+#calslot .grid .ct .g{color:var(--red)}
+#calslot .grid .ct .c{color:#2f6b3f}
+#calslot .grid button[aria-pressed=true] .ct span{color:var(--bg)}
+@media(min-width:641px){#calslot .legend{display:none}}
+.evh{margin-top:26px!important}
+@media(max-width:640px){#calslot .cf{grid-template-columns:1fr 1fr}#calslot .cf select:last-child{grid-column:1/-1}#calslot .calm{padding:10px;margin:0 -6px}#calslot .grid{gap:2px}#calslot .grid button{min-height:52px;padding:4px 3px}#calslot .grid .dn{font-size:13px}#calslot .grid .ct{font-size:9.5px;letter-spacing:-.02em}}
 .day .go{display:block;text-align:center;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border-radius:10px;padding:10px;margin-bottom:8px}
 </style>
 
@@ -146,16 +166,9 @@ const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャン�
 <div class="pmain">
 
 <section class="panel" id="p-nittei" role="tabpanel" aria-labelledby="t-nittei">
-  <h2>これからの試合・キャンプ</h2>
-  <p class="lead">日付順に並べています。気になる予定を選ぶと、その球場の行き方と近くの宿が見られます。</p>
-  <div class="chips" id="ncat" role="group" aria-label="種類で絞り込む">
-    <button aria-pressed="true" data-k="">すべて</button>
-    {CATS.map((k) => <button aria-pressed="false" data-k={k}>{k}</button>)}
-  </div>
-  <div class="sel">
-    <select id="nteam" aria-label="球団で絞り込む"><option value="">すべての球団</option>{TEAM_LIST.map((t) => <option>{t}</option>)}</select>
-    <select id="nregion" aria-label="地方で絞り込む"><option value="">すべての地方</option>{REGION.map(([r]) => <option>{r}</option>)}</select>
-  </div>
+  <h2>📅 試合・キャンプカレンダー</h2>
+  <div id="calslot"></div>
+  <h2 class="evh">これからの予定</h2>
   <div id="evlist"></div>
   <button class="more" id="evmore" hidden>もっと見る</button>
 </section>
@@ -213,17 +226,23 @@ const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャン�
 
 </div>
 
-<aside class="side" aria-label="試合カレンダー">
+<aside class="side" id="side" aria-label="試合カレンダー">
   <h2>📅 試合・キャンプカレンダー</h2>
+  <div id="calbox">
   <div class="cf">
     <select id="cteam" aria-label="カレンダーを球団で絞り込む"><option value="">すべての球団</option>{TEAM_LIST.map((t) => <option>{t}</option>)}</select>
     <select id="cregion" aria-label="カレンダーを地方で絞り込む"><option value="">すべての地方</option>{REGION.map(([r]) => <option>{r}</option>)}</select>
     <select id="ccat" aria-label="カレンダーを種類で絞り込む"><option value="">すべての種類</option>{CATS.map((c) => <option>{c}</option>)}</select>
   </div>
-  <div class="cal-h"><button id="prev" aria-label="前の月">‹</button><b id="ym"></b><button id="next" aria-label="次の月">›</button></div>
-  <div class="grid" id="grid"></div>
-  <p class="legend"><span><i style="background:var(--red)"></i>試合</span><span><i style="background:#2f6b3f"></i>キャンプのみ</span></p>
-  <div class="day" id="day"></div>
+  <div class="calcols">
+    <div class="calm">
+      <div class="cal-h"><button id="prev" aria-label="前の月">‹</button><b id="ym"></b><button id="next" aria-label="次の月">›</button></div>
+      <div class="grid" id="grid"></div>
+      <p class="legend"><span><i style="background:var(--red)"></i>試合</span><span><i style="background:#2f6b3f"></i>キャンプのみ</span></p>
+    </div>
+    <div class="day" id="day"></div>
+  </div>
+  </div>
 </aside>
 
 </div>
@@ -265,6 +284,9 @@ const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャン�
   const KIND_HASH = { '一軍本拠地': 'kyujo', '二軍本拠地': 'kyujo', '地方開催': 'kyujo', 'その他の球場': 'kyujo', '春季キャンプ': 'camp' };
   function show(name) {
     for (const k of TABS) { $('t-' + k).setAttribute('aria-selected', String(k === name)); $('p-' + k).hidden = k !== name; }
+    const big = name === 'nittei';
+    (big ? $('calslot') : $('side')).appendChild($('calbox'));
+    document.body.classList.toggle('calmode', big);
   }
   for (const k of TABS) $('t-' + k).addEventListener('click', () => { show(k); history.replaceState(null, '', '#' + k); });
   function fromHash() {
@@ -275,16 +297,15 @@ const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャン�
       if (KIND_HASH[h] === 'kyujo') { const b = [...$('kinds').querySelectorAll('button')].find((x) => x.dataset.k === h); if (b) { kind = h; pressOne($('kinds'), b); search(); } }
       return;
     }
-    const mo = new Date().getMonth() + 1;
-    show(mo === 1 || mo === 2 ? 'camp' : 'nittei');
+    show('nittei');
   }
 
   // 日程タブ
-  const nf = { cat: '', team: '', region: '' };
+  const cf = { cat: '', team: '', region: '' };
   const NS = matchMedia('(max-width:640px)').matches ? 10 : 20;
   let nShow = NS;
   function drawEv() {
-    const m = byDate(nf);
+    const m = byDate(cf);
     // キャンプは開始日だけ出す（毎日並ぶと長すぎるため）
     const days = Object.keys(m).filter((d) => d >= today).sort();
     const rows = [];
@@ -301,9 +322,6 @@ const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャン�
     $('evlist').innerHTML = h || '<p class="none">条件に合う予定がありません。絞り込みを外してください。</p>';
     $('evmore').hidden = rows.length <= nShow;
   }
-  $('ncat').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; nf.cat = b.dataset.k; pressOne($('ncat'), b); nShow = NS; drawEv(); });
-  $('nteam').addEventListener('change', () => { nf.team = $('nteam').value; nShow = NS; drawEv(); });
-  $('nregion').addEventListener('change', () => { nf.region = $('nregion').value; nShow = NS; drawEv(); });
   $('evmore').addEventListener('click', () => { nShow += 30; drawEv(); });
 
   // チームタブ
@@ -344,7 +362,6 @@ const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャン�
   $('gq').addEventListener('input', () => { if ($('p-kyujo').hidden) { show('kyujo'); history.replaceState(null, '', '#kyujo'); } search(); });
 
   // カレンダー
-  const cf = { cat: '', team: '', region: '' };
   let map = byDate(cf), months = [], mi = 0, picked = '';
   function setMonths() {
     const all = Object.keys(byDate({})).sort();
@@ -353,6 +370,11 @@ const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャン�
     months = [...s].sort();
   }
   function firstFrom(d) { return Object.keys(map).sort().find((k) => k >= d) || ''; }
+  const small = matchMedia('(max-width:640px)').matches;
+  function cnt(l) {
+    const c = l.filter((e) => e.c === 'キャンプ').length, g = l.length - c;
+    return `<span class="ct">${g ? `<span class="g">${small ? '●' : '試合'}${g}</span><br>` : ''}${c ? `<span class="c">${small ? '●' : 'キャンプ'}${c}</span>` : ''}</span>`;
+  }
   function drawCal() {
     const [y, m] = months[mi].split('-').map(Number);
     $('ym').textContent = `${y}年${m}月`;
@@ -363,7 +385,7 @@ const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャン�
       const key = `${y}-${pad(m)}-${pad(d)}`; const l = map[key]; const has = !!l;
       const camp = has && l.every((e) => e.c === 'キャンプ');
       const sun = new Date(y, m - 1, d).getDay() === 0;
-      h += `<button type="button" class="${has ? 'has' : ''} ${camp ? 'camp' : ''} ${sun ? 'sun' : ''} ${key === today ? 'today' : ''}" data-d="${key}" aria-pressed="${key === picked}" ${has ? '' : 'disabled'} aria-label="${m}月${d}日${has ? '、予定' + l.length + '件' : ''}">${d}</button>`;
+      h += `<button type="button" class="${has ? 'has' : ''} ${camp ? 'camp' : ''} ${sun ? 'sun' : ''} ${key === today ? 'today' : ''}" data-d="${key}" aria-pressed="${key === picked}" ${has ? '' : 'disabled'} aria-label="${m}月${d}日${has ? '、予定' + l.length + '件' : ''}"><span class="dn">${d}</span>${has ? cnt(l) : ''}</button>`;
     }
     $('grid').innerHTML = h;
   }
@@ -376,7 +398,7 @@ const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャン�
   function refilter() {
     map = byDate(cf);
     if (!map[picked]) { picked = firstFrom(today); if (picked) mi = Math.max(0, months.indexOf(picked.slice(0, 7))); }
-    drawCal(); drawDay();
+    drawCal(); drawDay(); nShow = NS; drawEv();
   }
   $('grid').addEventListener('click', (e) => { const b = e.target.closest('button.has'); if (!b) return; picked = b.dataset.d; drawCal(); drawDay(); });
   $('prev').addEventListener('click', () => { if (mi > 0) { mi--; drawCal(); } });
