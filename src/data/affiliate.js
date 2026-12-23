@@ -20,3 +20,22 @@ export function rakutenTravelLink(text) {
 }
 
 export const prefOfText = (text) => Object.keys(PREF).find((p) => (text || '').startsWith(p)) || '';
+
+// 楽パック（交通＋宿）の都道府県ページ
+const PKG_REGION = {
+  tohoku: ['青森県', '岩手県', '宮城県', '秋田県', '山形県', '福島県'], kitakanto: ['茨城県', '栃木県', '群馬県'],
+  metropolitan: ['埼玉県', '千葉県', '東京都', '神奈川県'], koshinetsu: ['新潟県', '山梨県', '長野県'], hokuriku: ['富山県', '石川県', '福井県'],
+  tokai: ['岐阜県', '静岡県', '愛知県', '三重県'], kinki: ['滋賀県', '京都府', '大阪府', '兵庫県', '奈良県', '和歌山県'],
+  'sanyo-sanin': ['鳥取県', '島根県', '岡山県', '広島県', '山口県'], shikoku: ['徳島県', '香川県', '愛媛県', '高知県'],
+  kyushu: ['福岡県', '佐賀県', '長崎県', '熊本県', '大分県', '宮崎県', '鹿児島県'],
+};
+export function packUrl(pref) {
+  if (pref === '北海道') return 'https://travel.rakuten.co.jp/package/hokkaido/';
+  if (pref === '沖縄県') return 'https://travel.rakuten.co.jp/package/okinawa/';
+  const r = Object.keys(PKG_REGION).find((k) => PKG_REGION[k].includes(pref));
+  return r ? `https://travel.rakuten.co.jp/package/${r}/${PREF[pref]}/` : 'https://travel.rakuten.co.jp/package/';
+}
+export const TRAVEL = {
+  ana: 'https://travel.rakuten.co.jp/package/ana/', jal: 'https://travel.rakuten.co.jp/package/jal/',
+  jr: 'https://travel.rakuten.co.jp/package/jr/', bus: 'https://travel.rakuten.co.jp/bus/', car: 'https://cars.travel.rakuten.co.jp/',
+};

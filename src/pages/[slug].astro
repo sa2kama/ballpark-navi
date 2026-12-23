@@ -7,7 +7,7 @@ import { rakutenTravelLink } from '../data/affiliate.js';
 import Encoding from 'encoding-japanese';
 import lists from '../../data-src/hotel-lists.json';
 import LTALL from '../data/lasttrain.json';
-import { RAKUTEN_AFF, PREF, prefOfText } from '../data/affiliate.js';
+import { RAKUTEN_AFF, PREF, prefOfText, packUrl, TRAVEL } from '../data/affiliate.js';
 
 export function getStaticPaths() {
   return data.map((s) => ({ params: { slug: s.slug }, props: { s } }));
@@ -89,6 +89,8 @@ const area = L && (L.area || (prefName && { chu: PREF[prefName], shou: '', sai: 
 const areaUrl = (a) => `https://search.travel.rakuten.co.jp/ds/vacant/searchVacant?f_cd=02&f_dai=japan&f_chu=${a.chu}${a.shou ? `&f_shou=${a.shou}` : ''}${a.sai ? `&f_sai=${a.sai}` : ''}&f_image=1&f_hyoji=30`;
 const carAlways = s.kind === '春季キャンプ';
 const carUrl = 'https://cars.travel.rakuten.co.jp/';
+const PREF_S = prefOfText(s.city) || prefOfText(s.address || '');
+const FLY = ['北海道', '沖縄県', '宮崎県', '鹿児島県', '長崎県', '熊本県', '大分県', '高知県', '愛媛県', '青森県', '秋田県', '岩手県'].includes(PREF_S);
 const routeLink = (a) => 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(a) + '&destination=' + encodeURIComponent(venueAddr || `${s.name} ${s.city}`) + '&travelmode=transit';
 const BAND = { '低': '低価格（〜7,000円）', '中': '中価格（7,000〜15,000円）', '高': '高価格（15,000円〜）' };
 const legLabel = { walk: '徒歩', bus: 'バス', car: '車' };
@@ -220,6 +222,15 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
         <p class="note" style="margin:8px 0 0">終電に間に合いそうにないときは、<a href="#hotels">球場の近くのホテル</a>に泊まるのが安心です。時刻はYahoo!乗換案内で確認できます。</p>
       </div>
     )}
+  <div class="box" id="packbox" style="margin-top:16px">
+    <h3>🧳 交通と宿をまとめて予約</h3>
+    <p style="margin:0 0 8px">{FLY ? '飛行機と宿をセットで予約すると、別々に取るより安くなることがあります。' : '新幹線や飛行機と宿をセットで予約すると、別々に取るより安くなることがあります。'}</p>
+    <div class="carbts">
+      <a class="btn red" href={aff(packUrl(PREF_S))} rel="nofollow sponsored" target="_blank">{PREF_S.replace(/[都府県]$/, '')}行き 飛行機＋宿（楽パック）</a>
+      {PREF_S !== '沖縄県' && <a class="btn" href={aff(TRAVEL.jr)} rel="nofollow sponsored" target="_blank">新幹線＋宿（JR楽パック）</a>}
+      {!['沖縄県', '北海道'].includes(PREF_S) && <a class="btn" href={aff(TRAVEL.bus)} rel="nofollow sponsored" target="_blank">高速バスを探す</a>}
+    </div>
+  </div>
   <div class="box" id="carbox" style="margin-top:16px">
     <h3>🚗 レンタカー</h3>
     <p class="carneed" style="margin:0 0 8px;font-weight:700;color:var(--red)" hidden={!carAlways}>車が便利な球場です。近くの宿が球場から離れているため、レンタカーがあると移動が楽です。</p>

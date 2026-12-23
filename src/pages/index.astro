@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import data from '../data/stadiums.json';
+import { RAKUTEN_AFF, packUrl, TRAVEL } from '../data/affiliate.js';
+const aff = (u) => `https://hb.afl.rakuten.co.jp/hgc/${RAKUTEN_AFF}/?pc=${encodeURIComponent(u)}`;
 
 const REGION = [
   ['北海道・東北', ['北海道', '青森県', '岩手県', '宮城県', '秋田県', '山形県', '福島県']],
@@ -146,6 +148,18 @@ body.calmode .tabs{margin-right:0!important}
 @media(min-width:641px){#calslot .legend{display:none}}
 .evh{margin-top:26px!important}
 @media(max-width:640px){#calslot .cf{grid-template-columns:1fr 1fr}#calslot .cf select:last-child{grid-column:1/-1}#calslot .calm{padding:10px;margin:0 -6px}#calslot .grid{gap:2px}#calslot .grid button{min-height:52px;padding:4px 3px}#calslot .grid .dn{font-size:13px}#calslot .grid .ct{font-size:9.5px;letter-spacing:-.02em}}
+.move{padding-top:26px;padding-bottom:30px}
+.move h2{font-size:21px;margin:0 0 4px}
+.move .lead{color:var(--mute);font-size:14px;margin:0 0 12px}
+.mvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.mvc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column}
+.mvc h3{font-size:17px;margin:0 0 6px}
+.mvc p{font-size:14px;margin:0 0 12px;flex:1}
+.mvb{display:flex;gap:8px}
+.mvb .btn{flex:1;justify-content:center}
+.mvp{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mvp a{font-size:13px;font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:4px 11px;background:var(--bg)}
+@media(max-width:640px){.move .lead{display:none}.mvc p{font-size:13px;margin-bottom:10px}}
 .day .go{display:block;text-align:center;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border-radius:10px;padding:10px;margin-bottom:8px}
 </style>
 
@@ -246,6 +260,35 @@ body.calmode .tabs{margin-right:0!important}
 </aside>
 
 </div>
+
+<section class="wrap move" aria-labelledby="mvh">
+  <h2 id="mvh">🧳 移動手段から探す</h2>
+  <p class="lead">遠征は「交通＋宿」をセットで取ると安くなることがあります。行き先と移動手段で選んでください。</p>
+  <div class="mvg">
+    <div class="mvc">
+      <h3>✈️ 飛行機＋宿</h3>
+      <p>沖縄・宮崎のキャンプや、北海道・九州への遠征に。往復の航空券とホテルをまとめて予約できます。</p>
+      <div class="mvb"><a class="btn red" href={aff(TRAVEL.ana)} rel="nofollow sponsored" target="_blank">ANA楽パック</a><a class="btn red" href={aff(TRAVEL.jal)} rel="nofollow sponsored" target="_blank">JAL楽パック</a></div>
+      <div class="mvp">{[['沖縄', '沖縄県'], ['宮崎', '宮崎県'], ['北海道', '北海道'], ['福岡', '福岡県'], ['大阪', '大阪府'], ['宮城', '宮城県']].map(([l, p]) => <a href={aff(packUrl(p))} rel="nofollow sponsored" target="_blank">{l}行き</a>)}</div>
+    </div>
+    <div class="mvc">
+      <h3>🚄 新幹線＋宿</h3>
+      <p>東京・名古屋・大阪・広島・仙台など、新幹線で行ける本拠地や地方開催に。往復の新幹線と宿をセットで予約できます。</p>
+      <div class="mvb"><a class="btn red" href={aff(TRAVEL.jr)} rel="nofollow sponsored" target="_blank">JR楽パック</a></div>
+    </div>
+    <div class="mvc">
+      <h3>🚌 高速バス</h3>
+      <p>とにかく安く行きたいときに。夜行バスなら朝に着いて、デーゲームにも間に合います。</p>
+      <div class="mvb"><a class="btn red" href={aff(TRAVEL.bus)} rel="nofollow sponsored" target="_blank">高速バスを探す</a></div>
+    </div>
+    <div class="mvc">
+      <h3>🚗 レンタカー</h3>
+      <p>駅から遠いキャンプ地や二軍の球場を回るなら車が便利。空港・駅で借りて返せます。</p>
+      <div class="mvb"><a class="btn red" href={aff(TRAVEL.car)} rel="nofollow sponsored" target="_blank">レンタカーを探す</a></div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:10px">楽天トラベルのページが開きます（PR）。料金・空席は予約ページで確認してください。</p>
+</section>
 
 <script id="data" type="application/json" set:html={JSON.stringify(items)}></script>
 <script>
