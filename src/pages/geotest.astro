@@ -1,0 +1,15 @@
+---
+import A from '../data/addrs.json';
+---
+<html><body><pre id="o">running</pre>
+<script is:inline define:vars={{ A }}>
+(async () => { const bad = []; let n = 0;
+ const one = async (q) => { try { const c = (await (await fetch('https://msearch.gsi.go.jp/address-search/AddressSearch?q=' + encodeURIComponent(q))).json()); if (!c || !c.length) return 'none'; return c[0].properties.title; } catch (e) { return 'err'; } };
+ for (let i = 0; i < A.length; i += 6) {
+  const part = A.slice(i, i + 6); const r = await Promise.all(part.map(one));
+  part.forEach((q, j) => { n++; const t = r[j]; const core = q.replace(/[0-9０-９\-－ー番地号丁目の]+.*$/, '');
+   if (t === 'none' || t === 'err' || !t.replace(/\s/g,'').startsWith(core.slice(0, Math.min(core.length, 6)))) bad.push(q + ' => ' + t); });
+  document.getElementById('o').textContent = n + '/' + A.length;
+ }
+ document.getElementById('o').textContent = 'DONE ' + n + ' bad ' + bad.length + '\n' + bad.join('\n'); })();
+</script></body></html>
