@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import data from '../data/stadiums.json';
 import GATES from '../data/gates.json';
+import VGEO from '../data/venue-geo.json';
 import { rakutenTravelLink } from '../data/affiliate.js';
 import Encoding from 'encoding-japanese';
 import lists from '../../data-src/hotel-lists.json';
@@ -168,7 +169,7 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
         </label>}
       </div>
       <p class="note" id="hmeta">{L.hotels.length}軒の宿。球場からの距離を計算しています…</p>
-      <ol class="hl" id="hl" data-venue={venueAddr} data-name={s.name} data-city={s.city}>
+      <ol class="hl" id="hl" data-ll={(VGEO[s.slug] || []).join(',')} data-venue={venueAddr} data-name={s.name} data-city={s.city}>
         {L.hotels.map(([n, a, no]) => { const m = (L.meta || {})[n]; return (
           <li data-addr={a} data-name={n} data-band={m ? m[0] : ''}>
             <div class="ic" aria-hidden="true">{ICON[typeOf(n)[0]]}</div><div class="hn"><span class="no">・</span><div><b>{n}</b><span class="tp">{typeOf(n)[1]}</span>{m && <span class={`band b${m[0]}`}>{BAND[m[0]]}</span>}<span class="addr">住所：{a}</span>{m && <span class="desc">{m[1]}</span>}</div></div>
@@ -412,7 +413,8 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
     if (document.getElementById('hband')) document.getElementById('hband').addEventListener('change', draw);
     (async () => {
       let p = null;
-      try { p = ol.dataset.venue ? await gsi(ol.dataset.venue) : null; } catch {}
+      if (ol.dataset.ll) { const [la, lo] = ol.dataset.ll.split(',').map(Number); p = { lat: la, lon: lo }; }
+      if (!p) try { p = ol.dataset.venue ? await gsi(ol.dataset.venue) : null; } catch {}
       if (!p) { try { p = await nomi(ol.dataset.name + ' ' + ol.dataset.city); } catch {} }
       if (!p) { meta.textContent = `${items.length}軒の宿（球場の位置を取得できなかったため、距離は表示していません）`; return; }
       let ok = 0;
