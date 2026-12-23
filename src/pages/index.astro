@@ -412,6 +412,7 @@ body.calmode .tabs{margin-right:0!important}
   mi = Math.max(0, months.indexOf((picked || today).slice(0, 7)));
   search(); drawEv(); fromHash(); drawCal(); drawDay();
   addEventListener('hashchange', fromHash);
+  matchMedia('(max-width:640px)').addEventListener('change', drawCal);
 }
 </script>
 </Base>
