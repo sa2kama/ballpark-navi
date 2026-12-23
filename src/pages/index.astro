@@ -131,18 +131,18 @@ const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャン�
   <p>春季キャンプ・二軍・地方開催・一軍本拠地、{data.length}か所の球場の遠征情報をまとめています。</p>
   <div class="qbox"><input id="gq" type="search" placeholder="球場名・球団・地名で検索（例：宮崎、巨人、甲子園）" aria-label="球場を検索"></div>
   <div class="tabs" role="tablist">
-    <button role="tab" id="t-nittei" aria-controls="nittei">日程から</button>
-    <button role="tab" id="t-team" aria-controls="team">チームから</button>
-    <button role="tab" id="t-area" aria-controls="area">エリアから</button>
-    <button role="tab" id="t-kyujo" aria-controls="kyujo">球場名から</button>
-    <button role="tab" id="t-camp" aria-controls="camp">春季キャンプ<span class="bd">2月</span></button>
+    <button role="tab" id="t-nittei" aria-controls="p-nittei">日程から</button>
+    <button role="tab" id="t-team" aria-controls="p-team">チームから</button>
+    <button role="tab" id="t-area" aria-controls="p-area">エリアから</button>
+    <button role="tab" id="t-kyujo" aria-controls="p-kyujo">球場名から</button>
+    <button role="tab" id="t-camp" aria-controls="p-camp">春季キャンプ<span class="bd">2月</span></button>
   </div>
 </div></div>
 
 <div class="wrap topcols">
 <div class="pmain">
 
-<section class="panel" id="nittei" role="tabpanel" aria-labelledby="t-nittei">
+<section class="panel" id="p-nittei" role="tabpanel" aria-labelledby="t-nittei">
   <h2>これからの試合・キャンプ</h2>
   <p class="lead">日付順に並べています。気になる予定を選ぶと、その球場の行き方と近くの宿が見られます。</p>
   <div class="chips" id="ncat" role="group" aria-label="種類で絞り込む">
@@ -157,7 +157,7 @@ const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャン�
   <button class="more" id="evmore" hidden>もっと見る</button>
 </section>
 
-<section class="panel" id="team" role="tabpanel" aria-labelledby="t-team" hidden>
+<section class="panel" id="p-team" role="tabpanel" aria-labelledby="t-team" hidden>
   <h2>チームから探す</h2>
   <p class="lead">球団を選ぶと、本拠地・二軍・春季キャンプ・地方開催の球場をまとめて表示します。</p>
   <div class="tg">
@@ -166,7 +166,7 @@ const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャン�
   <div id="tout"></div>
 </section>
 
-<section class="panel" id="area" role="tabpanel" aria-labelledby="t-area" hidden>
+<section class="panel" id="p-area" role="tabpanel" aria-labelledby="t-area" hidden>
   <h2>エリアから探す</h2>
   <p class="lead">地方を開くと、都道府県ごとの球場が並びます。</p>
   <div class="area">
@@ -179,7 +179,7 @@ const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャン�
   </div>
 </section>
 
-<section class="panel" id="kyujo" role="tabpanel" aria-labelledby="t-kyujo" hidden>
+<section class="panel" id="p-kyujo" role="tabpanel" aria-labelledby="t-kyujo" hidden>
   <h2>球場名から探す</h2>
   <p class="lead">上の検索窓でも探せます。種類・球団・地方で絞り込めます。</p>
   <div class="chips" id="kinds" role="group" aria-label="種類">
@@ -194,7 +194,7 @@ const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャン�
   <ul class="res" id="res"></ul>
 </section>
 
-<section class="panel" id="camp" role="tabpanel" aria-labelledby="t-camp" hidden>
+<section class="panel" id="p-camp" role="tabpanel" aria-labelledby="t-camp" hidden>
   <h2>2027年 春季キャンプ地一覧</h2>
   <p class="lead">キャンプは2月1日から。見学できる期間と、近くの宿・レンタカー情報は各ページで確認できます。</p>
   {CAMPG.map(([g, l]) => (
@@ -261,7 +261,7 @@ const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャン�
   const TABS = ['nittei', 'team', 'area', 'kyujo', 'camp'];
   const KIND_HASH = { '一軍本拠地': 'kyujo', '二軍本拠地': 'kyujo', '地方開催': 'kyujo', 'その他の球場': 'kyujo', '春季キャンプ': 'camp' };
   function show(name) {
-    for (const k of TABS) { $('t-' + k).setAttribute('aria-selected', String(k === name)); $(k).hidden = k !== name; }
+    for (const k of TABS) { $('t-' + k).setAttribute('aria-selected', String(k === name)); $('p-' + k).hidden = k !== name; }
   }
   for (const k of TABS) $('t-' + k).addEventListener('click', () => { show(k); history.replaceState(null, '', '#' + k); });
   function fromHash() {
@@ -337,7 +337,7 @@ const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャン�
   }
   $('kinds').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; kind = b.dataset.k; pressOne($('kinds'), b); search(); });
   ['team', 'region'].forEach((id) => $(id).addEventListener('input', search));
-  $('gq').addEventListener('input', () => { if ($('kyujo').hidden) { show('kyujo'); history.replaceState(null, '', '#kyujo'); } search(); });
+  $('gq').addEventListener('input', () => { if ($('p-kyujo').hidden) { show('kyujo'); history.replaceState(null, '', '#kyujo'); } search(); });
 
   // カレンダー
   const cf = { cat: '', team: '', region: '' };
@@ -385,7 +385,6 @@ const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャン�
   picked = firstFrom(today);
   mi = Math.max(0, months.indexOf((picked || today).slice(0, 7)));
   search(); drawEv(); fromHash(); drawCal(); drawDay();
-  if (location.hash) requestAnimationFrame(() => scrollTo(0, 0));
   addEventListener('hashchange', fromHash);
 }
 </script>
