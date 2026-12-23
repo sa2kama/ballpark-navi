@@ -118,7 +118,7 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
 .hctl{display:flex;flex-wrap:wrap;gap:10px}.hctl label{display:grid;gap:4px;font-size:13px;font-weight:700}.hctl select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .hl{list-style:none;margin:14px 0 6px;padding:0;display:grid;gap:10px}
 .hl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
-.hl li[hidden],#carbtn[hidden]{display:none}
+.hl li[hidden],.carneed[hidden]{display:none}
 .hn{display:flex;gap:10px;align-items:flex-start}.hn b{display:block;font-size:16px;line-height:1.35}
 .no{flex:none;width:26px;height:26px;border-radius:50%;background:var(--field);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center}
 .hd{text-align:right;font-size:13px;color:var(--mute)}.hd .km{display:block;font-size:22px;font-weight:900;color:var(--ink)}
@@ -135,7 +135,8 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
 .datebox{display:grid;gap:10px;margin:4px 0 14px;padding:14px;border:2px solid var(--red);border-radius:12px;background:var(--bg)}.datebox label{display:grid;gap:4px;font-size:13px;font-weight:700}.datebox input{font:inherit;font-size:18px;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--panel);color:var(--ink)}.btn.big{min-height:56px;font-size:17px;justify-content:center;text-align:center}
 .empty{margin-top:14px;border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
 </style>
-<div class="wrap">
+<div class="wrap pagecols">
+<div class="pmain">
   <div class="hotel" id="hotel">
     <h2 id="hotels" style="margin-bottom:4px">{s.name}の近くのホテル</h2>
     <p class="note" style="margin:0 0 10px">球場に近い順に宿を並べています。宿泊日を選ぶと、予約ボタンがその日の料金・空室ページに切り替わります。</p>
@@ -143,7 +144,7 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
       <div class="datebox">
         <label>宿泊日（チェックイン）<input type="date" id="hdate" value={nextEv} min={today}></label>
         {area && <a class="btn red big" id="areabtn" data-base={areaUrl(area)} href={aff(areaUrl(area))} rel="nofollow sponsored" target="_blank">この日の{area.label}の空室と料金を楽天で一覧</a>}
-        <a class="btn" id="carbtn" href={aff(carUrl)} rel="nofollow sponsored" target="_blank" hidden={!carAlways} style="justify-content:center">🚗 車が便利な球場です：レンタカーを楽天トラベルで探す</a>
+
         <p class="note" style="margin:0">日付を変えると、下のボタンがその日の料金・空室ページに切り替わります（大人1名・1室・1泊）。</p>
       </div>
       <div id="apiwrap" hidden>
@@ -188,8 +189,55 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
     </div>
   </div>
 </div>
+<aside class="side" aria-label="地図・行き方・終電・レンタカー">
+<div>
+    <h2>地図</h2>
+    <iframe class="map" src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade" title={`${s.name}の地図`}></iframe>
+    <p class="note"><a href={mapLink} rel="nofollow">地図が表示されない場合はGoogleマップで開く</a></p>
+  </div>
+<div>
+    <h2>行き方</h2>
+    {routes.length ? routes.map((r, i) => (
+      <ol class="route" aria-label={`行き方${i + 1}`}>
+        {r.from && <li class="node"><div class="d"><span></span></div><div class="nm">{r.from}</div></li>}
+        <li class={`leg ${r.mode}`}><div class="d"><span></span></div><div class="lb"><em>{legLabel[r.mode]}</em>{r.leg}</div></li>
+        <li class="node goal"><div class="d"><span></span></div><div class="nm">{s.name}</div></li>
+      </ol>
+    )) : <div class="box">{s.city}にあります。キャンプ地は車での来場が中心です。地図で場所と周辺の道路を確認してください。</div>}
+    {s.address && <p class="note">住所：{s.address}</p>}
+  </div>
+    {LT && (
+      <div class="box lt" id="lasttrain" style="margin-top:16px">
+        <h3>ナイター後の帰り方（終電）</h3>
+        <p style="margin:0 0 8px">ナイターは21時半〜22時ごろに終わることが多く、延長戦や規制退場があるとさらに遅くなります。{LT.note || ''}{plain(LT.from)}駅からの終電を、ホテル一覧で選んだ宿泊日に合わせて調べられます。</p>
+        <div class="hrow ltrow">
+          {LT.to.filter((t) => t !== LT.from).map((t) => <a class="btn" data-from={LT.from} data-to={t} href={ltUrl(LT.from, t, nextEv)} rel="nofollow" target="_blank">{plain(LT.from)}駅→{plain(t)}駅の終電を見る</a>)}
+        </div>
+        <p class="note" style="margin:8px 0 0">終電に間に合いそうにないときは、<a href="#hotels">球場の近くのホテル</a>に泊まるのが安心です。時刻はYahoo!乗換案内で確認できます。</p>
+      </div>
+    )}
+  <div class="box" id="carbox" style="margin-top:16px">
+    <h3>🚗 レンタカー</h3>
+    <p class="carneed" style="margin:0 0 8px;font-weight:700;color:var(--red)" hidden={!carAlways}>車が便利な球場です。近くの宿が球場から離れているため、レンタカーがあると移動が楽です。</p>
+    <p style="margin:0 0 8px">球場の近くのレンタカー店を地図で探したり、楽天トラベルで料金を比べて予約できます。</p>
+    <div class="carbts">
+      <a class="btn red" href={aff(carUrl)} rel="nofollow sponsored" target="_blank">楽天トラベルでレンタカーを探す</a>
+      <a class="btn" href={'https://www.google.com/maps/search/' + encodeURIComponent('レンタカー ' + (s.address || s.city))} rel="nofollow" target="_blank">近くのレンタカー店を地図で見る</a>
+    </div>
+  </div>
+</aside>
+</div>
 
 <style is:global>
+.pagecols{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.side>h2{margin-top:0}
+.side .map{aspect-ratio:4/3}
+.carbts{display:flex;flex-direction:column;gap:8px}
+.carbts .btn{justify-content:center;text-align:center}
+.carbts .btn.red{min-height:46px;font-size:15px}
+.ltrow{flex-wrap:wrap!important}
+.ltrow .btn{flex:1 1 auto!important;justify-content:center}
+@media(min-width:1000px){.pagecols{max-width:1320px;grid-template-columns:minmax(0,1fr) 380px;align-items:start}.side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding-bottom:8px}}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
 .route{list-style:none;margin:0 0 14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
@@ -208,34 +256,7 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
 .box h3{font-size:17px;margin-bottom:6px}
 .warn{border-left:5px solid var(--red)}
 </style>
-<section class="blk" style="border-top:0"><div class="wrap cols">
-  <div>
-    <h2>行き方</h2>
-    {routes.length ? routes.map((r, i) => (
-      <ol class="route" aria-label={`行き方${i + 1}`}>
-        {r.from && <li class="node"><div class="d"><span></span></div><div class="nm">{r.from}</div></li>}
-        <li class={`leg ${r.mode}`}><div class="d"><span></span></div><div class="lb"><em>{legLabel[r.mode]}</em>{r.leg}</div></li>
-        <li class="node goal"><div class="d"><span></span></div><div class="nm">{s.name}</div></li>
-      </ol>
-    )) : <div class="box">{s.city}にあります。キャンプ地は車での来場が中心です。地図で場所と周辺の道路を確認してください。</div>}
-    {s.address && <p class="note">住所：{s.address}</p>}
-    {LT && (
-      <div class="box lt" id="lasttrain" style="margin-top:16px">
-        <h3>ナイター後の帰り方（終電）</h3>
-        <p style="margin:0 0 8px">ナイターは21時半〜22時ごろに終わることが多く、延長戦や規制退場があるとさらに遅くなります。{LT.note || ''}{plain(LT.from)}駅からの終電を、上の宿泊日に合わせて調べられます。</p>
-        <div class="hrow ltrow">
-          {LT.to.filter((t) => t !== LT.from).map((t) => <a class="btn" data-from={LT.from} data-to={t} href={ltUrl(LT.from, t, nextEv)} rel="nofollow" target="_blank">{plain(LT.from)}駅→{plain(t)}駅の終電を見る</a>)}
-        </div>
-        <p class="note" style="margin:8px 0 0">終電に間に合いそうにないときは、<a href="#hotels">球場の近くのホテル</a>に泊まるのが安心です。時刻はYahoo!乗換案内で確認できます。</p>
-      </div>
-    )}
-  </div>
-  <div>
-    <h2>地図</h2>
-    <iframe class="map" src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade" title={`${s.name}の地図`}></iframe>
-    <p class="note"><a href={mapLink} rel="nofollow">地図が表示されない場合はGoogleマップで開く</a></p>
-  </div>
-</div></section>
+
 
 <section class="blk"><div class="wrap cols">
   <div class="box warn"><h3>入場ゲート・入口</h3><p style="margin:0">{gate}</p></div>
@@ -368,8 +389,8 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
       }
       meta.textContent = `${items.length}軒の宿（球場からの距離を計算済み ${ok}軒）。料金と空室は予約ページで確認できます。`;
       const ds = items.map((li) => +li.dataset.d).filter((x) => x >= 0);
-      const cb = document.getElementById('carbtn');
-      if (cb && ds.length && Math.min(...ds) > 2.5) cb.hidden = false;
+      const cn = document.querySelector('.carneed');
+      if (cn && ds.length && Math.min(...ds) > 2.5) cn.hidden = false;
     })();
   }
 }
