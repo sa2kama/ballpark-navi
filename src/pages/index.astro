@@ -45,7 +45,7 @@ const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャン�
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 .tabs .bd{display:inline-block;font-size:11px;background:var(--red);color:#fff;border-radius:99px;padding:1px 7px;margin-left:5px;vertical-align:2px}
 .topcols{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding:22px 0 10px}
-@media(min-width:1000px){.wrap{max-width:1320px}.topcols{grid-template-columns:minmax(0,1fr) 400px;align-items:start}.tabs button{max-width:190px}}
+@media(min-width:1000px){.wrap{max-width:1320px}.topcols{grid-template-columns:minmax(0,1fr) 400px;align-items:start}.tabs{margin-right:422px}.tabs button{flex:1 1 0;min-width:0;max-width:none;padding:0 8px}}
 .panel h2{font-size:21px;margin:0 0 4px}
 .panel .lead{color:var(--mute);font-size:14px;margin:0 0 14px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;padding:4px 0 6px}
