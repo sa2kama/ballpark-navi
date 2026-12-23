@@ -237,7 +237,9 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
 .carbts .btn.red{min-height:46px;font-size:15px}
 .ltrow{flex-wrap:wrap!important}
 .ltrow .btn{flex:1 1 auto!important;justify-content:center}
-@media(min-width:1000px){.pagecols{max-width:1320px;grid-template-columns:minmax(0,1fr) 380px;align-items:start}.side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding-bottom:8px}}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.side>div+div{margin-top:18px}
+@media(min-width:1000px){.wrap{max-width:1320px}.pagecols{grid-template-columns:minmax(0,1fr) 380px;align-items:start}.side{margin-top:-22px;position:relative}}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
 .route{list-style:none;margin:0 0 14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
