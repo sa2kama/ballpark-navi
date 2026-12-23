@@ -1,0 +1,110 @@
+---
+import Base from '../../layouts/Base.astro';
+import data from '../../data/stadiums.json';
+import LTALL from '../../data/lasttrain.json';
+
+const ISO = /^\d{4}-\d{2}-\d{2}$/;
+const addDay = (d, n) => { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
+
+export function getStaticPaths() {
+  const ISO = /^\d{4}-\d{2}-\d{2}$/;
+  const addDay = (d, n) => { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
+  const map = new Map();
+  for (const s of data) {
+    for (const e of s.events || []) {
+      if (!ISO.test(e.date)) continue;
+      const last = e.end && ISO.test(e.end) ? e.end : e.date;
+      for (let d = e.date; d <= last; d = addDay(d, 1)) {
+        if (!map.has(d)) map.set(d, []);
+        map.get(d).push({ s, e });
+      }
+    }
+  }
+  const days = [...map.keys()].sort();
+  return days.map((d, i) => ({ params: { d }, props: { items: map.get(d), prev: days[i - 1] || '', next: days[i + 1] || '' } }));
+}
+
+const { d } = Astro.params;
+const { items, prev, next } = Astro.props;
+const W = '日月火水木金土';
+const jp = (x) => { const t = new Date(x + 'T00:00:00Z'); return `${t.getUTCMonth() + 1}月${t.getUTCDate()}日（${W[t.getUTCDay()]}）`; };
+const year = d.slice(0, 4);
+const ORDER = { 一軍本拠地: 0, 地方開催: 1, 二軍本拠地: 2, 春季キャンプ: 3, その他: 4 };
+const list = [...items].sort((a, b) => (ORDER[a.s.kind] ?? 9) - (ORDER[b.s.kind] ?? 9) || a.s.name.localeCompare(b.s.name, 'ja'));
+const games = list.filter((x) => x.e.cat !== 'キャンプ');
+const camps = list.filter((x) => x.e.cat === 'キャンプ');
+const names = [...new Set(list.map((x) => x.s.name))];
+const title = `${year}年${jp(d)}のプロ野球｜開催球場と近くのホテル・終電｜球場遠征ナビ`;
+const desc = `${year}年${jp(d)}に開催されるプロ野球（${games.length ? `試合${games.length}件` : ''}${games.length && camps.length ? '・' : ''}${camps.length ? `キャンプ${camps.length}件` : ''}）。${names.slice(0, 4).join('、')}${names.length > 4 ? 'ほか' : ''}の近くのホテルをこの日の日付で探せます。`;
+const ltUrl = (from, to) => { const [y, m, dd] = d.split('-'); return `https://transit.yahoo.co.jp/search/result?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}&y=${y}&m=${m}&d=${dd}&hh=23&m1=0&m2=0&type=2&ticket=ic&expkind=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1`; };
+const plain = (n) => n.replace(/\(.+?\)/, '');
+const jsonld = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'トップ', item: 'https://ballpark-navi.pages.dev/' },
+    { '@type': 'ListItem', position: 2, name: '日程から探す', item: 'https://ballpark-navi.pages.dev/#nittei' },
+    { '@type': 'ListItem', position: 3, name: jp(d) } ] },
+  ...games.map(({ s, e }) => ({ '@type': 'SportsEvent', name: `${e.label}（${s.name}）`, startDate: (() => { const t = String(e.time || '').match(/(\d{1,2}):(\d{2})開始/); return t ? `${d}T${t[1].padStart(2, '0')}:${t[2]}:00+09:00` : d; })(), eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', sport: 'Baseball', url: `https://ballpark-navi.pages.dev/${s.slug}`, location: { '@type': 'StadiumOrArena', name: s.name, address: { '@type': 'PostalAddress', addressCountry: 'JP', streetAddress: s.address || s.city } } })),
+] };
+---
+<Base title={title} description={desc} jsonld={jsonld} canonical={`https://ballpark-navi.pages.dev/date/${d}`}>
+<style>
+.dhero{background:var(--field);color:var(--field-ink);padding:22px 0 26px}
+.dhero a{color:inherit}
+.dhero h1{font-size:clamp(24px,4vw,34px);font-weight:900;margin:6px 0 4px}
+.dnav{display:flex;justify-content:space-between;gap:10px;margin:16px 0 0;font-weight:700}
+.dnav a{text-decoration:none;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:6px 12px}
+.ev{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ev li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.ev h3{font-size:19px;margin:6px 0 2px}
+.ev h3 a{text-decoration:none}
+.ev .lb{font-weight:700}
+.ev .bts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.ev .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700;border-radius:10px;border:2px solid var(--ink);padding:4px 10px;font-size:13px;min-height:34px;background:var(--panel);color:var(--ink)}
+.ev .btn.red{background:var(--red);border-color:var(--red);color:#fff;font-size:16px;min-height:48px;padding:6px 16px;flex:1 1 260px}
+</style>
+<div class="dhero"><div class="wrap">
+  <div class="note" style="color:inherit;opacity:.85"><a href="../index.html">トップ</a> › <a href="../index.html#nittei">日程から探す</a></div>
+  <h1>{year}年{jp(d)}のプロ野球</h1>
+  <div>この日に開催される試合・キャンプと、近くのホテル（{d}泊）</div>
+</div></div>
+<div class="wrap" style="padding-top:20px;padding-bottom:30px">
+  {games.length > 0 && <section style="margin-bottom:24px">
+    <h2>試合（{games.length}件）</h2>
+    <ul class="ev">
+      {games.map(({ s, e }) => { const LT = LTALL[s.slug]; return (
+        <li>
+          <span class="tag">{s.kind}</span>
+          <h3><a href={`../${s.slug}.html`}>{s.name}</a></h3>
+          <div class="lb">{e.label}</div>
+          <div class="note">{[e.time, e.note, s.city].filter(Boolean).join('｜')}</div>
+          <div class="bts">
+            <a class="btn red" href={`../${s.slug}.html?date=${d}#hotels`}>{s.name}の近くのホテル（この日の空室）</a>
+            {LT && LT.to.filter((t) => t !== LT.from).slice(0, 1).map((t) => <a class="btn" href={ltUrl(LT.from, t)} rel="nofollow" target="_blank">終電（{plain(LT.from)}→{plain(t)}）</a>)}
+            <a class="btn" href={`../${s.slug}.html`}>行き方・駐車場</a>
+          </div>
+        </li>); })}
+    </ul>
+  </section>}
+  {camps.length > 0 && <section>
+    <h2>春季キャンプ（{camps.length}件）</h2>
+    <ul class="ev">
+      {camps.map(({ s, e }) => (
+        <li>
+          <span class="tag">{s.kind}</span>
+          <h3><a href={`../${s.slug}.html`}>{s.name}</a></h3>
+          <div class="lb">{e.label}</div>
+          <div class="note">{[e.time, s.city].filter(Boolean).join('｜')}</div>
+          <div class="bts">
+            <a class="btn red" href={`../${s.slug}.html?date=${d}#hotels`}>{s.name}の近くのホテル（この日の空室）</a>
+            <a class="btn" href={`../${s.slug}.html`}>アクセス・駐車場</a>
+          </div>
+        </li>))}
+    </ul>
+  </section>}
+  <div class="dnav">
+    {prev ? <a href={`./${prev}.html`}>← {jp(prev)}</a> : <span></span>}
+    {next ? <a href={`./${next}.html`}>{jp(next)} →</a> : <span></span>}
+  </div>
+  <p class="note" style="margin-top:18px">日程は主催球団・NPBの発表をもとにしています。試合の中止・時刻の変更は主催球団の案内を確認してください。</p>
+</div>
+</Base>

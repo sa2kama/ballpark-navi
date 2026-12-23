@@ -4,12 +4,34 @@ import data from '../data/stadiums.json';
 import { rakutenTravelLink } from '../data/affiliate.js';
 import Encoding from 'encoding-japanese';
 import lists from '../../data-src/hotel-lists.json';
+import LTALL from '../data/lasttrain.json';
 import { RAKUTEN_AFF, PREF, prefOfText } from '../data/affiliate.js';
 
 export function getStaticPaths() {
   return data.map((s) => ({ params: { slug: s.slug }, props: { s } }));
 }
 const { s } = Astro.props;
+const LT = LTALL[s.slug];
+const station = (() => { const m = String((s.access || [])[0] || '').match(/([^\s、・（）()「」/／]+?)駅/); return m ? m[1].replace(/^JR|^試合日は|^公式戦日は/, '') : ''; })();
+const isCamp = s.kind === '春季キャンプ';
+const pageTitle = isCamp
+  ? `${s.name}の春季キャンプ見学｜近くのホテル・アクセス・駐車場`
+  : `${s.name}近くのホテル・行き方・駐車場${LT ? '・終電' : ''}｜球場遠征ナビ`;
+const pageDesc = isCamp
+  ? `${s.name}（${s.city}）の春季キャンプ見学ガイド。近くのホテルを距離順に、日付を選んで楽天トラベルの空室と料金を確認できます。駐車場・アクセスも。`
+  : `${s.name}${s.formal && s.formal !== s.name ? `（${s.formal}）` : ''}の近くのホテルを球場からの距離順に紹介。${station ? `最寄りの${station}駅からの行き方、` : '行き方、'}駐車場${LT ? '、ナイター後の終電' : ''}もまとめています。`;
+const evs = (s.events || []).filter((e) => /^\d{4}-\d{2}-\d{2}$/.test(e.date));
+const place = { '@type': 'StadiumOrArena', name: s.name, ...(s.formal && s.formal !== s.name ? { alternateName: s.formal } : {}), address: { '@type': 'PostalAddress', addressCountry: 'JP', streetAddress: s.address || s.city } };
+const jsonld = { '@context': 'https://schema.org', '@graph': [
+  { ...place, '@id': `https://ballpark-navi.pages.dev/${s.slug}#place`, url: `https://ballpark-navi.pages.dev/${s.slug}` },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'トップ', item: 'https://ballpark-navi.pages.dev/' },
+    { '@type': 'ListItem', position: 2, name: s.kind, item: `https://ballpark-navi.pages.dev/#${encodeURIComponent(s.kind)}` },
+    { '@type': 'ListItem', position: 3, name: s.name } ] },
+  ...evs.filter((e) => e.cat !== 'キャンプ').map((e) => ({ '@type': 'SportsEvent', name: `${e.label}（${s.name}）`, startDate: (() => { const t = String(e.time || '').match(/(\d{1,2}):(\d{2})開始/); return t ? `${e.date}T${t[1].padStart(2, '0')}:${t[2]}:00+09:00` : e.date; })(), eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', location: { '@id': `https://ballpark-navi.pages.dev/${s.slug}#place` }, sport: 'Baseball' })),
+] };
+const ltUrl = (from, to, d) => { const [y, m, dd] = (d || '').split('-'); return `https://transit.yahoo.co.jp/search/result?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}${d ? `&y=${y}&m=${m}&d=${dd}` : ''}&hh=23&m1=0&m2=0&type=2&ticket=ic&expkind=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1`; };
+const plain = (n) => n.replace(/\(.+?\)/, '');
 const q = s.mapQuery || s.address;
 const mapEmbed = 'https://maps.google.com/maps?q=' + encodeURIComponent(q) + '&z=15&output=embed';
 const mapLink = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
@@ -70,7 +92,7 @@ const BAND = { '低': '低価格（〜7,000円）', '中': '中価格（7,000〜
 const legLabel = { walk: '徒歩', bus: 'バス', car: '車' };
 const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ごとに主催球団が案内します。チケット発売後に追記します。';
 ---
-<Base title={`${s.name}の行き方・近くのホテル・駐車場｜球場遠征ナビ`} description={`${s.name}${s.formal ? `（${s.formal}）` : ''}への行き方を図で解説。入場ゲート、駐車場、泊まるエリアと近くのホテルの空室。`}>
+<Base title={pageTitle} description={pageDesc} jsonld={jsonld} canonical={`https://ballpark-navi.pages.dev/${s.slug}`}>
 
 <style is:global>
 .hero{background:var(--field);color:var(--field-ink);padding:22px 0 34px}
@@ -115,7 +137,7 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
 </style>
 <div class="wrap">
   <div class="hotel" id="hotel">
-    <h2 style="margin-bottom:4px">{s.name}の近くのホテル</h2>
+    <h2 id="hotels" style="margin-bottom:4px">{s.name}の近くのホテル</h2>
     <p class="note" style="margin:0 0 10px">球場に近い順に宿を並べています。宿泊日を選ぶと、予約ボタンがその日の料金・空室ページに切り替わります。</p>
     {L && <>
       <div class="datebox">
@@ -197,6 +219,16 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
       </ol>
     )) : <div class="box">{s.city}にあります。キャンプ地は車での来場が中心です。地図で場所と周辺の道路を確認してください。</div>}
     {s.address && <p class="note">住所：{s.address}</p>}
+    {LT && (
+      <div class="box lt" id="lasttrain" style="margin-top:16px">
+        <h3>ナイター後の帰り方（終電）</h3>
+        <p style="margin:0 0 8px">ナイターは21時半〜22時ごろに終わることが多く、延長戦や規制退場があるとさらに遅くなります。{LT.note || ''}{plain(LT.from)}駅からの終電を、上の宿泊日に合わせて調べられます。</p>
+        <div class="hrow ltrow">
+          {LT.to.filter((t) => t !== LT.from).map((t) => <a class="btn" data-from={LT.from} data-to={t} href={ltUrl(LT.from, t, nextEv)} rel="nofollow" target="_blank">{plain(LT.from)}駅→{plain(t)}駅の終電を見る</a>)}
+        </div>
+        <p class="note" style="margin:8px 0 0">終電に間に合いそうにないときは、<a href="#hotels">球場の近くのホテル</a>に泊まるのが安心です。時刻はYahoo!乗換案内で確認できます。</p>
+      </div>
+    )}
   </div>
   <div>
     <h2>地図</h2>
@@ -278,7 +310,16 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
     } catch {}
   }
   if (srt) srt.addEventListener('change', loadApi);
-  if (di) { di.addEventListener('change', () => { relink(); loadApi(); }); relink(); }
+  const relinkLT = () => {
+    const v = (di && di.value) || '';
+    const [y, m, d] = v.split('-');
+    document.querySelectorAll('.ltrow a[data-from]').forEach((a) => {
+      a.href = `https://transit.yahoo.co.jp/search/result?from=${encodeURIComponent(a.dataset.from)}&to=${encodeURIComponent(a.dataset.to)}${v ? `&y=${y}&m=${m}&d=${d}` : ''}&hh=23&m1=0&m2=0&type=2&ticket=ic&expkind=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1`;
+    });
+  };
+  const qd = new URLSearchParams(location.search).get('date');
+  if (di && qd && /^\d{4}-\d{2}-\d{2}$/.test(qd)) di.value = qd;
+  if (di) { di.addEventListener('change', () => { relink(); relinkLT(); loadApi(); }); relink(); relinkLT(); }
   loadApi();
   const ol = document.getElementById('hl');
   if (ol) {
