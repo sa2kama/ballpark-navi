@@ -370,8 +370,8 @@ body.calmode .tabs{margin-right:0!important}
     months = [...s].sort();
   }
   function firstFrom(d) { return Object.keys(map).sort().find((k) => k >= d) || ''; }
-  const small = matchMedia('(max-width:640px)').matches;
   function cnt(l) {
+    const small = matchMedia('(max-width:640px)').matches;
     const c = l.filter((e) => e.c === 'キャンプ').length, g = l.length - c;
     return `<span class="ct">${g ? `<span class="g">${small ? '●' : '試合'}${g}</span><br>` : ''}${c ? `<span class="c">${small ? '●' : 'キャンプ'}${c}</span>` : ''}</span>`;
   }
