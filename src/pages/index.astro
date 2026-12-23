@@ -18,6 +18,7 @@ const items = data.map((s) => {
     slug: s.slug, name: s.name, formal: s.formal, kind: s.kind, team: s.team || '', city: s.city, pref,
     region: (REGION.find(([, ps]) => ps.includes(pref)) || [''])[0],
     events: s.events.filter((e) => /^\d{4}-\d{2}-\d{2}$/.test(e.date)).map((e) => ({ d: e.date, e: e.end || '', l: e.label, c: e.cat || '', t: e.time || '' })),
+    cl: s.events.filter((e) => e.cat === 'キャンプ').map((e) => e.label),
     teams: ALLT.filter((t) => (s.team || '').includes(t) || s.events.some((e) => e.label.includes(t))),
   };
 });
@@ -31,7 +32,7 @@ const AREA = REGION.map(([r, ps]) => [r, ps.map((p) => [p, items.filter((s) => s
 const camps = items.filter((s) => s.kind === '春季キャンプ');
 const CAMPG = [['沖縄', camps.filter((s) => s.pref === '沖縄県')], ['宮崎', camps.filter((s) => s.pref === '宮崎県')], ['その他', camps.filter((s) => !['沖縄県', '宮崎県'].includes(s.pref))]].filter(([, l]) => l.length);
 const md = (d) => d ? `${+d.slice(5, 7)}/${+d.slice(8, 10)}` : '';
-const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャンプ'); if (!c.length) return ''; const a = c.map((e) => e.d).sort()[0]; const b = c.map((e) => e.e || e.d).sort().at(-1); return `${md(a)}〜${md(b)}`; };
+const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャンプ'); if (!c.length) return s.cl.length ? '未発表' : ''; const a = c.map((e) => e.d).sort()[0]; const b = c.map((e) => e.e || e.d).sort().at(-1); return `${md(a)}〜${md(b)}`; };
 ---
 <Base title="球場遠征ナビ｜プロ野球の遠征ホテルと球場への行き方" description="プロ野球の春季キャンプ・二軍・地方開催・一軍本拠地への遠征ガイド。日程・チーム・エリア・球場名から探して、行き方と近くの宿をチェック。">
 
@@ -312,7 +313,7 @@ const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャン�
     $('tout').innerHTML = `<h3 style="font-size:20px;margin:18px 0 0">${esc(t)}の遠征先</h3>`
       + sec('本拠地', mine.filter((s) => s.kind === '一軍本拠地' && s.team.includes(t)))
       + sec('二軍本拠地', mine.filter((s) => s.kind === '二軍本拠地' && s.team.includes(t)))
-      + sec('春季キャンプ', camp, (s) => `${s.city}・${(s.events.find((e) => e.c === 'キャンプ' && e.l.includes(t)) || {}).l || ''}`.replace(/・$/, ''))
+      + sec('春季キャンプ', camp, (s) => `${s.city}・${s.cl.filter((l) => l.includes(t)).join(' / ')}`.replace(/・$/, ''))
       + sec('地方開催', mine.filter((s) => s.kind === '地方開催'), (s) => `${s.city}・${games(s)}試合`)
       + sec('オープン戦などで行く球場', mine.filter((s) => !s.team.includes(t) && ['一軍本拠地', '二軍本拠地', '春季キャンプ', 'その他の球場'].includes(s.kind) && games(s)), (s) => `${s.city}・${games(s)}試合`);
   }
