@@ -1,5 +1,6 @@
 ---
-const { title, description = '', jsonld = null, canonical = '' } = Astro.props;
+const { title, description = '', jsonld = null, canonical = '', ogImage = '/og/default.png' } = Astro.props;
+const OG = 'https://ballpark-navi.pages.dev' + ogImage;
 ---
 <!DOCTYPE html>
 <html lang="ja">
@@ -13,6 +14,14 @@ const { title, description = '', jsonld = null, canonical = '' } = Astro.props;
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 <meta property="og:type" content="website">
+{canonical && <meta property="og:url" content={canonical}>}
+<meta property="og:image" content={OG}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={OG}>
 <meta property="og:site_name" content="球場遠征ナビ">
 {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
 <link rel="preconnect" href="https://fonts.googleapis.com">

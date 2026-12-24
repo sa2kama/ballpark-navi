@@ -167,7 +167,7 @@ const SIDE_VENUES = g === 'local-2027' ? [...new Map(localGames.map((x) => [x.s.
 const GUIDES = [['camp-2027', '2027年 春季キャンプ 12球団一覧'], ['camp-okinawa', '沖縄キャンプ見学ガイド'], ['camp-miyazaki', '宮崎キャンプ見学ガイド'], ['local-2027', '2027年 地方開催の日程とホテル']];
 
 ---
-<Base title={G.title} description={G.desc} jsonld={jsonld} canonical={`${SITE}/guide/${g}`}>
+<Base title={G.title} description={G.desc} jsonld={jsonld} canonical={`${SITE}/guide/${g}`} ogImage={`/og/guide-${g}.png`}>
 <style>
 .glay{display:block}
 .gside{display:none}

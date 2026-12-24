@@ -111,7 +111,7 @@ const GT = GATES[s.slug] || null;
 const gpos = GT ? GT.gates.map((g, i) => { const a = g[1] * Math.PI / 180; return { n: i + 1, name: g[0], note: g[2], x: 160 + 128 * Math.sin(a), y: 160 + 128 * Math.cos(a) }; }) : [];
 const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ごとに主催球団が案内します。チケット発売後に追記します。';
 ---
-<Base title={pageTitle} description={pageDesc} jsonld={jsonld} canonical={`https://ballpark-navi.pages.dev/${s.slug}`}>
+<Base title={pageTitle} description={pageDesc} jsonld={jsonld} canonical={`https://ballpark-navi.pages.dev/${s.slug}`} ogImage={`/og/${s.slug}.png`}>
 
 <style is:global>
 .hero{background:var(--field);color:var(--field-ink);padding:22px 0 34px}
