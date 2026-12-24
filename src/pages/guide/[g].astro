@@ -141,7 +141,12 @@ table.gt{width:100%;border-collapse:collapse;background:var(--panel);font-size:1
 .datebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:14px 0}
 .datebar input{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{flex:1 1 220px}
-@media(max-width:640px){.gb h2{font-size:21px}.gt{font-size:13px}.hp{grid-template-columns:1fr}}
+@media(max-width:640px){.gb h2{font-size:21px}.hp{grid-template-columns:1fr}
+.tw{overflow:visible}table.gt{min-width:0;background:none;border:0}.gt thead{display:none}
+.gt,.gt tbody,.gt tr,.gt td{display:block}.gt tr{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px}
+.gt td{border:0;padding:2px 0;white-space:normal!important}.gt td.hg{display:none}.gt td[data-l]::before{content:attr(data-l)'：';color:var(--mute);font-size:12px}
+.gt td.tm{font-size:15px}.gt .vn a{font-size:15px}}
+@media(min-width:641px){.grp{display:none}}
 </style>
 <div class="gh"><div class="wrap">
   <div class="crumb"><a href="/index.html">トップ</a> › 特集</div>
@@ -164,7 +169,7 @@ table.gt{width:100%;border-collapse:collapse;background:var(--panel);font-size:1
   <div class="tw"><table class="gt">
     <thead><tr><th>球団</th><th>組</th><th>球場（場所）</th><th>期間</th><th>休養日</th></tr></thead>
     <tbody>{campRows(camps).map((r) => (
-      <tr><td class="n"><b>{r.team}</b></td><td class="n">{r.grp}</td><td><a href={`/${r.s.slug}`}>{r.s.name}</a><span class="sub">{r.s.city}</span></td><td class="n">{r.span}</td><td>{r.rest || '—'}</td></tr>
+      <tr><td class="n tm"><b>{r.team}</b> <span class="grp">{r.grp}</span></td><td class="n hg">{r.grp}</td><td class="vn"><a href={`/${r.s.slug}`}>{r.s.name}</a><span class="sub">{r.s.city}</span></td><td class="n" data-l="期間">{r.span}</td><td data-l="休養日">{r.rest || '—'}</td></tr>
     ))}</tbody>
   </table></div>
   <p class="note">阪神の2027年のキャンプ日程は未発表です（例年1月上旬ごろに発表）。発表後に更新します。日程と休養日は変わることがあるため、出かける前に球団の発表も確認してください。</p>
@@ -174,7 +179,7 @@ table.gt{width:100%;border-collapse:collapse;background:var(--panel);font-size:1
   <div class="tw"><table class="gt">
     <thead><tr><th>日付</th><th>試合</th><th>球場</th><th>開始</th></tr></thead>
     <tbody>{gamesAt(camps).map((x) => (
-      <tr><td class="n">{md(x.date)}</td><td>{x.label}</td><td><a href={`/${x.s.slug}`}>{x.s.name}</a><span class="sub">{x.s.city}</span></td><td class="n">{(x.time || '').replace('開始', '') || '—'}</td></tr>
+      <tr><td class="n tm"><b>{md(x.date)}</b> <span class="grp">{(x.time || '').replace('開始', '')}</span></td><td>{x.label}</td><td class="vn"><a href={`/${x.s.slug}`}>{x.s.name}</a><span class="sub">{x.s.city}</span></td><td class="n hg">{(x.time || '').replace('開始', '') || '—'}</td></tr>
     ))}</tbody>
   </table></div>
 
@@ -213,7 +218,7 @@ table.gt{width:100%;border-collapse:collapse;background:var(--panel);font-size:1
   <div class="tw"><table class="gt">
     <thead><tr><th>球団</th><th>組</th><th>球場（場所）</th><th>期間</th><th>休養日</th></tr></thead>
     <tbody>{campRows(REGION).map((r) => (
-      <tr><td class="n"><b>{r.team}</b></td><td class="n">{r.grp}</td><td><a href={`/${r.s.slug}`}>{r.s.name}</a><span class="sub">{r.s.city}</span></td><td class="n">{r.span}</td><td>{r.rest || '—'}</td></tr>
+      <tr><td class="n tm"><b>{r.team}</b> <span class="grp">{r.grp}</span></td><td class="n hg">{r.grp}</td><td class="vn"><a href={`/${r.s.slug}`}>{r.s.name}</a><span class="sub">{r.s.city}</span></td><td class="n" data-l="期間">{r.span}</td><td data-l="休養日">{r.rest || '—'}</td></tr>
     ))}</tbody>
   </table></div>
   {g === 'camp-okinawa' && <p class="note">阪神（宜野座・うるま）の2027年の日程は未発表です。発表後に更新します。</p>}
@@ -223,7 +228,7 @@ table.gt{width:100%;border-collapse:collapse;background:var(--panel);font-size:1
   {AREAS.map((a) => (
     <section class="area">
       <h3>{a.name}</h3>
-      <div class="vchips">{a.venues.filter((v) => BY[v]).map((v) => <a href={`/${v}`}>{BY[v].name}（{BY[v].team}）</a>)}</div>
+      <div class="vchips">{a.venues.filter((v) => BY[v]).map((v) => <a href={`/${v}`}>{BY[v].name}{BY[v].team ? `（${BY[v].team}）` : ''}</a>)}</div>
       <p style="margin:0">{a.text}</p>
       <p style="margin:8px 0 0"><b>泊まるなら：</b>{a.base}</p>
       <ul class="hp">{a.hotels.map(([n, ad, no]) => (
@@ -247,7 +252,7 @@ table.gt{width:100%;border-collapse:collapse;background:var(--panel);font-size:1
   {gamesAt(REGION).length ? <div class="tw"><table class="gt">
     <thead><tr><th>日付</th><th>試合</th><th>球場</th><th>開始</th></tr></thead>
     <tbody>{gamesAt(REGION).map((x) => (
-      <tr><td class="n">{md(x.date)}</td><td>{x.label}</td><td><a href={`/${x.s.slug}`}>{x.s.name}</a><span class="sub">{x.s.city}</span></td><td class="n">{(x.time || '').replace('開始', '') || '—'}</td></tr>
+      <tr><td class="n tm"><b>{md(x.date)}</b> <span class="grp">{(x.time || '').replace('開始', '')}</span></td><td>{x.label}</td><td class="vn"><a href={`/${x.s.slug}`}>{x.s.name}</a><span class="sub">{x.s.city}</span></td><td class="n hg">{(x.time || '').replace('開始', '') || '—'}</td></tr>
     ))}</tbody>
   </table></div> : <p>発表され次第掲載します。</p>}
   <p>対外試合の日は見学者が増え、近くの宿や駐車場も混みます。試合の日に合わせて行く場合は、宿を早めに予約しておきましょう。</p>
@@ -279,7 +284,7 @@ table.gt{width:100%;border-collapse:collapse;background:var(--panel);font-size:1
       <div class="tw"><table class="gt">
         <thead><tr><th>日付</th><th>カード</th><th>球場（開催地）</th><th>宿</th></tr></thead>
         <tbody>{xs.map((x) => (
-          <tr><td class="n">{md(x.date)}</td><td>{x.label}<span class="sub">{x.time}{x.note ? `・${x.note}` : ''}</span></td><td><a href={`/${x.s.slug}`}>{x.s.name}</a><span class="sub">{x.s.city}</span></td><td class="n"><a href={`/${x.s.slug}#hotels`}>近くのホテル（{((lists[x.s.slug] || {}).hotels || []).length}軒）</a></td></tr>
+          <tr><td class="n tm"><b>{md(x.date)}</b></td><td>{x.label}<span class="sub">{x.time}{x.note ? `・${x.note}` : ''}</span></td><td><a href={`/${x.s.slug}`}>{x.s.name}</a><span class="sub">{x.s.city}</span></td><td class="n"><a href={`/${x.s.slug}#hotels`}>近くのホテル（{((lists[x.s.slug] || {}).hotels || []).length}軒）</a></td></tr>
         ))}</tbody>
       </table></div>
     </section>
