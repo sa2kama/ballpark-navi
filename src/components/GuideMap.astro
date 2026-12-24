@@ -59,13 +59,13 @@ const fill = (n) => shade[n] || 'var(--land)';
     {ins && (
       <g transform={`translate(${V.l ? ins.x : ins.xm},${V.l ? ins.y : ins.ym})`}>
         <rect x="-6" y="-24" width={ins.w + 12} height={ins.h + 30} class="ibox" />
-        <text class="it" x="0" y="-8">{ins.label}</text>
+        <text class="it" x="0" y="-8">{ins.label}</text>{ins.sub && <text class="cr" x={ins.w} y="-8" text-anchor="end">{ins.sub}</text>}
         <g class="land">{ins.IM.f.map((f) => <path d={f.d} transform={`scale(${ins.sc})`} fill="var(--land)" />)}</g>
         {ins.ip.map((p, j) => (
           <a href={`/${p.slug}`}><g class="pin">
             <circle cx={p.x} cy={p.y} r="11" fill={p.color} />
             <text x={p.x} y={p.y} dominant-baseline="central" text-anchor="middle">{items.length + j + 1}</text>
-          </g></a>
+          </g>{V.l && <g class="lbl"><text class="t1" x={p.x + 16} y={p.y - 2}>{p.t1}</text><text class="t2" x={p.x + 16} y={p.y + 14}>{p.t2}</text></g>}</a>
         ))}
       </g>
     )}

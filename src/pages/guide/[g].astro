@@ -106,7 +106,7 @@ const T = (slug, grp) => { const v = BY[slug]; return `${v.team}${grp ? ' ' + gr
 const SH = (o) => Object.fromEntries(Object.entries(o).flatMap(([c, ns]) => ns.map((n) => [n, c])));
 const MAP = {
   'camp-okinawa': {
-    region: 'okinawa', view: [-240, 90, 1010, 630], viewM: [-20, 110, 600, 620], cols: { L: -60, R: 560 },
+    region: 'okinawa', view: [-280, 90, 1060, 630], viewM: [-20, 110, 600, 620], cols: { L: -60, R: 560 },
     title: '沖縄のキャンプ地マップ（番号・名前を押すと各球場のページへ）',
     shade: SH({ 'light-dark(#cfe6d6,#1f3a2b)': ['名護市', '国頭村', '金武町', '宜野座村'], 'light-dark(#d3e0f1,#1e2c40)': ['北谷町', '読谷村', '嘉手納町', '宜野湾市', '浦添市', 'うるま市'], 'light-dark(#f4d6cf,#3d2320)': ['那覇市', '糸満市'] }),
     areaLabels: [{ t: '北部', lat: 26.74, lon: 128.12 }, { t: '中部', lat: 26.40, lon: 127.90 }, { t: '南部', lat: 26.14, lon: 127.76 }],
@@ -124,7 +124,7 @@ const MAP = {
       { slug: 'camp-naha', side: 'L', color: C.s, t1: '巨人 一軍（後半）', t2: '沖縄セルラースタジアム那覇' },
       { slug: 'camp-nishizaki', side: 'L', color: C.s, t1: 'ロッテ 一軍（後半）', t2: '西崎運動公園（糸満）' },
     ],
-    inset: { region: 'ishigaki', label: '石垣島（那覇から飛行機で約1時間）', w: 150, x: 590, y: 520, xm: 410, ym: 520, items: [{ slug: 'camp-ishigaki', color: C.i, t1: 'ロッテ 二軍（前半）', t2: '石垣市中央運動公園' }] },
+    inset: { region: 'ishigaki', label: '石垣島', sub: '那覇から飛行機で約1時間', w: 150, x: 600, y: 520, xm: 410, ym: 520, items: [{ slug: 'camp-ishigaki', color: C.i, t1: 'ロッテ 二軍（前半）', t2: '石垣市中央運動公園' }] },
     extras: [],
   },
   'camp-miyazaki': {
