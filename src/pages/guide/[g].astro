@@ -16,7 +16,7 @@ const WD = ['日', '月', '火', '水', '木', '金', '土'];
 const md = (d) => { const [y, m, dd] = d.split('-').map(Number); return `${m}/${dd}（${WD[new Date(Date.UTC(y, m - 1, dd)).getUTCDay()]}）`; };
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const TEAMS = ['巨人', '阪神', 'DeNA', '広島', 'ヤクルト', '中日', 'ソフトバンク', '日本ハム', 'ロッテ', '楽天', 'オリックス', '西武'];
-const camps = data.filter((s) => s.kind === '春季キャンプ');
+const camps = data.filter((s) => (s.events || []).some((e) => e.cat === 'キャンプ'));
 const locals = data.filter((s) => s.kind === '地方開催');
 const OKI = camps.filter((s) => s.city.startsWith('沖縄県'));
 const MIY = camps.filter((s) => s.city.startsWith('宮崎県'));
