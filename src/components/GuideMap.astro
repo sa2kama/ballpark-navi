@@ -9,7 +9,7 @@ const [vx, vy, vw, vh] = view;
 // ピン
 const pins = items.map((it, i) => { const [la, lo] = VGEO[it.slug] || [0, 0]; const [x, y] = proj(M, la, lo); return { ...it, i: i + 1, x, y }; });
 // ラベル位置（左右の列に、重ならないように縦に並べる）
-const GAP = 44;
+const GAP = 50;
 for (const side of ['L', 'R']) {
   const g = pins.filter((p) => p.side === side).sort((a, b) => a.y - b.y);
   let prev = vy + 10 - GAP;
@@ -45,7 +45,7 @@ const fill = (n) => shade[n] || 'var(--land)';
           <polyline points={`${p.x},${p.y} ${ax + (p.side === 'L' ? 18 : -18)},${p.ly} ${ax},${p.ly}`} class="ld" stroke={p.color} />
           <g transform={`translate(${lx},${p.ly})`}>
             <text class="t1" text-anchor={p.side === 'L' ? 'end' : 'start'} y="-3"><tspan class="no" fill={p.color}>{p.i}</tspan> {p.t1}</text>
-            <text class="t2" text-anchor={p.side === 'L' ? 'end' : 'start'} y="15">{p.t2}</text>
+            <text class="t2" text-anchor={p.side === 'L' ? 'end' : 'start'} y="16">{p.t2}</text>
           </g>
         </a>
       ); })}
@@ -58,15 +58,19 @@ const fill = (n) => shade[n] || 'var(--land)';
     ))}
     {ins && (
       <g transform={`translate(${V.l ? ins.x : ins.xm},${V.l ? ins.y : ins.ym})`}>
-        <rect x="-6" y="-24" width={ins.w + 12} height={ins.h + 30} class="ibox" />
-        <text class="it" x="0" y="-8">{ins.label}</text>{ins.sub && <text class="cr" x={ins.w} y="-8" text-anchor="end">{ins.sub}</text>}
-        <g class="land">{ins.IM.f.map((f) => <path d={f.d} transform={`scale(${ins.sc})`} fill="var(--land)" />)}</g>
-        {ins.ip.map((p, j) => (
-          <a href={`/${p.slug}`}><g class="pin">
-            <circle cx={p.x} cy={p.y} r="11" fill={p.color} />
-            <text x={p.x} y={p.y} dominant-baseline="central" text-anchor="middle">{items.length + j + 1}</text>
-          </g>{V.l && <g class="lbl"><text class="t1" x={p.x + 16} y={p.y - 2}>{p.t1}</text><text class="t2" x={p.x + 16} y={p.y + 14}>{p.t2}</text></g>}</a>
-        ))}
+        <rect x="-8" y="-26" width={ins.w + 16} height={ins.h + 70} class="ibox" />
+        <text class="it" x="0" y="-6">{ins.label}</text>
+        {ins.sub && <text class="cr isub" x="0" y="12">{ins.sub}</text>}
+        {V.l && ins.ip.map((p) => (<a href={`/${p.slug}`}><g class="lbl"><text class="t1" x="0" y="34">{p.t1}</text><text class="t2" x="0" y="50">{p.t2}</text></g></a>))}
+        <g transform="translate(0,58)">
+          <g class="land">{ins.IM.f.map((f) => <path d={f.d} transform={`scale(${ins.sc})`} fill="var(--land)" />)}</g>
+          {ins.ip.map((p, j) => (
+            <a href={`/${p.slug}`}><g class="pin">
+              <circle cx={p.x} cy={p.y} r="11" fill={p.color} />
+              <text x={p.x} y={p.y} dominant-baseline="central" text-anchor="middle">{items.length + j + 1}</text>
+            </g></a>
+          ))}
+        </g>
       </g>
     )}
     <text class="cr" x={V.v[0] + V.v[2] - 6} y={V.v[1] + V.v[3] - 6} text-anchor="end">国土数値情報（行政区域データ）を加工して作成</text>
@@ -79,7 +83,7 @@ const fill = (n) => shade[n] || 'var(--land)';
   </ol>
 </figure>
 <style>
-.gmap{margin:14px 0 18px;--land:light-dark(#e9e4d6,#2b302a);--seac:light-dark(#dcebf2,#14232b)}
+.gmap{margin:14px 0 18px;width:min(1044px,calc(100vw - 36px));--land:light-dark(#e9e4d6,#2b302a);--seac:light-dark(#dcebf2,#14232b)}
 .gm-t{font-weight:700;margin-bottom:6px}
 .gmap svg{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:var(--seac)}
 .sea{fill:var(--seac)}
@@ -88,12 +92,12 @@ const fill = (n) => shade[n] || 'var(--land)';
 .ex circle{fill:var(--ink)}.ex text{font-size:13px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--seac);stroke-width:3px}
 .ld{fill:none;stroke-width:1.6}
 .lbl text{paint-order:stroke;stroke:light-dark(#fff,#121614);stroke-width:4px;stroke-linejoin:round}
-.t1{font-size:15px;font-weight:900;fill:var(--ink)}.t2{font-size:12px;font-weight:700;fill:var(--mute)}
+.t1{font-size:18px;font-weight:900;fill:var(--ink)}.t2{font-size:14px;font-weight:700;fill:var(--mute)}
 .no{font-weight:900}
 .pin circle{stroke:#fff;stroke-width:2.5}.pin text{font-size:12px;font-weight:900;fill:#fff}
 .lbl a:hover .t1,.lbl a:hover .t2{text-decoration:underline}
 .ibox{fill:var(--seac);stroke:var(--mute);stroke-dasharray:4 3;rx:8}
-.it{font-size:13px;font-weight:700;fill:var(--ink)}
+.isub{font-size:12px}.it{font-size:16px;font-weight:700;fill:var(--ink)}
 .cr{font-size:10px;fill:var(--mute)}
 .gm-leg{display:none;list-style:none;margin:8px 0 0;padding:0;grid-template-columns:1fr 1fr;gap:6px}
 .gm-leg a{display:flex;align-items:center;gap:6px;flex-wrap:wrap;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:13px;line-height:1.3;height:100%}
