@@ -1,0 +1,104 @@
+---
+// 球場の位置をピンで示し、引き出し線で球団・球場名を添える簡易地図（国土数値情報を加工）
+import MAPS from '../data/maps.json';
+import VGEO from '../data/venue-geo.json';
+const { region, view, viewM = view, cols, items, shade = {}, extras = [], inset = null, title = '' } = Astro.props;
+const M = MAPS[region];
+const proj = (m, lat, lon) => [(lon - m.bbox[0]) * m.k * m.s, (m.bbox[3] - lat) * m.s];
+const [vx, vy, vw, vh] = view;
+// ピン
+const pins = items.map((it, i) => { const [la, lo] = VGEO[it.slug] || [0, 0]; const [x, y] = proj(M, la, lo); return { ...it, i: i + 1, x, y }; });
+// ラベル位置（左右の列に、重ならないように縦に並べる）
+const GAP = 44;
+for (const side of ['L', 'R']) {
+  const g = pins.filter((p) => p.side === side).sort((a, b) => a.y - b.y);
+  let prev = vy + 10 - GAP;
+  for (const p of g) { p.ly = Math.max(p.y + (p.dy || 0), prev + GAP); prev = p.ly; }
+  const over = prev - (vy + vh - 24); if (over > 0) for (const p of g) p.ly -= over;
+  for (let j = 1; j < g.length; j++) if (g[j].ly - g[j - 1].ly < GAP) g[j].ly = g[j - 1].ly + GAP;
+}
+const ex = extras.map((e) => { const [x, y] = proj(M, e.lat, e.lon); return { ...e, x, y }; });
+let ins = null;
+if (inset) {
+  const IM = MAPS[inset.region]; const sc = inset.w / IM.W;
+  const ip = inset.items.map((it) => { const [la, lo] = VGEO[it.slug] || [0, 0]; const [x, y] = proj(IM, la, lo); return { ...it, x: x * sc, y: y * sc }; });
+  ins = { ...inset, IM, sc, ip, h: IM.H * sc };
+}
+const fill = (n) => shade[n] || 'var(--land)';
+---
+<figure class="gmap">
+  {title && <figcaption class="gm-t">{title}</figcaption>}
+  {[{ v: view, l: true, c: 'pc' }, { v: viewM, l: false, c: 'sp' }].map((V) => (
+  <svg class={V.c} viewBox={V.v.join(' ')} role="img" aria-label={title || '球場の位置'}>
+    <rect x={V.v[0]} y={V.v[1]} width={V.v[2]} height={V.v[3]} class="sea" />
+    <g class="land">{M.f.map((f) => <path d={f.d} fill={fill(f.n)} />)}</g>
+    {ex.map((e) => (
+      <g class="ex">
+        <circle cx={e.x} cy={e.y} r="4" />
+        <text x={e.x + (e.ax || 8)} y={e.y + (e.ay || 4)} text-anchor={e.anchor || 'start'}>{e.label}</text>
+      </g>
+    ))}
+    {(Astro.props.areaLabels || []).map((a) => { const [x, y] = proj(M, a.lat, a.lon); return <text class="area-l" x={x} y={y} text-anchor="middle">{a.t}</text>; })}
+    {V.l && <g class="lbl">
+      {pins.map((p) => { const lx = cols[p.side]; const ax = p.side === 'L' ? lx + 6 : lx - 6; return (
+        <a href={`/${p.slug}`}>
+          <polyline points={`${p.x},${p.y} ${ax + (p.side === 'L' ? 18 : -18)},${p.ly} ${ax},${p.ly}`} class="ld" stroke={p.color} />
+          <g transform={`translate(${lx},${p.ly})`}>
+            <text class="t1" text-anchor={p.side === 'L' ? 'end' : 'start'} y="-3"><tspan class="no" fill={p.color}>{p.i}</tspan> {p.t1}</text>
+            <text class="t2" text-anchor={p.side === 'L' ? 'end' : 'start'} y="15">{p.t2}</text>
+          </g>
+        </a>
+      ); })}
+    </g>}
+    {pins.map((p) => (
+      <a href={`/${p.slug}`}><g class="pin">
+        <circle cx={p.x} cy={p.y} r="11" fill={p.color} />
+        <text x={p.x} y={p.y} dominant-baseline="central" text-anchor="middle">{p.i}</text>
+      </g></a>
+    ))}
+    {ins && (
+      <g transform={`translate(${V.l ? ins.x : ins.xm},${V.l ? ins.y : ins.ym})`}>
+        <rect x="-6" y="-24" width={ins.w + 12} height={ins.h + 30} class="ibox" />
+        <text class="it" x="0" y="-8">{ins.label}</text>
+        <g class="land">{ins.IM.f.map((f) => <path d={f.d} transform={`scale(${ins.sc})`} fill="var(--land)" />)}</g>
+        {ins.ip.map((p, j) => (
+          <a href={`/${p.slug}`}><g class="pin">
+            <circle cx={p.x} cy={p.y} r="11" fill={p.color} />
+            <text x={p.x} y={p.y} dominant-baseline="central" text-anchor="middle">{items.length + j + 1}</text>
+          </g></a>
+        ))}
+      </g>
+    )}
+    <text class="cr" x={V.v[0] + V.v[2] - 6} y={V.v[1] + V.v[3] - 6} text-anchor="end">国土数値情報（行政区域データ）を加工して作成</text>
+  </svg>
+  ))}
+  <ol class="gm-leg">
+    {[...pins, ...(ins ? ins.ip.map((p, j) => ({ ...p, i: items.length + j + 1 })) : [])].map((p) => (
+      <li><a href={`/${p.slug}`}><span class="no" style={`background:${p.color}`}>{p.i}</span><b>{p.t1}</b><span class="vn">{p.t2}</span></a></li>
+    ))}
+  </ol>
+</figure>
+<style>
+.gmap{margin:14px 0 18px;--land:light-dark(#e9e4d6,#2b302a);--seac:light-dark(#dcebf2,#14232b)}
+.gm-t{font-weight:700;margin-bottom:6px}
+.gmap svg{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:var(--seac)}
+.sea{fill:var(--seac)}
+.land path{stroke:light-dark(#b9b09a,#4a5248);stroke-width:.6}
+.area-l{font-size:30px;font-weight:900;fill:light-dark(rgba(20,90,60,.22),rgba(160,220,190,.2));letter-spacing:.2em}
+.ex circle{fill:var(--ink)}.ex text{font-size:13px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--seac);stroke-width:3px}
+.ld{fill:none;stroke-width:1.6}
+.lbl text{paint-order:stroke;stroke:light-dark(#fff,#121614);stroke-width:4px;stroke-linejoin:round}
+.t1{font-size:15px;font-weight:900;fill:var(--ink)}.t2{font-size:12px;font-weight:700;fill:var(--mute)}
+.no{font-weight:900}
+.pin circle{stroke:#fff;stroke-width:2.5}.pin text{font-size:12px;font-weight:900;fill:#fff}
+.lbl a:hover .t1,.lbl a:hover .t2{text-decoration:underline}
+.ibox{fill:var(--seac);stroke:var(--mute);stroke-dasharray:4 3;rx:8}
+.it{font-size:13px;font-weight:700;fill:var(--ink)}
+.cr{font-size:10px;fill:var(--mute)}
+.gm-leg{display:none;list-style:none;margin:8px 0 0;padding:0;grid-template-columns:1fr 1fr;gap:6px}
+.gm-leg a{display:flex;align-items:center;gap:6px;flex-wrap:wrap;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:13px;line-height:1.3;height:100%}
+.gm-leg .no{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:99px;color:#fff;font-size:12px}
+.gm-leg .vn{flex-basis:100%;font-size:11px;color:var(--mute)}
+svg.sp{display:none}
+@media(max-width:700px){svg.pc{display:none}svg.sp{display:block}.gm-leg{display:grid}.sp .pin{transform-box:fill-box;transform-origin:center;transform:scale(1.5)}.sp .ex text{font-size:19px}.sp .ex circle{r:6px}.sp .area-l{font-size:38px}.sp .cr{font-size:13px}.sp .it{font-size:18px}}
+</style>

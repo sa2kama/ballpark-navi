@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import GuideMap from '../../components/GuideMap.astro';
 import data from '../../data/stadiums.json';
 import lists from '../../../data-src/hotel-lists.json';
 import { RAKUTEN_AFF, packUrl, TRAVEL } from '../../data/affiliate.js';
@@ -97,6 +98,55 @@ const AREAS_MIY = [
 const localGames = locals.flatMap((s) => (s.events || []).filter((e) => ISO.test(e.date) && !/オープン戦/.test(e.label)).map((e) => ({ ...e, s }))).sort((a, b) => a.date.localeCompare(b.date));
 const byMonth = {};
 for (const x of localGames) (byMonth[+x.date.slice(5, 7)] ||= []).push(x);
+
+
+// 地図の設定
+const C = { n: '#1f7a4d', c: '#1f5fa8', s: '#c8321f', i: '#8a4fbf', o: '#b8741a' };
+const T = (slug, grp) => { const v = BY[slug]; return `${v.team}${grp ? ' ' + grp : ''}`; };
+const SH = (o) => Object.fromEntries(Object.entries(o).flatMap(([c, ns]) => ns.map((n) => [n, c])));
+const MAP = {
+  'camp-okinawa': {
+    region: 'okinawa', view: [-240, 90, 1010, 630], viewM: [-20, 110, 600, 620], cols: { L: -60, R: 560 },
+    title: '沖縄のキャンプ地マップ（番号・名前を押すと各球場のページへ）',
+    shade: SH({ 'light-dark(#cfe6d6,#1f3a2b)': ['名護市', '国頭村', '金武町', '宜野座村'], 'light-dark(#d3e0f1,#1e2c40)': ['北谷町', '読谷村', '嘉手納町', '宜野湾市', '浦添市', 'うるま市'], 'light-dark(#f4d6cf,#3d2320)': ['那覇市', '糸満市'] }),
+    areaLabels: [{ t: '北部', lat: 26.74, lon: 128.12 }, { t: '中部', lat: 26.40, lon: 127.90 }, { t: '南部', lat: 26.14, lon: 127.76 }],
+    items: [
+      { slug: 'camp-kunigami', side: 'R', color: C.n, t1: '日本ハム 二軍', t2: 'かいぎんスタジアム国頭' },
+      { slug: 'camp-nago', side: 'R', color: C.n, t1: '日本ハム 一軍', t2: 'Enagicスタジアム名護' },
+      { slug: 'camp-ginoza', side: 'R', color: C.n, t1: '阪神 一軍', t2: '宜野座スタジアム' },
+      { slug: 'camp-kin', side: 'R', color: C.n, t1: '楽天 一軍', t2: '金武町ベースボールスタジアム' },
+      { slug: 'camp-gushikawa', side: 'R', color: C.c, t1: '阪神 二軍', t2: 'うるま市具志川野球場' },
+      { slug: 'camp-yomitan', side: 'L', color: C.c, t1: '中日 二軍', t2: 'オキハム読谷平和の森球場', dy: -70 },
+      { slug: 'camp-kadena', side: 'L', color: C.c, t1: 'DeNA B班', t2: '嘉手納野球場', dy: -50 },
+      { slug: 'camp-chatan', side: 'L', color: C.c, t1: '中日 一軍', t2: 'Agreスタジアム北谷', dy: -30 },
+      { slug: 'camp-ginowan', side: 'L', color: C.c, t1: 'DeNA A班', t2: 'ユニオンですからスタジアム宜野湾', dy: -20 },
+      { slug: 'camp-urasoe', side: 'L', color: C.c, t1: 'ヤクルト 一軍', t2: 'ANA BALL PARK 浦添' },
+      { slug: 'camp-naha', side: 'L', color: C.s, t1: '巨人 一軍（後半）', t2: '沖縄セルラースタジアム那覇' },
+      { slug: 'camp-nishizaki', side: 'L', color: C.s, t1: 'ロッテ 一軍（後半）', t2: '西崎運動公園（糸満）' },
+    ],
+    inset: { region: 'ishigaki', label: '石垣島（那覇から飛行機で約1時間）', w: 150, x: 590, y: 520, xm: 410, ym: 520, items: [{ slug: 'camp-ishigaki', color: C.i, t1: 'ロッテ 二軍（前半）', t2: '石垣市中央運動公園' }] },
+    extras: [],
+  },
+  'camp-miyazaki': {
+    region: 'miyazaki', view: [-80, 170, 760, 590], viewM: [110, 190, 350, 500], cols: { L: 110, R: 430 },
+    title: '宮崎のキャンプ地マップ（番号・名前を押すと各球場のページへ）',
+    shade: SH({ 'light-dark(#d3e0f1,#1e2c40)': ['宮崎市'], 'light-dark(#f4d6cf,#3d2320)': ['日南市'], 'light-dark(#cfe6d6,#1f3a2b)': ['都城市'], 'light-dark(#e6d9f2,#2f2540)': ['西都市', '日向市'] }),
+    areaLabels: [{ t: '宮崎市', lat: 31.98, lon: 131.30 }, { t: '日南', lat: 31.66, lon: 131.25 }, { t: '都城', lat: 31.80, lon: 131.02 }],
+    items: [
+      { slug: 'camp-hyuga', side: 'R', color: C.i, t1: '楽天 二軍', t2: 'メディキットスタジアム（日向）' },
+      { slug: 'camp-saitobaru', side: 'R', color: C.i, t1: 'ヤクルト 二軍（二次）', t2: '西都原運動公園野球場' },
+      { slug: 'camp-ikime', side: 'L', color: C.c, t1: 'ソフトバンク', t2: '生目の杜' },
+      { slug: 'camp-kiyotake', side: 'L', color: C.c, t1: 'オリックス', t2: '清武総合運動公園' },
+      { slug: 'camp-miyazaki-sunmarine', side: 'R', color: C.c, t1: '巨人', t2: 'ひなたサンマリンスタジアム宮崎' },
+      { slug: 'camp-takajo', side: 'L', color: C.n, t1: '巨人 二軍・三軍', t2: '高城運動公園野球場' },
+      { slug: 'camp-miyakonojo', side: 'L', color: C.n, t1: 'ロッテ', t2: 'コアラのマーチスタジアム' },
+      { slug: 'camp-tokoji', side: 'R', color: C.s, t1: '広島 二軍', t2: '東光寺球場' },
+      { slug: 'camp-tenpuku', side: 'R', color: C.s, t1: '広島', t2: '天福球場' },
+      { slug: 'camp-nango', side: 'R', color: C.s, t1: '西武 一軍', t2: '南郷中央公園野球場' },
+    ],
+    extras: [{ label: '✈ 宮崎空港', lat: 31.877, lon: 131.449, ax: 10, ay: 4 }],
+  },
+}[g];
 
 const crumbs = [{ n: 'トップ', u: '/' }, { n: G.h1, u: `/guide/${g}` }];
 const jsonld = { '@context': 'https://schema.org', '@graph': [
@@ -213,6 +263,8 @@ table.gt{width:100%;border-collapse:collapse;background:var(--panel);font-size:1
   {g === 'camp-okinawa'
     ? <p>2027年は{new Set(OKI.map((s) => s.team)).size}球団が沖縄で春季キャンプを行います。本島の北部から南部、石垣島まで球場が散らばっているので、<b>どの球団を見るかで泊まる場所を決める</b>のが一番のポイントです。このページでは、球団別の日程と、エリアごとの宿の選び方をまとめました。</p>
     : <p>2027年は{new Set(MIY.map((s) => s.team)).size}球団が宮崎でキャンプを行います（二軍・三軍を含む）。宮崎市内の3球場に加えて、日南・都城・西都・日向にも球場があります。<b>宮崎市内に泊まって車で回る</b>か、<b>見たい球団の近くに泊まる</b>かを、日程に合わせて選びましょう。</p>}
+
+  {MAP && <GuideMap {...MAP} />}
 
   <h2 id="list">{PREFN.replace('県', '')}でキャンプを行う球団と日程</h2>
   <div class="tw"><table class="gt">
