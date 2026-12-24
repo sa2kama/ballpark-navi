@@ -24,7 +24,7 @@ const OTH = camps.filter((s) => !s.city.startsWith('沖縄県') && !s.city.start
 
 // キャンプ行（球団・区分・球場・期間）
 const campRows = (venues) => venues.flatMap((s) => (s.events || []).filter((e) => e.cat === 'キャンプ').map((e) => {
-  const m = e.label.match(/春季キャンプ\s*(.*?)（(.*)）$/) || [];
+  const m = e.label.slice(e.label.indexOf('春季キャンプ') + 6).match(/^(.*?)（((?:\d+\/|未発表).*)）$/) || [];
   return { team: s.team, grp: (m[1] || '').trim(), span: m[2] || '', rest: (e.time || '').replace(/^休養日：/, ''), s, date: ISO.test(e.date) ? e.date : '9999' };
 })).sort((a, b) => TEAMS.indexOf(a.team) - TEAMS.indexOf(b.team) || a.date.localeCompare(b.date));
 // 練習試合・オープン戦（キャンプ地）
