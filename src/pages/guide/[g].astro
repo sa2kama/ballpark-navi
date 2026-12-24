@@ -385,9 +385,6 @@ table.gt{width:100%;border-collapse:collapse;background:var(--panel);font-size:1
 <p class="note" style="margin-top:20px">掲載内容は2026年12月時点の公開情報をもとにしています。日程・会場は変更されることがあるため、最新の情報は各球団の発表を確認してください。</p>
 </div>
 <aside class="gside">
-  <div class="sbox"><b>{g === 'local-2027' ? '地方開催の球場' : 'キャンプ地の球場'}</b>
-    <ul class="svl">{SIDE_VENUES.map((v) => <li><a href={`/${v.slug}`}>{v.name}</a><span>{v.team || v.city.replace(/^.+?[都道府県]/, '')}</span></li>)}</ul>
-  </div>
   <div class="sbox"><b>📖 特集</b>
     <ul class="sgl">{GUIDES.map(([k, t]) => <li>{k === g ? <span class="cur">{t}</span> : <a href={`/guide/${k}`}>{t}</a>}</li>)}</ul>
   </div>
