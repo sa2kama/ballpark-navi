@@ -261,6 +261,23 @@ body.calmode .tabs{margin-right:0!important}
 
 </div>
 
+<section class="wrap guides" aria-labelledby="gdh">
+  <h2 id="gdh">📖 特集・遠征ガイド</h2>
+  <div class="gdg">
+    <a class="gdc" href="/guide/camp-2027"><b>2027年 春季キャンプ 12球団一覧</b><span>キャンプ地・期間・休養日と練習試合の日程</span></a>
+    <a class="gdc" href="/guide/camp-okinawa"><b>沖縄キャンプ見学ガイド</b><span>北部・中部・南部・石垣 泊まるエリアの選び方</span></a>
+    <a class="gdc" href="/guide/camp-miyazaki"><b>宮崎キャンプ見学ガイド</b><span>宮崎市・日南・都城 泊まるエリアの選び方</span></a>
+    <a class="gdc" href="/guide/local-2027"><b>2027年 地方開催の日程とホテル</b><span>月別の試合一覧と球場近くの宿</span></a>
+  </div>
+</section>
+<style>
+.guides{padding-top:30px}
+.gdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.gdc{display:flex;flex-direction:column;gap:4px;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--field);border-radius:12px;padding:12px 14px;text-decoration:none}
+.gdc b{line-height:1.4}.gdc span{font-size:13px;color:var(--mute);line-height:1.5}
+@media(max-width:640px){.gdg{grid-template-columns:1fr}}
+</style>
+
 <section class="wrap move" aria-labelledby="mvh">
   <h2 id="mvh">🧳 移動手段から探す</h2>
   <p class="lead">遠征は「交通＋宿」をセットで取ると安くなることがあります。行き先と移動手段で選んでください。</p>
