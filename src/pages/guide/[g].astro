@@ -106,7 +106,7 @@ const T = (slug, grp) => { const v = BY[slug]; return `${v.team}${grp ? ' ' + gr
 const SH = (o) => Object.fromEntries(Object.entries(o).flatMap(([c, ns]) => ns.map((n) => [n, c])));
 const MAP = {
   'camp-okinawa': {
-    region: 'okinawa', view: [-320, 80, 1120, 650], viewM: [-20, 110, 600, 620], cols: { L: -60, R: 560 },
+    region: 'okinawa', view: [-370, 70, 1190, 670], viewM: [-20, 110, 600, 620], cols: { L: -60, R: 560 },
     title: '沖縄のキャンプ地マップ（番号・名前を押すと各球場のページへ）',
     shade: SH({ 'light-dark(#cfe6d6,#1f3a2b)': ['名護市', '国頭村', '金武町', '宜野座村'], 'light-dark(#d3e0f1,#1e2c40)': ['北谷町', '読谷村', '嘉手納町', '宜野湾市', '浦添市', 'うるま市'], 'light-dark(#f4d6cf,#3d2320)': ['那覇市', '糸満市'] }),
     areaLabels: [{ t: '北部', lat: 26.74, lon: 128.12 }, { t: '中部', lat: 26.40, lon: 127.90 }, { t: '南部', lat: 26.14, lon: 127.76 }],
@@ -128,7 +128,7 @@ const MAP = {
     extras: [],
   },
   'camp-miyazaki': {
-    region: 'miyazaki', view: [-110, 170, 820, 600], viewM: [110, 190, 350, 500], cols: { L: 110, R: 430 },
+    region: 'miyazaki', view: [-150, 170, 900, 610], viewM: [110, 190, 350, 500], cols: { L: 110, R: 430 },
     title: '宮崎のキャンプ地マップ（番号・名前を押すと各球場のページへ）',
     shade: SH({ 'light-dark(#d3e0f1,#1e2c40)': ['宮崎市'], 'light-dark(#f4d6cf,#3d2320)': ['日南市'], 'light-dark(#cfe6d6,#1f3a2b)': ['都城市'], 'light-dark(#e6d9f2,#2f2540)': ['西都市', '日向市'] }),
     areaLabels: [{ t: '宮崎市', lat: 31.98, lon: 131.30 }, { t: '日南', lat: 31.66, lon: 131.25 }, { t: '都城', lat: 31.66, lon: 130.98 }],

@@ -9,7 +9,7 @@ const [vx, vy, vw, vh] = view;
 // ピン
 const pins = items.map((it, i) => { const [la, lo] = VGEO[it.slug] || [0, 0]; const [x, y] = proj(M, la, lo); return { ...it, i: i + 1, x, y }; });
 // ラベル位置（左右の列に、重ならないように縦に並べる）
-const GAP = 50;
+const GAP = 56;
 for (const side of ['L', 'R']) {
   const g = pins.filter((p) => p.side === side).sort((a, b) => a.y - b.y);
   let prev = vy + 10 - GAP;
@@ -45,7 +45,7 @@ const fill = (n) => shade[n] || 'var(--land)';
           <polyline points={`${p.x},${p.y} ${ax + (p.side === 'L' ? 18 : -18)},${p.ly} ${ax},${p.ly}`} class="ld" stroke={p.color} />
           <g transform={`translate(${lx},${p.ly})`}>
             <text class="t1" text-anchor={p.side === 'L' ? 'end' : 'start'} y="-3"><tspan class="no" fill={p.color}>{p.i}</tspan> {p.t1}</text>
-            <text class="t2" text-anchor={p.side === 'L' ? 'end' : 'start'} y="16">{p.t2}</text>
+            <text class="t2" text-anchor={p.side === 'L' ? 'end' : 'start'} y="19">{p.t2}</text>
           </g>
         </a>
       ); })}
@@ -92,7 +92,7 @@ const fill = (n) => shade[n] || 'var(--land)';
 .ex circle{fill:var(--ink)}.ex text{font-size:13px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--seac);stroke-width:3px}
 .ld{fill:none;stroke-width:1.6}
 .lbl text{paint-order:stroke;stroke:light-dark(#fff,#121614);stroke-width:4px;stroke-linejoin:round}
-.t1{font-size:18px;font-weight:900;fill:var(--ink)}.t2{font-size:14px;font-weight:700;fill:var(--mute)}
+.t1{font-size:22px;font-weight:900;fill:var(--ink)}.t2{font-size:17px;font-weight:700;fill:var(--mute)}
 .no{font-weight:900}
 .pin circle{stroke:#fff;stroke-width:2.5}.pin text{font-size:12px;font-weight:900;fill:#fff}
 .lbl a:hover .t1,.lbl a:hover .t2{text-decoration:underline}
