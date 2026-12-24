@@ -175,7 +175,8 @@ const GUIDES = [['camp-2027', '2027年 春季キャンプ 12球団一覧'], ['ca
 .glay{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:32px;align-items:start}
 .gb{max-width:none}
 .tocm{display:none}
-.gside{display:flex;flex-direction:column;gap:14px;position:sticky;top:14px;margin-top:22px;max-height:calc(100vh - 28px);overflow:auto;padding-bottom:6px}
+.gside{display:flex;flex-direction:column;gap:14px;margin-top:22px;align-self:stretch}
+.sstick{position:sticky;top:14px;display:flex;flex-direction:column;gap:14px}
 }
 .sbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
 .sbox>b{display:block;margin-bottom:6px}
@@ -384,16 +385,18 @@ table.gt{width:100%;border-collapse:collapse;background:var(--panel);font-size:1
 <p class="note" style="margin-top:20px">掲載内容は2026年12月時点の公開情報をもとにしています。日程・会場は変更されることがあるため、最新の情報は各球団の発表を確認してください。</p>
 </div>
 <aside class="gside">
-  <div class="sbox stoc"><b>目次</b><ol>{TOC.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol></div>
-  <div class="sbox sbook"><b>🧳 交通と宿をまとめて予約</b>
-    {SIDE_BTNS.map(([t, u, red]) => <a class={red ? 'btn red' : 'btn'} href={aff(u)} rel="nofollow sponsored" target="_blank">{t}</a>)}
-    <span class="note">楽天トラベルのページが開きます（PR）</span>
-  </div>
   <div class="sbox"><b>{g === 'local-2027' ? '地方開催の球場' : 'キャンプ地の球場'}</b>
     <ul class="svl">{SIDE_VENUES.map((v) => <li><a href={`/${v.slug}`}>{v.name}</a><span>{v.team || v.city.replace(/^.+?[都道府県]/, '')}</span></li>)}</ul>
   </div>
   <div class="sbox"><b>📖 特集</b>
     <ul class="sgl">{GUIDES.map(([k, t]) => <li>{k === g ? <span class="cur">{t}</span> : <a href={`/guide/${k}`}>{t}</a>}</li>)}</ul>
+  </div>
+  <div class="sstick">
+  <div class="sbox stoc"><b>目次</b><ol>{TOC.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol></div>
+  <div class="sbox sbook"><b>🧳 交通と宿をまとめて予約</b>
+    {SIDE_BTNS.map(([t, u, red]) => <a class={red ? 'btn red' : 'btn'} href={aff(u)} rel="nofollow sponsored" target="_blank">{t}</a>)}
+    <span class="note">楽天トラベルのページが開きます（PR）</span>
+  </div>
   </div>
 </aside>
 </main>
