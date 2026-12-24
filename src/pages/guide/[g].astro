@@ -156,9 +156,36 @@ const jsonld = { '@context': 'https://schema.org', '@graph': [
 const AREAS = g === 'camp-okinawa' ? AREAS_OKI : g === 'camp-miyazaki' ? AREAS_MIY : null;
 const REGION = g === 'camp-okinawa' ? OKI : g === 'camp-miyazaki' ? MIY : camps;
 const PREFN = g === 'camp-okinawa' ? '沖縄県' : '宮崎県';
+const TOC = g === 'camp-2027' ? [['list', '12球団のキャンプ地と日程'], ['games', 'キャンプ中の練習試合・オープン戦'], ['area', '沖縄・宮崎・その他のキャンプ地'], ['tips', 'キャンプ見学の前に知っておきたいこと']]
+  : g === 'local-2027' ? [...Object.keys(byMonth).map((m) => [`m${m}`, `${m}月の地方開催`]), ['tips', '地方開催の遠征で気をつけたいこと']]
+  : [['list', `${PREFN.replace('県', '')}でキャンプを行う球団と日程`], ['area', 'エリア別 泊まる場所の選び方'], ['games', 'キャンプ中の練習試合・オープン戦'], ['move', '移動と予約のコツ']];
+const SIDE_BTNS = g === 'camp-okinawa' || g === 'camp-miyazaki'
+  ? [[`${PREFN.replace('県', '')}行き 飛行機＋宿`, packUrl(PREFN), 1], ['レンタカーを探す', TRAVEL.car, 0]]
+  : g === 'camp-2027' ? [['沖縄行き 飛行機＋宿', packUrl('沖縄県'), 1], ['宮崎行き 飛行機＋宿', packUrl('宮崎県'), 1], ['レンタカーを探す', TRAVEL.car, 0]]
+  : [['新幹線＋宿（JR楽パック）', TRAVEL.jr, 1], ['飛行機＋宿（ANA楽パック）', TRAVEL.ana, 1], ['高速バスを探す', TRAVEL.bus, 0]];
+const SIDE_VENUES = g === 'local-2027' ? [...new Map(localGames.map((x) => [x.s.slug, x.s])).values()] : REGION.filter((s, i, a) => a.findIndex((t) => t.slug === s.slug) === i);
+const GUIDES = [['camp-2027', '2027年 春季キャンプ 12球団一覧'], ['camp-okinawa', '沖縄キャンプ見学ガイド'], ['camp-miyazaki', '宮崎キャンプ見学ガイド'], ['local-2027', '2027年 地方開催の日程とホテル']];
+
 ---
 <Base title={G.title} description={G.desc} jsonld={jsonld} canonical={`${SITE}/guide/${g}`}>
 <style>
+.glay{display:block}
+.gside{display:none}
+@media(min-width:1000px){
+.glay{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:32px;align-items:start}
+.gb{max-width:none}
+.tocm{display:none}
+.gside{display:flex;flex-direction:column;gap:14px;position:sticky;top:14px;margin-top:22px;max-height:calc(100vh - 28px);overflow:auto;padding-bottom:6px}
+}
+.sbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+.sbox>b{display:block;margin-bottom:6px}
+.stoc ol{margin:0;padding-left:18px;line-height:1.7}.stoc a{text-decoration:none}.stoc a:hover{text-decoration:underline}
+.stoc a.on{font-weight:900;color:var(--field)}
+.sbook{display:flex;flex-direction:column;gap:8px}.sbook .btn{justify-content:center;min-height:42px;font-size:14px;padding:0 10px;text-align:center}
+.svl,.sgl{list-style:none;margin:0;padding:0}
+.svl li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid var(--line);line-height:1.4}
+.svl li:first-child{border-top:0}.svl a{font-weight:700;text-decoration:none}.svl a:hover{text-decoration:underline}.svl span{color:var(--mute);font-size:12px;white-space:nowrap}
+.sgl li{padding:4px 0}.sgl a{font-weight:700}.sgl .cur{color:var(--mute)}
 .gh{background:var(--field);color:var(--field-ink);padding:22px 0 30px}
 .gh h1{font-size:clamp(26px,4.5vw,40px);font-weight:900;margin:8px 0 10px}
 .gh p{margin:0;max-width:760px;opacity:.92;line-height:1.8}
@@ -204,15 +231,10 @@ table.gt{width:100%;border-collapse:collapse;background:var(--panel);font-size:1
   <p>{G.desc}</p>
 </div></div>
 
-<main class="wrap"><div class="gb">
+<main class="wrap glay"><div class="gb">
+<nav class="toc tocm"><b>目次</b><ol>{TOC.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol></nav>
 
 {g === 'camp-2027' && <>
-  <nav class="toc"><b>目次</b><ol>
-    <li><a href="#list">12球団のキャンプ地と日程</a></li>
-    <li><a href="#games">キャンプ中の練習試合・オープン戦</a></li>
-    <li><a href="#area">沖縄・宮崎・その他のキャンプ地</a></li>
-    <li><a href="#tips">キャンプ見学の前に知っておきたいこと</a></li>
-  </ol></nav>
   <p>2027年の春季キャンプは、12球団とも2月1日から始まります（日程未発表の球団を除く）。一軍は沖縄と宮崎に集まり、二軍・三軍は地元や高知などで行う球団もあります。球場名を押すと、その球場の近くのホテル、行き方、駐車場の情報が見られます。</p>
 
   <h2 id="list">12球団のキャンプ地と日程</h2>
@@ -254,12 +276,6 @@ table.gt{width:100%;border-collapse:collapse;background:var(--panel);font-size:1
 </>}
 
 {AREAS && <>
-  <nav class="toc"><b>目次</b><ol>
-    <li><a href="#list">{PREFN.replace('県', '')}でキャンプを行う球団と日程</a></li>
-    <li><a href="#area">エリア別 泊まる場所の選び方</a></li>
-    <li><a href="#games">キャンプ中の練習試合・オープン戦</a></li>
-    <li><a href="#move">移動と予約のコツ</a></li>
-  </ol></nav>
   {g === 'camp-okinawa'
     ? <p>2027年は{new Set(OKI.map((s) => s.team)).size}球団が沖縄で春季キャンプを行います。本島の北部から南部、石垣島まで球場が散らばっているので、<b>どの球団を見るかで泊まる場所を決める</b>のが一番のポイントです。このページでは、球団別の日程と、エリアごとの宿の選び方をまとめました。</p>
     : <p>2027年は{new Set(MIY.map((s) => s.team)).size}球団が宮崎でキャンプを行います（二軍・三軍を含む）。宮崎市内の3球場に加えて、日南・都城・西都・日向にも球場があります。<b>宮崎市内に泊まって車で回る</b>か、<b>見たい球団の近くに泊まる</b>かを、日程に合わせて選びましょう。</p>}
@@ -325,10 +341,6 @@ table.gt{width:100%;border-collapse:collapse;background:var(--panel);font-size:1
 </>}
 
 {g === 'local-2027' && <>
-  <nav class="toc"><b>目次</b><ol>
-    {Object.keys(byMonth).map((m) => <li><a href={`#m${m}`}>{m}月の地方開催</a></li>)}
-    <li><a href="#tips">地方開催の遠征で気をつけたいこと</a></li>
-  </ol></nav>
   <p>本拠地以外の球場で行われる「地方開催」は、その土地でしか見られない特別な試合です。一方で、球場の近くに宿が少なかったり、ナイター後の電車が早く終わったりと、遠征の準備が欠かせません。このページでは、2027年に当サイトで確認できた地方開催の試合を月ごとにまとめました。球場名を押すと、近くのホテル、行き方、駐車場、終電の情報が見られます。</p>
   {Object.entries(byMonth).map(([m, xs]) => (
     <section>
@@ -370,9 +382,29 @@ table.gt{width:100%;border-collapse:collapse;background:var(--panel);font-size:1
   {g !== 'local-2027' && <a class="btn" href="/guide/local-2027">2027年 地方開催の日程とホテル</a>}
 </div>
 <p class="note" style="margin-top:20px">掲載内容は2026年12月時点の公開情報をもとにしています。日程・会場は変更されることがあるため、最新の情報は各球団の発表を確認してください。</p>
-</div></main>
+</div>
+<aside class="gside">
+  <div class="sbox stoc"><b>目次</b><ol>{TOC.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol></div>
+  <div class="sbox sbook"><b>🧳 交通と宿をまとめて予約</b>
+    {SIDE_BTNS.map(([t, u, red]) => <a class={red ? 'btn red' : 'btn'} href={aff(u)} rel="nofollow sponsored" target="_blank">{t}</a>)}
+    <span class="note">楽天トラベルのページが開きます（PR）</span>
+  </div>
+  <div class="sbox"><b>{g === 'local-2027' ? '地方開催の球場' : 'キャンプ地の球場'}</b>
+    <ul class="svl">{SIDE_VENUES.map((v) => <li><a href={`/${v.slug}`}>{v.name}</a><span>{v.team || v.city.replace(/^.+?[都道府県]/, '')}</span></li>)}</ul>
+  </div>
+  <div class="sbox"><b>📖 特集</b>
+    <ul class="sgl">{GUIDES.map(([k, t]) => <li>{k === g ? <span class="cur">{t}</span> : <a href={`/guide/${k}`}>{t}</a>}</li>)}</ul>
+  </div>
+</aside>
+</main>
 
 <script define:vars={{ AFF: RAKUTEN_AFF }}>
+{
+  const links = [...document.querySelectorAll('.stoc a')];
+  const secs = links.map((a) => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  const spy = () => { let cur = 0; secs.forEach((el, i) => { if (el.getBoundingClientRect().top < 120) cur = i; }); links.forEach((a, i) => a.classList.toggle('on', i === cur)); };
+  addEventListener('scroll', spy, { passive: true }); spy();
+}
 const gd = document.getElementById('gd');
 if (gd) {
   const aff = (u) => `https://hb.afl.rakuten.co.jp/hgc/${AFF}/?pc=${encodeURIComponent(u)}`;
