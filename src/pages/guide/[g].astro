@@ -6,7 +6,7 @@ import lists from '../../../data-src/hotel-lists.json';
 import { RAKUTEN_AFF, packUrl, TRAVEL } from '../../data/affiliate.js';
 
 export function getStaticPaths() {
-  return ['camp-2027', 'camp-okinawa', 'camp-miyazaki', 'local-2027'].map((g) => ({ params: { g } }));
+  return ['hotels', 'camp-2027', 'camp-okinawa', 'camp-miyazaki', 'local-2027'].map((g) => ({ params: { g } }));
 }
 
 const { g } = Astro.params;
@@ -56,6 +56,12 @@ const G = {
     h1: '宮崎キャンプ2027 見学ガイド',
     desc: '2027年に宮崎で春季キャンプを行う球団・球場・日程の一覧と、宮崎市・日南・都城・西都・日向のエリア別に泊まる場所の選び方、飛行機＋宿の予約方法をまとめました。',
     date: '2027-02-01',
+  },
+  'hotels': {
+    title: 'プロ野球 遠征先ホテル一覧【12球団の本拠地・二軍・地方球場】球場近くの宿まとめ',
+    h1: 'プロ野球 遠征先ホテル一覧',
+    desc: 'プロ野球12球団の本拠地球場、二軍球場、地方開催・キャンプの球場ごとに、近くのホテルを一覧にまとめました。球場ごとのページでは、宿を球場から近い順に並べ、行き方・終電・駐車場も確認できます。',
+    date: '',
   },
   'local-2027': {
     title: '2027年プロ野球 地方開催の日程一覧と球場近くのホテル',
@@ -148,6 +154,16 @@ const MAP = {
   },
 }[g];
 
+const TORDER = ['巨人', 'ヤクルト', 'DeNA', '中日', '阪神', '広島', '日本ハム', '楽天', '西武', 'ロッテ', 'オリックス', 'ソフトバンク'];
+const tsort = (a, b) => (TORDER.indexOf(a.team) + 99 * (TORDER.indexOf(a.team) < 0)) - (TORDER.indexOf(b.team) + 99 * (TORDER.indexOf(b.team) < 0));
+const HV = {
+  pro: data.filter((s) => s.kind === '一軍本拠地').sort(tsort),
+  farm: data.filter((s) => s.kind === '二軍本拠地').sort(tsort),
+  local: locals, other: data.filter((s) => s.kind === 'その他の球場'),
+};
+const hl = (slug) => ((lists[slug] || {}).hotels || []);
+const plain = (no) => aff(`https://hotel.travel.rakuten.co.jp/hotelinfo/plan/${no}`);
+
 const crumbs = [{ n: 'トップ', u: '/' }, { n: G.h1, u: `/guide/${g}` }];
 const jsonld = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'Article', headline: G.title, description: G.desc, datePublished: '2026-12-24', dateModified: '2026-12-24', author: { '@type': 'Organization', name: '球場遠征ナビ' }, mainEntityOfPage: `${SITE}/guide/${g}` },
@@ -156,19 +172,28 @@ const jsonld = { '@context': 'https://schema.org', '@graph': [
 const AREAS = g === 'camp-okinawa' ? AREAS_OKI : g === 'camp-miyazaki' ? AREAS_MIY : null;
 const REGION = g === 'camp-okinawa' ? OKI : g === 'camp-miyazaki' ? MIY : camps;
 const PREFN = g === 'camp-okinawa' ? '沖縄県' : '宮崎県';
-const TOC = g === 'camp-2027' ? [['list', '12球団のキャンプ地と日程'], ['games', 'キャンプ中の練習試合・オープン戦'], ['area', '沖縄・宮崎・その他のキャンプ地'], ['tips', 'キャンプ見学の前に知っておきたいこと']]
+const TOC = g === 'hotels' ? [['pro', '一軍本拠地（12球団）'], ['farm', '二軍の本拠地'], ['local', '地方開催の球場'], ['camp', '春季キャンプの球場'], ['other', 'その他の球場']]
+  : g === 'camp-2027' ? [['list', '12球団のキャンプ地と日程'], ['games', 'キャンプ中の練習試合・オープン戦'], ['area', '沖縄・宮崎・その他のキャンプ地'], ['tips', 'キャンプ見学の前に知っておきたいこと']]
   : g === 'local-2027' ? [...Object.keys(byMonth).map((m) => [`m${m}`, `${m}月の地方開催`]), ['tips', '地方開催の遠征で気をつけたいこと']]
   : [['list', `${PREFN.replace('県', '')}でキャンプを行う球団と日程`], ['area', 'エリア別 泊まる場所の選び方'], ['games', 'キャンプ中の練習試合・オープン戦'], ['move', '移動と予約のコツ']];
 const SIDE_BTNS = g === 'camp-okinawa' || g === 'camp-miyazaki'
   ? [[`${PREFN.replace('県', '')}行き 飛行機＋宿`, packUrl(PREFN), 1], ['レンタカーを探す', TRAVEL.car, 0]]
+  : g === 'hotels' ? [['新幹線＋宿（JR楽パック）', TRAVEL.jr, 1], ['飛行機＋宿（ANA楽パック）', TRAVEL.ana, 1], ['レンタカーを探す', TRAVEL.car, 0]]
   : g === 'camp-2027' ? [['沖縄行き 飛行機＋宿', packUrl('沖縄県'), 1], ['宮崎行き 飛行機＋宿', packUrl('宮崎県'), 1], ['レンタカーを探す', TRAVEL.car, 0]]
   : [['新幹線＋宿（JR楽パック）', TRAVEL.jr, 1], ['飛行機＋宿（ANA楽パック）', TRAVEL.ana, 1], ['高速バスを探す', TRAVEL.bus, 0]];
 const SIDE_VENUES = g === 'local-2027' ? [...new Map(localGames.map((x) => [x.s.slug, x.s])).values()] : REGION.filter((s, i, a) => a.findIndex((t) => t.slug === s.slug) === i);
-const GUIDES = [['camp-2027', '2027年 春季キャンプ 12球団一覧'], ['camp-okinawa', '沖縄キャンプ見学ガイド'], ['camp-miyazaki', '宮崎キャンプ見学ガイド'], ['local-2027', '2027年 地方開催の日程とホテル']];
+const GUIDES = [['hotels', 'プロ野球 遠征先ホテル一覧'], ['camp-2027', '2027年 春季キャンプ 12球団一覧'], ['camp-okinawa', '沖縄キャンプ見学ガイド'], ['camp-miyazaki', '宮崎キャンプ見学ガイド'], ['local-2027', '2027年 地方開催の日程とホテル']];
 
 ---
 <Base title={G.title} description={G.desc} jsonld={jsonld} canonical={`${SITE}/guide/${g}`} ogImage={`/og/guide-${g}.png`}>
 <style>
+.hvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin:10px 0}
+.hv{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.hvh a{text-decoration:none}.hvh b{font-size:16px}
+.hv ul{list-style:none;margin:0;padding:0}
+.hv li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4}
+.hvb{flex:none;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:4px 12px;border-radius:8px;text-decoration:none}
+.hvm{font-size:13px;font-weight:700;margin-top:2px}
 .glay{display:block}
 .gside{display:none}
 @media(min-width:1000px){
@@ -234,6 +259,37 @@ table.gt{width:100%;border-collapse:collapse;background:var(--panel);font-size:1
 
 <main class="wrap glay"><div class="gb">
 <nav class="toc tocm"><b>目次</b><ol>{TOC.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol></nav>
+
+{g === 'hotels' && <>
+  <p>プロ野球の遠征で泊まる宿を、球場ごとにまとめました。12球団の本拠地はもちろん、二軍の球場、地方開催やキャンプの球場まで全{data.length}か所を載せています。下の宿は各球場の近くの主な宿です。球場名を押すと、宿を球場から近い順に並べた一覧と、行き方・ナイター後の終電・駐車場が見られます。予約ボタンは楽天トラベルの宿のページに飛びます。</p>
+  {[['pro', '一軍本拠地（12球団）', HV.pro, '本拠地の球場は試合のある日、特に週末やイベントの日に近くの宿から埋まります。遠征の日程が決まったら早めに押さえましょう。'],
+    ['farm', '二軍の本拠地', HV.farm, '二軍の球場は駅から離れていることが多く、宿は最寄りの駅や大きな駅の周りに集まっています。'],
+    ['local', '地方開催の球場', HV.local, '地方開催は年に1〜2試合だけの特別な試合です。宿が少ない街もあるので、日程が出たら早めの予約がおすすめです。']].map(([id, h, vs, lead]) => (
+    <section>
+      <h2 id={id}>{h}</h2>
+      <p>{lead}</p>
+      <div class="hvg">{vs.map((v) => (
+        <div class="hv">
+          <div class="hvh"><a href={`/${v.slug}`}><b>{v.name}</b></a><span class="sub">{v.team ? `${v.team}・` : ''}{v.city}</span></div>
+          <ul>{hl(v.slug).slice(0, 3).map(([n, , no]) => <li><span>{n}</span><a class="hvb" href={plain(no)} rel="nofollow sponsored" target="_blank">予約</a></li>)}</ul>
+          <a class="hvm" href={`/${v.slug}#hotels`}>近い順に全{hl(v.slug).length}軒を見る →</a>
+        </div>
+      ))}</div>
+      {id === 'local' && <p><a class="btn" href="/guide/local-2027">2027年の地方開催の日程とホテルを見る</a></p>}
+    </section>
+  ))}
+  <h2 id="camp">春季キャンプの球場</h2>
+  <p>2月のキャンプ地は沖縄と宮崎に集まっています。球団ごとの日程と、エリア別の泊まる場所の選び方は特集にまとめました。</p>
+  <div class="rel"><a class="btn" href="/guide/camp-okinawa">沖縄キャンプ見学ガイド</a><a class="btn" href="/guide/camp-miyazaki">宮崎キャンプ見学ガイド</a><a class="btn" href="/guide/camp-2027">12球団のキャンプ一覧</a></div>
+  <h2 id="other">その他の球場</h2>
+  <ul>{HV.other.map((v) => <li><a href={`/${v.slug}`}>{v.name}</a>（{v.city}{v.team ? `・${v.team}` : ''}）近くの宿 {hl(v.slug).length}軒</li>)}</ul>
+  <h2>遠征の宿を取るときのコツ</h2>
+  <ul>
+    <li><b>ナイターの日は球場の近くか、帰りの電車が多い駅の近くに。</b>試合は21時半〜22時ごろに終わることが多く、混雑で駅に着くまで時間がかかります。</li>
+    <li><b>交通と宿はセットで取ると安くなることがあります。</b>新幹線や飛行機を使う遠征なら、楽天トラベルの楽パックも比べてみましょう。</li>
+    <li><b>人気カードや週末は早めに。</b>同じ日に球場の近くでイベントが重なると、宿が一気に埋まります。</li>
+  </ul>
+</>}
 
 {g === 'camp-2027' && <>
   <p>2027年の春季キャンプは、12球団とも2月1日から始まります（日程未発表の球団を除く）。一軍は沖縄と宮崎に集まり、二軍・三軍は地元や高知などで行う球団もあります。球場名を押すと、その球場の近くのホテル、行き方、駐車場の情報が見られます。</p>

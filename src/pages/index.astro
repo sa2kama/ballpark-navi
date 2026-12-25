@@ -36,7 +36,7 @@ const CAMPG = [['沖縄', camps.filter((s) => s.pref === '沖縄県')], ['宮崎
 const md = (d) => d ? `${+d.slice(5, 7)}/${+d.slice(8, 10)}` : '';
 const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャンプ'); if (!c.length) return s.cl.length ? '未発表' : ''; const a = c.map((e) => e.d).sort()[0]; const b = c.map((e) => e.e || e.d).sort().at(-1); return `${md(a)}〜${md(b)}`; };
 ---
-<Base title="球場遠征ナビ｜プロ野球の遠征ホテルと球場への行き方" description="プロ野球の春季キャンプ・二軍・地方開催・一軍本拠地への遠征ガイド。日程・チーム・エリア・球場名から探して、行き方と近くの宿をチェック。">
+<Base title="球場遠征ナビ｜プロ野球の遠征先ホテル一覧と球場への行き方" description="プロ野球の春季キャンプ・二軍・地方開催・一軍本拠地への遠征ガイド。日程・チーム・エリア・球場名から探して、行き方と近くの宿をチェック。">
 
 <style is:global>
 .top{color:var(--field-ink);padding:34px 0 0;background:linear-gradient(100deg,var(--field) 0%,color-mix(in srgb,var(--field) 82%,transparent) 42%,color-mix(in srgb,var(--field) 20%,transparent) 100%),url(./hero.svg) center 60%/cover no-repeat,var(--field)}
@@ -264,6 +264,7 @@ body.calmode .tabs{margin-right:0!important}
 <section class="wrap guides" aria-labelledby="gdh">
   <h2 id="gdh">📖 特集・遠征ガイド</h2>
   <div class="gdg">
+    <a class="gdc" href="/guide/hotels"><b>プロ野球 遠征先ホテル一覧</b><span>12球団の本拠地・二軍・地方球場の近くの宿</span></a>
     <a class="gdc" href="/guide/camp-2027"><b>2027年 春季キャンプ 12球団一覧</b><span>キャンプ地・期間・休養日と練習試合の日程</span></a>
     <a class="gdc" href="/guide/camp-okinawa"><b>沖縄キャンプ見学ガイド</b><span>北部・中部・南部・石垣 泊まるエリアの選び方</span></a>
     <a class="gdc" href="/guide/camp-miyazaki"><b>宮崎キャンプ見学ガイド</b><span>宮崎市・日南・都城 泊まるエリアの選び方</span></a>
