@@ -179,8 +179,6 @@ body.calmode .tabs{margin-right:0!important}
     <button role="tab" id="t-area" aria-controls="p-area">エリア</button>
     <button role="tab" id="t-kyujo" aria-controls="p-kyujo">球場名</button>
     <button role="tab" id="t-camp" aria-controls="p-camp">キャンプ<span class="bd">2月</span></button>
-    <button role="tab" id="t-col" aria-controls="p-col">コラム</button>
-    <button role="tab" id="t-pick" aria-controls="p-pick">注目記事</button>
   </div>
 </div></div>
 
@@ -246,18 +244,6 @@ body.calmode .tabs{margin-right:0!important}
   ))}
 </section>
 
-<section class="panel" id="p-col" role="tabpanel" aria-labelledby="t-col" hidden>
-  <h2>コラム・遠征ガイド</h2>
-  <p class="lead">キャンプ見学や遠征の宿選びに役立つ記事をまとめています。</p>
-  <ul class="arts">{ARTS.map((a) => <li><a href={a.href}><span class="atag">{a.tag}</span><b>{a.t}</b><span class="ad">{a.d}</span></a></li>)}</ul>
-</section>
-
-<section class="panel" id="p-pick" role="tabpanel" aria-labelledby="t-pick" hidden>
-  <h2>注目記事</h2>
-  <p class="lead">2月の春季キャンプに向けて、今の時期に役立つ記事です。</p>
-  <ol class="arts rank">{ARTS.slice(0, 3).map((a, n) => <li><a href={a.href}><span class="rk">{n + 1}</span><b>{a.t}</b><span class="ad">{a.d}</span></a></li>)}</ol>
-</section>
-
 </div>
 
 <aside class="side" id="side" aria-label="試合カレンダー">
@@ -277,27 +263,27 @@ body.calmode .tabs{margin-right:0!important}
     <div class="day" id="day"></div>
   </div>
   </div>
+  <div class="sbox">
+    <h2>人気記事</h2>
+    <ol class="arts rank">{ARTS.slice(0, 3).map((a, n) => <li><a href={a.href}><span class="rk">{n + 1}</span><b>{a.t}</b></a></li>)}</ol>
+  </div>
+  <div class="sbox">
+    <h2>コラム</h2>
+    <ul class="arts">{ARTS.map((a) => <li><a href={a.href}><span class="atag">{a.tag}</span><b>{a.t}</b></a></li>)}</ul>
+  </div>
 </aside>
 
 </div>
 
-<section class="wrap guides" aria-labelledby="gdh">
-  <h2 id="gdh">📖 特集・遠征ガイド</h2>
-  <div class="gdg">
-    <a class="gdc" href="/guide/hotels"><b>プロ野球 遠征先ホテル一覧</b><span>12球団の本拠地・二軍・地方球場の近くの宿</span></a>
-    <a class="gdc" href="/guide/camp-2027"><b>2027年 春季キャンプ 12球団一覧</b><span>キャンプ地・期間・休養日と練習試合の日程</span></a>
-    <a class="gdc" href="/guide/camp-okinawa"><b>沖縄キャンプ見学ガイド</b><span>北部・中部・南部・石垣 泊まるエリアの選び方</span></a>
-    <a class="gdc" href="/guide/camp-miyazaki"><b>宮崎キャンプ見学ガイド</b><span>宮崎市・日南・都城 泊まるエリアの選び方</span></a>
-    <a class="gdc" href="/guide/local-2027"><b>2027年 地方開催の日程とホテル</b><span>月別の試合一覧と球場近くの宿</span></a>
-  </div>
-</section>
+
 <style>
 .arts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .arts a{display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:2px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none}
 .arts a:hover{border-color:var(--ink)}
 .arts b{line-height:1.4}.arts .ad{grid-column:2;font-size:13px;color:var(--mute);line-height:1.5}
 .atag{font-size:11px;font-weight:700;color:var(--field);border:1px solid var(--field);border-radius:99px;padding:1px 8px;white-space:nowrap}
-.rk{grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:900}
+.sbox{margin-top:22px}.sbox h2{font-size:18px;margin:0 0 8px}.sbox .arts a{padding:10px 12px}.sbox .arts b{font-size:14px}
+.rk{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:900}
 .guides{padding-top:30px}
 .gdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .gdc{display:flex;flex-direction:column;gap:4px;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--field);border-radius:12px;padding:12px 14px;text-decoration:none}
@@ -367,7 +353,7 @@ body.calmode .tabs{margin-right:0!important}
   }
 
   // タブ
-  const TABS = ['nittei', 'team', 'area', 'kyujo', 'camp', 'col', 'pick'];
+  const TABS = ['nittei', 'team', 'area', 'kyujo', 'camp'];
   const KIND_HASH = { '一軍本拠地': 'kyujo', '二軍本拠地': 'kyujo', '地方開催': 'kyujo', 'その他の球場': 'kyujo', '春季キャンプ': 'camp' };
   function show(name) {
     for (const k of TABS) { $('t-' + k).setAttribute('aria-selected', String(k === name)); $('p-' + k).hidden = k !== name; }
