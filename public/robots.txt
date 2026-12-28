@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://ballpark-navi.pages.dev/sitemap.xml
+Sitemap: https://ballpark-navi.pages.dev/sitemap.txt
