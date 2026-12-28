@@ -5,7 +5,7 @@ export async function onRequestGet({ request }) {
   const u = new URL(request.url);
   if (u.searchParams.get('k') !== KEY) return new Response('not found', { status: 404 });
   const list = (await (await fetch('https://' + HOST + '/sitemap.txt')).text()).split('\n').filter(Boolean);
-  const r = await fetch('https://api.indexnow.org/indexnow', {
+  const r = await fetch('https://www.bing.com/indexnow', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
     body: JSON.stringify({ host: HOST, key: KEY, keyLocation: 'https://' + HOST + '/' + KEY + '.txt', urlList: list }),
