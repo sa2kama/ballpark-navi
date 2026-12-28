@@ -16,11 +16,15 @@ const { s } = Astro.props;
 const LT = LTALL[s.slug];
 const station = (() => { const m = String((s.access || [])[0] || '').match(/([^\s、・（）()「」/／]+?)駅/); return m ? m[1].replace(/^JR|^試合日は|^公式戦日は/, '') : ''; })();
 const isCamp = s.kind === '春季キャンプ';
+// よく検索される通称（正式名と違うものだけ）
+const ALIAS = { 'pro-mazda': 'マツダスタジアム', 'pro-jingu': '神宮球場', 'pro-hamasta': 'ハマスタ', 'pro-vantelin': 'ナゴヤドーム', 'pro-koshien': '甲子園', 'pro-fukuoka-dome': 'PayPayドーム', 'pro-miyagi': '楽天モバイルパーク', 'pro-escon': 'エスコン', 'pro-kyocera': '京セラドーム', 'pro-belluna': '西武ドーム', 'pro-zozo': 'ZOZOマリン', 'other-hotto-kobe': 'ほっと神戸', 'camp-ginoza': '宜野座', 'camp-ginowan': '宜野湾', 'camp-chatan': '北谷', 'camp-nago': '名護', 'camp-urasoe': '浦添', 'camp-miyazaki-sunmarine': 'サンマリン', 'camp-ikime': '生目の杜', 'camp-kunigami': '国頭', 'camp-miyakonojo': '都城', 'camp-kin': '金武', 'camp-yomitan': '読谷', 'camp-gushikawa': '具志川', 'camp-kadena': '嘉手納', 'camp-hyuga': '日向' };
+const alias = ALIAS[s.slug] && !s.name.includes(ALIAS[s.slug]) ? `（${ALIAS[s.slug]}）` : '';
+const campYear = ((s.events || []).find((e) => /^\d{4}-/.test(e.date || '') && (e.c === 'キャンプ' || e.cat === 'キャンプ')) || {}).date?.slice(0, 4) || '';
 const pageTitle = isCamp
-  ? `${s.name}の春季キャンプ見学｜近くのホテル・アクセス・駐車場`
-  : `${s.name}近くのホテル・行き方・駐車場${LT ? '・終電' : ''}｜球場遠征ナビ`;
+  ? `${s.team ? `${s.team} ` : ''}春季キャンプ${campYear}｜${s.name}${alias}の見学・近くのホテル・アクセス`
+  : `${s.name}${alias}近くのホテル・行き方・駐車場${LT ? '・終電' : ''}｜球場遠征ナビ`;
 const pageDesc = isCamp
-  ? `${s.name}（${s.city}）の春季キャンプ見学ガイド。近くのホテルを距離順に、日付を選んで楽天トラベルの空室と料金を確認できます。駐車場・アクセスも。`
+  ? `${s.team ? `${s.team}の` : ''}${s.name}（${s.city}）の春季キャンプ見学ガイド。近くのホテルを距離順に、日付を選んで楽天トラベルの空室と料金を確認できます。駐車場・アクセスも。`
   : `${s.name}${s.formal && s.formal !== s.name ? `（${s.formal}）` : ''}の近くのホテルを球場からの距離順に紹介。${station ? `最寄りの${station}駅からの行き方、` : '行き方、'}駐車場${LT ? '、ナイター後の終電' : ''}もまとめています。`;
 const evs = (s.events || []).filter((e) => /^\d{4}-\d{2}-\d{2}$/.test(e.date));
 const place = { '@type': 'StadiumOrArena', name: s.name, ...(s.formal && s.formal !== s.name ? { alternateName: s.formal } : {}), address: { '@type': 'PostalAddress', addressCountry: 'JP', streetAddress: s.address || s.city } };
