@@ -39,13 +39,13 @@ const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャン�
 <Base title="球場遠征ナビ｜プロ野球の遠征先ホテル一覧と球場への行き方" description="プロ野球の春季キャンプ・二軍・地方開催・一軍本拠地への遠征ガイド。日程・チーム・エリア・球場名から探して、行き方と近くの宿をチェック。">
 
 <style is:global>
-.top{color:var(--field-ink);padding:34px 0 0;background:linear-gradient(100deg,var(--field) 0%,color-mix(in srgb,var(--field) 82%,transparent) 42%,color-mix(in srgb,var(--field) 20%,transparent) 100%),url(./hero.svg) center 60%/cover no-repeat,var(--field)}
-.top h1{font-size:clamp(28px,4.4vw,42px);font-weight:900;line-height:1.15;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+.top{color:var(--field-ink);padding:34px 0 0;background:linear-gradient(90deg,rgba(10,20,28,.5) 0%,rgba(10,20,28,.2) 50%,rgba(10,20,28,0) 100%),url(./hero.svg) center 60%/cover no-repeat,#0b1f33}
+.top h1{font-size:clamp(22px,2.8vw,30px);font-weight:700;line-height:1.3;margin:0 0 18px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .top p{opacity:.92;margin:8px 0 16px;max-width:40em}
 .qbox{display:flex;max-width:640px;margin-bottom:22px}
 .qbox input{flex:1;font:inherit;font-size:16px;min-height:52px;padding:0 16px;border:0;border-radius:12px;background:#fff;color:var(--ink);box-shadow:0 4px 18px rgba(0,0,0,.18)}
 .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-.tabs button{font:inherit;font-weight:900;font-size:15px;flex:1 0 auto;min-width:110px;max-width:200px;min-height:50px;padding:0 14px;border:0;border-radius:12px 12px 0 0;background:rgba(255,255,255,.16);color:var(--field-ink);cursor:pointer;white-space:nowrap}
+.tabs button{font:inherit;font-weight:900;font-size:15px;flex:1 0 auto;min-width:110px;max-width:200px;min-height:50px;padding:0 14px;border:0;border-radius:12px 12px 0 0;background:rgba(0,0,0,.35);color:var(--field-ink);cursor:pointer;white-space:nowrap}
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 .tabs .bd{display:inline-block;font-size:11px;background:var(--red);color:#fff;border-radius:99px;padding:1px 7px;margin-left:5px;vertical-align:2px}
 .topcols{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-top:22px;padding-bottom:10px}
@@ -164,8 +164,7 @@ body.calmode .tabs{margin-right:0!important}
 </style>
 
 <div class="top"><div class="wrap">
-  <h1>球場への行き方と、近くの宿。</h1>
-  <p>春季キャンプ・二軍・地方開催・一軍本拠地、{data.length}か所の球場の遠征情報をまとめています。</p>
+  <h1>プロ野球の遠征先ホテルと、球場への行き方</h1>
   <div class="qbox"><input id="gq" type="search" placeholder="球場名・球団・地名で検索（例：宮崎、巨人、甲子園）" aria-label="球場を検索"></div>
   <div class="tabs" role="tablist">
     <button role="tab" id="t-nittei" aria-controls="p-nittei">日程</button>
