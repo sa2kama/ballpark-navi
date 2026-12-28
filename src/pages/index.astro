@@ -34,7 +34,7 @@ const AREA = REGION.map(([r, ps]) => [r, ps.map((p) => [p, items.filter((s) => s
 const camps = items.filter((s) => s.kind === '春季キャンプ');
 const CAMPG = [['沖縄', camps.filter((s) => s.pref === '沖縄県')], ['宮崎', camps.filter((s) => s.pref === '宮崎県')], ['その他', camps.filter((s) => !['沖縄県', '宮崎県'].includes(s.pref))]].filter(([, l]) => l.length);
 const ARTS = [
-  { href: '/guide/camp-okinawa', t: '沖縄キャンプ見学ガイド', d: '北部・中部・南部・石垣、9球団の練習場と泊まるエリアの選び方', tag: 'キャンプ' },
+  { href: '/guide/camp-okinawa', t: '沖縄キャンプ見学ガイド', d: '北部・中部・南部・石垣、各球団の練習場と泊まるエリアの選び方', tag: 'キャンプ' },
   { href: '/guide/camp-miyazaki', t: '宮崎キャンプ見学ガイド', d: '宮崎市・日南・都城、キャンプ地の回り方と宿の取り方', tag: 'キャンプ' },
   { href: '/guide/camp-2027', t: '2027年 春季キャンプ 12球団一覧', d: 'キャンプ地・期間・休養日と練習試合の日程を1ページに', tag: 'キャンプ' },
   { href: '/guide/hotels', t: 'プロ野球 遠征先ホテル一覧', d: '12球団の本拠地・二軍・地方球場、球場ごとの近くの宿', tag: 'ホテル' },
