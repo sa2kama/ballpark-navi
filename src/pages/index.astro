@@ -33,6 +33,13 @@ const AREA = REGION.map(([r, ps]) => [r, ps.map((p) => [p, items.filter((s) => s
 // キャンプタブ用：沖縄・宮崎・その他
 const camps = items.filter((s) => s.kind === '春季キャンプ');
 const CAMPG = [['沖縄', camps.filter((s) => s.pref === '沖縄県')], ['宮崎', camps.filter((s) => s.pref === '宮崎県')], ['その他', camps.filter((s) => !['沖縄県', '宮崎県'].includes(s.pref))]].filter(([, l]) => l.length);
+const ARTS = [
+  { href: '/guide/camp-okinawa', t: '沖縄キャンプ見学ガイド', d: '北部・中部・南部・石垣、9球団の練習場と泊まるエリアの選び方', tag: 'キャンプ' },
+  { href: '/guide/camp-miyazaki', t: '宮崎キャンプ見学ガイド', d: '宮崎市・日南・都城、キャンプ地の回り方と宿の取り方', tag: 'キャンプ' },
+  { href: '/guide/camp-2027', t: '2027年 春季キャンプ 12球団一覧', d: 'キャンプ地・期間・休養日と練習試合の日程を1ページに', tag: 'キャンプ' },
+  { href: '/guide/hotels', t: 'プロ野球 遠征先ホテル一覧', d: '12球団の本拠地・二軍・地方球場、球場ごとの近くの宿', tag: 'ホテル' },
+  { href: '/guide/local-2027', t: '2027年 地方開催の日程とホテル', d: '年に1〜2試合の地方開催、月別の試合一覧と宿', tag: '地方開催' },
+];
 const md = (d) => d ? `${+d.slice(5, 7)}/${+d.slice(8, 10)}` : '';
 const campRange = (s) => { const c = s.events.filter((e) => e.c === 'キャンプ'); if (!c.length) return s.cl.length ? '未発表' : ''; const a = c.map((e) => e.d).sort()[0]; const b = c.map((e) => e.e || e.d).sort().at(-1); return `${md(a)}〜${md(b)}`; };
 ---
@@ -172,6 +179,8 @@ body.calmode .tabs{margin-right:0!important}
     <button role="tab" id="t-area" aria-controls="p-area">エリア</button>
     <button role="tab" id="t-kyujo" aria-controls="p-kyujo">球場名</button>
     <button role="tab" id="t-camp" aria-controls="p-camp">キャンプ<span class="bd">2月</span></button>
+    <button role="tab" id="t-col" aria-controls="p-col">コラム</button>
+    <button role="tab" id="t-pick" aria-controls="p-pick">注目記事</button>
   </div>
 </div></div>
 
@@ -237,6 +246,18 @@ body.calmode .tabs{margin-right:0!important}
   ))}
 </section>
 
+<section class="panel" id="p-col" role="tabpanel" aria-labelledby="t-col" hidden>
+  <h2>コラム・遠征ガイド</h2>
+  <p class="lead">キャンプ見学や遠征の宿選びに役立つ記事をまとめています。</p>
+  <ul class="arts">{ARTS.map((a) => <li><a href={a.href}><span class="atag">{a.tag}</span><b>{a.t}</b><span class="ad">{a.d}</span></a></li>)}</ul>
+</section>
+
+<section class="panel" id="p-pick" role="tabpanel" aria-labelledby="t-pick" hidden>
+  <h2>注目記事</h2>
+  <p class="lead">2月の春季キャンプに向けて、今の時期に役立つ記事です。</p>
+  <ol class="arts rank">{ARTS.slice(0, 3).map((a, n) => <li><a href={a.href}><span class="rk">{n + 1}</span><b>{a.t}</b><span class="ad">{a.d}</span></a></li>)}</ol>
+</section>
+
 </div>
 
 <aside class="side" id="side" aria-label="試合カレンダー">
@@ -271,6 +292,12 @@ body.calmode .tabs{margin-right:0!important}
   </div>
 </section>
 <style>
+.arts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.arts a{display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:2px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none}
+.arts a:hover{border-color:var(--ink)}
+.arts b{line-height:1.4}.arts .ad{grid-column:2;font-size:13px;color:var(--mute);line-height:1.5}
+.atag{font-size:11px;font-weight:700;color:var(--field);border:1px solid var(--field);border-radius:99px;padding:1px 8px;white-space:nowrap}
+.rk{grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:900}
 .guides{padding-top:30px}
 .gdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .gdc{display:flex;flex-direction:column;gap:4px;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--field);border-radius:12px;padding:12px 14px;text-decoration:none}
@@ -340,7 +367,7 @@ body.calmode .tabs{margin-right:0!important}
   }
 
   // タブ
-  const TABS = ['nittei', 'team', 'area', 'kyujo', 'camp'];
+  const TABS = ['nittei', 'team', 'area', 'kyujo', 'camp', 'col', 'pick'];
   const KIND_HASH = { '一軍本拠地': 'kyujo', '二軍本拠地': 'kyujo', '地方開催': 'kyujo', 'その他の球場': 'kyujo', '春季キャンプ': 'camp' };
   function show(name) {
     for (const k of TABS) { $('t-' + k).setAttribute('aria-selected', String(k === name)); $('p-' + k).hidden = k !== name; }
