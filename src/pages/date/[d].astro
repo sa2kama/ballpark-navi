@@ -63,7 +63,7 @@ const jsonld = { '@context': 'https://schema.org', '@graph': [
 .ev .btn.red{background:var(--red);border-color:var(--red);color:#fff;font-size:16px;min-height:48px;padding:6px 16px;flex:1 1 260px}
 </style>
 <div class="dhero"><div class="wrap">
-  <div class="note" style="color:inherit;opacity:.85"><a href="../index.html">トップ</a> › <a href="../index.html#nittei">日程から探す</a></div>
+  <div class="note" style="color:inherit;opacity:.85"><a href="/">トップ</a> › <a href="/#nittei">日程から探す</a></div>
   <h1>{year}年{jp(d)}のプロ野球</h1>
   <div>この日に開催される試合・キャンプと、近くのホテル（{d}泊）</div>
 </div></div>
@@ -74,13 +74,13 @@ const jsonld = { '@context': 'https://schema.org', '@graph': [
       {games.map(({ s, e }) => { const LT = LTALL[s.slug]; return (
         <li>
           <span class="tag">{s.kind}</span>
-          <h3><a href={`../${s.slug}.html`}>{s.name}</a></h3>
+          <h3><a href={`/${s.slug}`}>{s.name}</a></h3>
           <div class="lb">{e.label}</div>
           <div class="note">{[e.time, e.note, s.city].filter(Boolean).join('｜')}</div>
           <div class="bts">
-            <a class="btn red" href={`../${s.slug}.html?date=${d}#hotels`}>近くのホテル（この日の空室・料金）</a>
+            <a class="btn red" href={`/${s.slug}?date=${d}#hotels`}>近くのホテル（この日の空室・料金）</a>
             {LT && LT.to.filter((t) => t !== LT.from).slice(0, 1).map((t) => <a class="btn" href={ltUrl(LT.from, t)} rel="nofollow" target="_blank">終電（{plain(LT.from)}→{plain(t)}）</a>)}
-            <a class="btn" href={`../${s.slug}.html`}>行き方・駐車場</a>
+            <a class="btn" href={`/${s.slug}`}>行き方・駐車場</a>
           </div>
         </li>); })}
     </ul>
@@ -91,19 +91,19 @@ const jsonld = { '@context': 'https://schema.org', '@graph': [
       {camps.map(({ s, e }) => (
         <li>
           <span class="tag">{s.kind}</span>
-          <h3><a href={`../${s.slug}.html`}>{s.name}</a></h3>
+          <h3><a href={`/${s.slug}`}>{s.name}</a></h3>
           <div class="lb">{e.label}</div>
           <div class="note">{[e.time, s.city].filter(Boolean).join('｜')}</div>
           <div class="bts">
-            <a class="btn red" href={`../${s.slug}.html?date=${d}#hotels`}>近くのホテル（この日の空室・料金）</a>
-            <a class="btn" href={`../${s.slug}.html`}>アクセス・駐車場</a>
+            <a class="btn red" href={`/${s.slug}?date=${d}#hotels`}>近くのホテル（この日の空室・料金）</a>
+            <a class="btn" href={`/${s.slug}`}>アクセス・駐車場</a>
           </div>
         </li>))}
     </ul>
   </section>}
   <div class="dnav">
-    {prev ? <a href={`./${prev}.html`}>← {jp(prev)}</a> : <span></span>}
-    {next ? <a href={`./${next}.html`}>{jp(next)} →</a> : <span></span>}
+    {prev ? <a href={`/date/${prev}`}>← {jp(prev)}</a> : <span></span>}
+    {next ? <a href={`/date/${next}`}>{jp(next)} →</a> : <span></span>}
   </div>
   <p class="note" style="margin-top:18px">日程は主催球団・NPBの発表をもとにしています。試合の中止・時刻の変更は主催球団の案内を確認してください。</p>
 </div>

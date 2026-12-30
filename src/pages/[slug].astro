@@ -124,7 +124,7 @@ const gate = s.gate || '入場ゲートの場所と開門時刻は、試合ご�
 .crumb{font-size:13px;opacity:.85}.crumb a{text-decoration:none}
 </style>
 <div class="hero"><div class="wrap">
-  <div class="crumb"><a href="./index.html">トップ</a> › <a href={`./index.html#${encodeURIComponent(s.kind)}`}>{s.kind}</a></div>
+  <div class="crumb"><a href="/">トップ</a> › <a href={`/#${encodeURIComponent(s.kind)}`}>{s.kind}</a></div>
   <span class="tag" style="margin-top:12px">{s.kind}{s.team ? `｜${s.team}` : ''}</span>
   <h1>{s.name}</h1>
   <div class="sub">{s.formal && `${s.formal}・`}{s.city}</div>
