@@ -106,6 +106,7 @@ for (const [slug, name, formal, city] of extra) {
     access: [], parking: '', capacity: '', gate: '', areas: [], caution: '', sources: ['npb.jp'], events: [] });
 }
 const VENUE = {
+  嘉手納: 'camp-kadena', 西崎: 'camp-nishizaki',
   金武: 'camp-kin', 北谷: 'camp-chatan', 浦添: 'camp-urasoe', 那覇: 'camp-naha', 名護: 'camp-nago', 宜野湾: 'camp-ginowan',
   都城: 'camp-miyakonojo', 春野: 'camp-haruno', アイビー: 'other-ivy', 鳴門: 'other-naruto', 伊勢: 'other-ise', 岡崎: 'other-okazaki',
   ほっと神戸: 'other-hotto-kobe', 静岡: 'local-shizuoka', SGL: 'farm-amagasaki', エスコン: 'pro-escon', バンテリン: 'pro-vantelin',
