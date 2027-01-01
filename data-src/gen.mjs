@@ -36,7 +36,7 @@ const campEvents = (venue) =>
     end: c[8] === '2026年実績' ? '' : (() => { const m = [...c[3].matchAll(/(\d+)\/(\d+)/g)].pop(); return m ? `2027-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}` : ''; })(),
     cat: 'キャンプ',
     label: `${c[0]} 春季キャンプ ${c[1]}（${c[3]}）`,
-    time: c[6] && c[6] !== '要確認' ? `休養日：${c[6]}` : '', note: c[8] === '2026年実績' ? '2027年は未発表。2026年の実績です' : '',
+    time: c[6] && c[6] !== '要確認' ? `休養日：${c[6]}` : '', note: c[8] === '2026年実績' ? '2027年は未発表。2026年の実績です' : c[8] === '球場未発表' ? '沖縄市でのキャンプは球団発表済み。球場名は発表に書かれていませんが、2026年まではこの球場でした' : '',
   }));
 
 const farmCamp = { chikugo: 'HAWKSベースボールパーク筑後', yuu: '由宇・大野練習場' };
@@ -65,7 +65,7 @@ const campSlugs = {
   '春野総合運動公園野球場': 'haruno', 'Enagicスタジアム名護': 'nago', 'かいぎんスタジアム国頭': 'kunigami',
   '清武総合運動公園': 'kiyotake', '都城運動公園（コアラのマーチスタジアム）': 'miyakonojo',
   '西崎運動公園': 'nishizaki', '石垣市中央運動公園': 'ishigaki', '金武町ベースボールスタジアム': 'kin',
-  'メディキットスタジアム': 'hyuga',
+  'メディキットスタジアム': 'hyuga', 'コザしんきんスタジアム': 'koza',
 };
 for (const [venue, rows] of Object.entries(campByVenue)) {
   const slug = campSlugs[venue];
@@ -78,7 +78,7 @@ for (const [venue, rows] of Object.entries(campByVenue)) {
     mapQuery: `${n.name} ${first[5]}`,
     access: [], parking: '要確認（キャンプ期間中の駐車場は球団・自治体の案内を参照）', capacity: '',
     gate: '見学エリアと入口は球団のキャンプ案内で確認してください。',
-    areas: list(first[7].replace(/・/g, '／')), caution: rows.some((r) => r[8] === '2026年実績') ? '2027年の日程は未発表のため、2026年の実績を載せています。' : '',
+    areas: list(first[7].replace(/・/g, '／')), caution: rows.some((r) => r[8] === '2026年実績') ? '2027年の日程は未発表のため、2026年の実績を載せています。' : rows.some((r) => r[8] === '球場未発表') ? '2027年の沖縄キャンプの期間と休日は球団から発表済みです。球場名は発表に書かれていないため、2026年までの会場を載せています。' : '',
     sources: [...new Set(rows.flatMap((r) => srcs(r[9])))], events: campEvents(venue),
   });
 }

@@ -22,7 +22,7 @@ function mapSvg(region, slugs, x, y, w) {
 }
 async function out(name, svg) { await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile(`public/og/${name}.png`); }
 
-await out('default', base(title(['プロ野球の遠征ホテルと', '球場への行き方'], 250, 72) + `<text x='60' y='420' ${F} font-size='32' fill='#cfe3d7'>一軍・二軍・地方開催・春季キャンプ 77球場</text><text x='60' y='470' ${F} font-size='32' fill='#cfe3d7'>近くの宿・終電・駐車場・レンタカー</text>`));
+await out('default', base(title(['プロ野球の遠征ホテルと', '球場への行き方'], 250, 72) + `<text x='60' y='420' ${F} font-size='32' fill='#cfe3d7'>一軍・二軍・地方開催・春季キャンプ 78球場</text><text x='60' y='470' ${F} font-size='32' fill='#cfe3d7'>近くの宿・終電・駐車場・レンタカー</text>`));
 const camp = (pref) => D.filter((s) => s.kind === '春季キャンプ' && s.city.startsWith(pref)).map((s) => s.slug);
 { const mp = mapSvg('okinawa', camp('沖縄県'), 700, 30, 440); const sc = 500 / mp.h; const g = mapSvg('okinawa', camp('沖縄県'), 0, 0, 440 * Math.min(1, sc));
   await out('guide-camp-okinawa', base(`<g transform='translate(${1160 - 440 * Math.min(1, sc)},30)'>${g.svg}</g>` + tag('2027年 春季キャンプ') + title(['沖縄キャンプ', '見学ガイド'], 250, 80) + `<text x='60' y='430' ${F} font-size='30' fill='#cfe3d7'>球団別の日程と球場</text><text x='60' y='476' ${F} font-size='30' fill='#cfe3d7'>北部・中部・南部 泊まるエリアの選び方</text>`)); }
